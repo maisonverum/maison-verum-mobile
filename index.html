@@ -95,11 +95,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .m-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding-top: var(--sa-top); background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .15s; }
 .m-bar.solid { border-bottom-color: var(--border); }
-.m-bar-row { height: 44px; display: grid; grid-template-columns: 1fr minmax(0, 2.2fr) 1fr; align-items: center; padding: 0 calc(6px + var(--sa-right)) 0 calc(6px + var(--sa-left)); }
-.m-bar-title { text-align: center; font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .15s; }
-.m-bar.titled .m-bar-title { opacity: 1; }
+.m-bar-row { height: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 0 calc(6px + var(--sa-right)) 0 calc(6px + var(--sa-left)); }
 .m-bar-right { justify-self: end; }
-.m-bar-row.brand { grid-template-columns: 1fr 0 auto; padding-left: calc(16px + var(--sa-left)); }
+.m-bar-left { min-width: 0; }
 .m-logo { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-title); font-size: 19px; line-height: 1; color: var(--text); white-space: nowrap; }
 .m-logo .mark { width: 17px; height: 26px; }
 .m-back { display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0 8px 0 4px; border: 0; background: none; color: var(--link); font-size: 16px; cursor: pointer; }
@@ -107,16 +105,19 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .m-iconbtn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--link); cursor: pointer; }
 .m-iconbtn svg { width: 22px; height: 22px; }
 .m-main { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-  padding: calc(var(--sa-top) + 44px) calc(16px + var(--sa-right)) calc(var(--sa-bottom) + 49px + 28px) calc(16px + var(--sa-left)); scrollbar-width: none; }
+  padding: calc(var(--sa-top) + 44px) calc(16px + var(--sa-right)) calc(var(--sa-bottom) + 7px + 49px + 28px) calc(16px + var(--sa-left)); scrollbar-width: none; }
 .m-main::-webkit-scrollbar { display: none; }
 .m-app.start .m-main { padding: calc(var(--sa-top) + 12px) calc(24px + var(--sa-right)) calc(var(--sa-bottom) + 24px) calc(24px + var(--sa-left)); }
-.m-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 var(--sa-right) var(--sa-bottom) var(--sa-left);
+.m-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px var(--sa-right) var(--sa-bottom) var(--sa-left);
   background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--border); }
 .m-tabs:empty { display: none; }
-.m-tab { position: relative; height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
-.m-tab svg { width: 24px; height: 24px; }
-.m-tab.on { color: var(--accent); }
-.m-tbadge { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--alert); color: var(--on-alert);
+.m-tab { position: relative; height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
+.m-tpill { display: grid; place-items: center; width: 52px; height: 28px; border-radius: 14px; font-style: normal; transition: background .15s, color .15s; }
+.m-tab svg { width: 23px; height: 23px; }
+/* the tab you are on: the icon on a filled pill, the label bold and in full colour */
+.m-tab.on { color: var(--text); font-weight: 700; }
+.m-tab.on .m-tpill { background: var(--accent); color: var(--on-accent); }
+.m-tbadge { position: absolute; top: 1px; left: calc(50% + 10px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--alert); color: var(--on-alert);
   font: 700 11px/18px var(--font); font-style: normal; text-align: center; }
 
 /* ---------------- type */
@@ -3068,7 +3069,7 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.1.0';
+const MOBILE_VERSION = '1.2.0';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
@@ -3100,12 +3101,14 @@ const TABS = [['overview', 'home'], ['contacts', 'users'], ['properties', 'build
 const MORE = ['events', 'projects', 'customers', 'invoices'];
 function tabsHtml(active) {
   const b = Q.followupBuckets(today()), due = b.overdue.length + b.today.length;
-  return TABS.map(([k, icon]) => `<a class="m-tab ${k === active ? 'on' : ''}" href="#/${k}" data-tab="${k}">${ic(icon)}<span>${esc(t('m.tab.' + k))}</span>
+  return TABS.map(([k, icon]) => `<a class="m-tab ${k === active ? 'on' : ''}" href="#/${k}" data-tab="${k}" ${k === active ? 'aria-current="page"' : ''}><i class="m-tpill">${ic(icon)}</i><span>${esc(t('m.tab.' + k))}</span>
     ${k === 'actions' && due ? `<i class="m-tbadge">${due}</i>` : ''}</a>`).join('');
 }
-function barHtml({ title = '', back = '', right = '', brand = false }) {
-  return `<div class="m-bar-row ${brand ? 'brand' : ''}"><div>${brand ? `<span class="m-logo"><span class="mark" role="img" aria-label="Maison Verum"></span><span>Maison Verum</span></span>` : ''}${back ? `<button class="m-back" data-back="${esc(back)}">${ic('back')}<span>${esc(t('m.back'))}</span></button>` : ''}</div>
-    <div class="m-bar-title">${esc(title)}</div><div class="m-bar-right">${right}</div></div>`;
+/* the header of every screen: "Zurück" on the left (when there is a way back), the logo with "Maison Verum" in the middle, the settings on the right */
+function barHtml({ back = '' }) {
+  return `<div class="m-bar-row"><div class="m-bar-left">${back ? `<button class="m-back" data-back="${esc(back)}">${ic('back')}<span>${esc(t('m.back'))}</span></button>` : ''}</div>
+    <span class="m-logo"><span class="mark" role="img" aria-label="Maison Verum"></span><span>Maison Verum</span></span>
+    <div class="m-bar-right"><button class="m-iconbtn" data-sheet="settings" aria-label="${esc(t('m.settings'))}">${ic('sliders')}</button></div></div>`;
 }
 
 /* ---------------------------------------------------------------- first start: choose the file */
@@ -3541,7 +3544,7 @@ function settingsSheet() {
     <div class="m-group" style="margin-top:28px"><button class="m-row m-action bad" data-forget>${ic('trash')}<span>${esc(t('m.forget'))}</span></button></div>
     <p class="m-note">${esc(t('m.forgetHelp'))}</p>
     <p class="m-note center">${ic('lock')} ${esc(t('m.readonlyNote'))}</p>
-    <p class="m-note center faint">Maison Verum Cockpit · iPhone ${esc(MOBILE_VERSION)}</p>`, 'panel');
+    <p class="m-note center faint">Maison Verum · iPhone ${esc(MOBILE_VERSION)}</p>`, 'panel');
 }
 
 /* ---------------------------------------------------------------- routing */
@@ -3562,10 +3565,10 @@ function route() {
   const DETAIL = { contact: ['contacts', 'contacts', contactPage], property: ['properties', 'properties', propertyPage], event: ['more', 'events', eventPage], action: ['actions', 'actions', actionPage],
     project: ['more', 'projects', projectPage], invoice: ['more', 'invoices', invoicePage] };
   const LISTS = { overview, contacts: contactsPage, properties: propertiesPage, actions: actionsPage, more: morePage, events: eventsPage, projects: projectsPage, customers: customersPage, invoices: invoicesPage };
-  let html, tab = page, title = '', back = '', large = true;
+  let html, tab = page, title = '', back = '';
   if (DETAIL[page]) {
     const [tb, kind, fn] = DETAIL[page], rec = store.get(kind, id);
-    tab = tb; large = false; back = M.stack.length > 1 ? M.stack[M.stack.length - 2] : '#/' + tb;
+    tab = tb; back = M.stack.length > 1 ? M.stack[M.stack.length - 2] : '#/' + tb;
     html = rec ? fn(rec) : `<div class="m-empty card">${esc(t('m.noHits'))}</div>`;
     title = rec ? ({ contacts: contactName, properties: propertyName, events: r => r.title, actions: actionTitle, projects: r => r.title, invoices: invTitle })[kind](rec) : '';
   } else {
@@ -3575,8 +3578,7 @@ function route() {
     title = t('m.tab.' + list);
     if (MORE.includes(list)) back = M.stack.length > 1 ? M.stack[M.stack.length - 2] : '#/more';
   }
-  bar.innerHTML = barHtml({ title, back, brand: tab === 'overview' && !DETAIL[page], right: tab === 'overview' && !DETAIL[page] ? `<button class="m-iconbtn" data-sheet="settings" aria-label="${esc(t('m.settings'))}">${ic('sliders')}</button>` : '' });
-  bar.classList.toggle('detail', !large);
+  bar.innerHTML = barHtml({ back });
   tabs.innerHTML = tabsHtml(tab);
   main.innerHTML = html;
   main.scrollTop = M.scroll[hash] || 0;
@@ -3587,7 +3589,6 @@ function onScroll() {
   if (!main || !bar) return;
   M.scroll[location.hash || '#/overview'] = main.scrollTop;
   bar.classList.toggle('solid', main.scrollTop > 8);
-  bar.classList.toggle('titled', bar.classList.contains('detail') ? main.scrollTop > 70 : main.scrollTop > 44);
 }
 
 /* ---------------------------------------------------------------- the copy on the device (IndexedDB): the file as read, its name and when */
