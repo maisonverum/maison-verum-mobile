@@ -3069,7 +3069,7 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.2.0';
+const MOBILE_VERSION = '1.2.1';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
@@ -3706,7 +3706,7 @@ function mount(root) {
   $('#m-main').addEventListener('scroll', onScroll, { passive: true });
 }
 async function bootMobile() {
-  lang = prefs.get('m.lang', (navigator.language || 'de').startsWith('en') ? 'en' : 'de');
+  lang = prefs.get('m.lang', 'de');   // German unless English was chosen (start screen or settings) – whatever the iPhone's language
   document.documentElement.lang = lang;
   setTheme(prefs.get('m.theme', 'auto'));
   mount(document.body);
