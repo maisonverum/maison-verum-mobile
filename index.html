@@ -312,6 +312,49 @@ body.m-phone { position: fixed; inset: 0; overflow: hidden; overscroll-behavior:
 body.m-phone:not(.ready) #m-app { opacity: 0; }
 body.m-phone .m-app { position: fixed; }
 
+/* ---------------- entries made here ("Vom iPhone"): buttons, forms, what waits */
+.m-quick.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.m-quick.two { grid-template-columns: 1fr 1fr; margin: 10px 0 4px; }
+.m-quick.two .m-qa { flex-direction: row; height: 50px; }
+.m-h1row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.m-plus { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); cursor: pointer; flex: none; }
+.m-plus svg { width: 20px; height: 20px; }
+.m-newpill { font-size: 11px; padding: 2px 7px; margin-left: 4px; }
+.m-outbar { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid transparent; background: var(--amber-soft); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.m-outbar.sent { background: var(--accent-soft); }
+.m-outbar svg { width: 22px; height: 22px; color: var(--amber); flex: none; } .m-outbar.sent svg { color: var(--accent); }
+.m-outbar span { flex: 1; font-size: 14px; line-height: 1.3; color: var(--text-muted); } .m-outbar b { color: var(--text); font-size: 15px; }
+.m-outbar em { font-style: normal; font-weight: 600; color: var(--link); }
+.m-tbadge.inline.warn { background: var(--amber); }
+.m-out .m-body small { display: flex; align-items: center; gap: 6px; white-space: normal; }
+.m-out .m-pill { font-size: 11.5px; padding: 2px 7px; }
+.m-out .m-out-ic { background: var(--amber-soft); color: var(--amber); }
+.m-out .m-text { white-space: pre-line; }
+.m-banner { display: flex; gap: 10px; align-items: center; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--amber-soft); font-size: 14px; color: var(--text-muted); }
+.m-banner b { color: var(--text); } .m-banner > svg { color: var(--amber); width: 20px; height: 20px; flex: none; } .m-banner span { flex: 1; }
+.m-banner button { border: 0; background: none; color: var(--link); font: 600 15px var(--font); cursor: pointer; padding: 6px 0 6px 6px; }
+.m-panel-head > :first-child { justify-self: start; }
+.m-panel-head button.strong { font-weight: 700; }
+.m-fto { display: flex; align-items: center; gap: 8px; margin: 14px 2px 4px; color: var(--text-muted); font-size: 15px; } .m-fto b { color: var(--text); }
+.m-fto svg { width: 18px; height: 18px; flex: none; }
+.m-fseg { margin-top: 14px; }
+.m-field { display: block; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.m-field.flat { margin: 0; border: 0; border-radius: 0; }
+.m-field small { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.m-field input, .m-field textarea, .m-field select { width: 100%; border: 0; outline: 0; background: none; font: 16px/1.4 var(--font); color: var(--text); resize: none; padding: 0; }
+.m-field select { padding: 2px 0; -webkit-appearance: none; appearance: none; }
+.m-field input.bad, .m-field textarea.bad { box-shadow: inset 0 -2px 0 var(--alert); }
+.m-field .m-chips { margin-top: 2px; }
+.m-field .m-fdate { display: block; margin-top: 10px; font-size: 16px; color: var(--text-muted); }
+.m-frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .m-frow.zip { grid-template-columns: 96px 1fr; }
+.m-flink { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 0; background: none; padding: 0; color: var(--link); font: 15px var(--font); cursor: pointer; }
+.m-flink svg { width: 16px; height: 16px; }
+.m-send { margin-top: 18px; }
+.m-as a.bad { color: var(--alert); }
+.m-toast { position: absolute; left: 50%; bottom: calc(var(--sa-bottom) + 72px); transform: translateX(-50%); z-index: 60; max-width: 86%; padding: 10px 16px; border-radius: 12px;
+  background: var(--text); color: var(--bg); font-size: 14px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); transition: opacity .3s; }
+.m-toast.out { opacity: 0; }
+
 </style>
 </head>
 <body class="m-phone">
@@ -424,7 +467,7 @@ const TEXT = {
     'm.start.private': 'Deine Daten bleiben auf diesem iPhone. Die App schreibt nie in die Datei.', 'm.start.demo': 'Mit Testdaten ansehen',
     'm.err.notData': 'Diese Datei konnte nicht gelesen werden. Wähle bitte „maison-verum-cockpit.json“.', 'm.err.otherApp': 'Das ist keine Datei des Maison Verum Cockpit.',
     'm.err.newerSchema': 'Die Datei stammt aus einer neueren Version des Cockpits. Lade die App neu und versuche es noch einmal.',
-    'm.readonly': 'Nur lesen', 'm.stand': d => `Stand ${d}`, 'm.stale': n => `Die Datei ist ${n} Tage alt. Am Mac speichern und hier neu einlesen.`, 'm.reread': 'Neu einlesen',
+    'm.readonly': 'Datei vom Mac', 'm.stand': d => `Stand ${d}`, 'm.stale': n => `Die Datei ist ${n} Tage alt. Am Mac speichern und hier neu einlesen.`, 'm.reread': 'Neu einlesen',
     'm.at': (d, h) => `${d}, ${h} Uhr`,
     'm.today': 'Heute', 'm.tomorrow': 'Morgen', 'm.yesterday': 'Gestern', 'm.overdueDays': n => n === 1 ? '1 Tag überfällig' : `${n} Tage überfällig`, 'm.ago': n => n === 1 ? 'seit gestern' : `seit ${n} Tagen`,
     'm.kpiOverdue': 'Überfällig', 'm.kpiToday': 'Heute fällig', 'm.kpiEvents': 'Events in 30 Tagen',
@@ -446,8 +489,44 @@ const TEXT = {
     'm.settings': 'Einstellungen', 'm.ready': 'Fertig', 'm.file': 'Datei', 'm.fileStand': 'Stand der Datei', 'm.fileRead': 'Eingelesen',
     'm.rereadHelp': 'Nach Änderungen am Mac: dort speichern, kurz warten, bis iCloud abgeglichen hat, dann hier neu einlesen.',
     'm.language': 'Sprache', 'm.theme': 'Darstellung', 'm.theme.auto': 'Automatisch', 'm.theme.light': 'Hell', 'm.theme.dark': 'Dunkel',
+    /* entries made on the iPhone ("Vom iPhone") */
+    'm.ix.title': 'Vom iPhone', 'm.ix.add': 'Neu', 'm.ix.noteBtn': 'Notiz', 'm.ix.new': 'neu',
+    'm.ix.stWait': 'Noch nicht gesendet', 'm.ix.stSent': 'Gesendet – wartet auf den Mac',
+    'm.ix.barWait': n => n === 1 ? '1 Eintrag wartet' : `${n} Einträge warten`, 'm.ix.barWaitSub': 'Noch nicht an den Mac gesendet',
+    'm.ix.barSent': n => n === 1 ? '1 Eintrag gesendet' : `${n} Einträge gesendet`, 'm.ix.barSentSub': 'Am Mac übernehmen, dann hier neu einlesen',
+    'm.ix.send': 'Senden', 'm.ix.show': 'Ansehen',
+    'm.ix.moreWait': n => n === 1 ? '1 Eintrag noch nicht gesendet' : `${n} Einträge noch nicht gesendet`, 'm.ix.moreSent': n => n === 1 ? '1 Eintrag wartet auf den Mac' : `${n} Einträge warten auf den Mac`, 'm.ix.moreNone': 'Nichts offen',
+    'm.ix.notYet': 'Noch nicht am Mac', 'm.ix.madeHere': 'Neu auf diesem iPhone', 'm.ix.edit': 'Bearbeiten',
+    'm.ix.newContact': 'Neuer Kontakt', 'm.ix.newProperty': 'Neue Immobilie', 'm.ix.newFollowup': 'Neues Follow-up', 'm.ix.newAction': x => `Neue Aktion · ${x}`, 'm.ix.newActionT': 'Neue Aktion', 'm.ix.newNote': 'Neue Notiz',
+    'm.ix.editEntry': 'Eintrag bearbeiten', 'm.ix.editContact': 'Kontakt bearbeiten', 'm.ix.editProperty': 'Immobilie bearbeiten', 'm.ix.editAction': 'Aktion bearbeiten',
+    'm.ix.doneReported': 'Erledigt gemeldet', 'm.ix.ownerIs': n => `Eigentümer/in: ${n}`, 'm.ix.dueOn': d => `fällig ${d}`,
+    'm.ix.save': 'Sichern', 'm.ix.saved': 'Gesichert – wartet auf „Senden“', 'm.ix.changed': 'Geändert', 'm.ix.delete': 'Eintrag löschen', 'm.ix.deleted': 'Gelöscht',
+    'm.ix.deletedWith': n => n === 1 ? 'Gelöscht, mit 1 Notiz dazu' : `Gelöscht, mit ${n} Notizen dazu`,
+    'm.ix.stays': 'Bleibt auf diesem iPhone, bis du es an den Mac sendest.', 'm.ix.about': 'Zu', 'm.ix.note': 'Notiz', 'm.ix.notePh': 'Was ist passiert, was ist vereinbart?',
+    'm.ix.dateNow': d => `Datum: ${d}`, 'm.ix.doneNote': 'Notiz dazu (optional)',
+    'm.ix.person': 'Person', 'm.ix.org': 'Firma', 'm.ix.company': 'Firma', 'm.ix.category': 'Kategorie', 'm.ix.city': 'Ort', 'm.ix.street': 'Straße und Nr.', 'm.ix.streetPh': 'z. B. Oederweg 12', 'm.ix.zip': 'PLZ',
+    'm.ix.moreOnMac': 'Weitere Angaben (Adresse, Geburtstag, Verknüpfungen) machst du am Mac.',
+    'm.ix.exists': n => `${n} gibt es schon`, 'm.ix.sameName': 'Ein Kontakt mit diesem Namen ist schon in den Daten.', 'm.ix.sameMail': 'Ein Kontakt mit dieser E-Mail ist schon in den Daten.',
+    'm.ix.openIt': 'Den öffnen', 'm.ix.newAnyway': 'Trotzdem neu',
+    'm.ix.ptype': 'Art', 'm.ix.pstatus': 'Status', 'm.ix.owner': 'Eigentümer/in', 'm.ix.nobody': '– niemand –', 'm.ix.none': '– keine –', 'm.ix.newOwner': 'Neuen Kontakt anlegen', 'm.ix.ownerSet': 'Kontakt angelegt und eingetragen',
+    'm.ix.todo': 'Was ist zu tun?', 'm.ix.withWhom': 'Mit wem', 'm.ix.noteOpt': 'Notiz (optional)', 'm.ix.areaPh': 'z. B. Nordend', 'm.ix.count': 'Anzahl Flyer',
+    'm.ix.titlePh.followup': 'z. B. Angebot nachfassen', 'm.ix.titlePh.flyer': 'z. B. Flyer Nordend', 'm.ix.titlePh.mailing': 'z. B. Mailing Eigentümer', 'm.ix.titlePh.direct': 'z. B. Anruf Hausverwaltung',
+    'm.ix.mailingNote': 'Empfänger und Vorlage wählst du am Mac.',
+    'm.ix.d1': 'morgen', 'm.ix.d3': 'in 3 Tagen', 'm.ix.d7': 'in 1 Woche', 'm.ix.d14': 'in 2 Wochen',
+    'm.ix.doneAsk': x => `„${x}“ als erledigt melden?`, 'm.ix.doneAskSub': 'Abgehakt wird es, wenn du es am Mac übernimmst.', 'm.ix.doneReport': 'Erledigt melden', 'm.ix.doneReportNote': 'Erledigt melden, mit Notiz',
+    'm.ix.doneSaved': 'Als erledigt gemeldet – wartet auf „Senden“',
+    'm.ix.afterCall': 'Zurück vom Anruf', 'm.ix.callNoteAsk': n => `Notiz zum Gespräch mit ${n}?`, 'm.ix.callNote': 'Notiz schreiben', 'm.ix.notNow': 'Jetzt nicht',
+    'm.ix.secWait': 'Noch nicht gesendet', 'm.ix.secSent': 'Gesendet – noch nicht am Mac übernommen',
+    'm.ix.sendN': n => n === 1 ? '1 Eintrag senden' : `${n} Einträge senden`, 'm.ix.sendAgain': n => n === 1 ? 'Noch einmal senden' : `Alle ${n} noch einmal senden`,
+    'm.ix.sendHow': 'Senden öffnet „Teilen“: „In Dateien sichern“ wählen, dann in iCloud Drive den Ordner „Vom iPhone“ in deinem Datenordner. Am Mac erscheinen die Einträge auf der Übersicht.',
+    'm.ix.afterSend': 'Gesendetes bleibt hier markiert, bis du es am Mac übernommen und die Datei hier neu eingelesen hast. Doppelt gesendet schadet nicht: Der Mac nimmt jeden Eintrag nur einmal.',
+    'm.ix.tapToEdit': 'Zum Ändern oder Löschen auf einen Eintrag tippen.', 'm.ix.nothing': 'Hier ist nichts offen. Notizen, neue Kontakte, Immobilien und Aktionen legst du auf deren Seiten an.',
+    'm.ix.sent': 'Gesendet', 'm.ix.sendFailed': 'Senden hat nicht geklappt. Bitte noch einmal versuchen.',
+    'm.ix.arrived': n => n === 1 ? '1 Eintrag ist am Mac angekommen' : `${n} Einträge sind am Mac angekommen`,
+    'm.ix.byTitle': 'Dieses iPhone', 'm.ix.byLabel': 'Dein Name', 'm.ix.byHelp': 'Der Mac zeigt bei jedem Eintrag, von wem er kommt.',
+    'm.ix.forgetAsk': n => n === 1 ? '1 Eintrag ist noch nicht gesendet' : `${n} Einträge sind noch nicht gesendet`, 'm.ix.forgetAskSub': 'Sie gehen mit den Daten verloren.',
     'm.forget': 'Daten von diesem iPhone entfernen', 'm.forgetHelp': 'Die Datei in iCloud Drive bleibt unverändert.',
-    'm.readonlyNote': 'Nur lesen – Änderungen machst du am Mac.', 'm.age': n => `wird ${n}`,
+    'm.readonlyNote': 'Die Datendatei ändert sich nur am Mac. Was du hier einträgst, kommt über „Senden“ dorthin.', 'm.age': n => `wird ${n}`,
     'm.demo': 'Testdaten (nicht deine Datei)', 'm.demoStand': 'Du siehst Testdaten. Wähle deine Datei, um deine eigenen Daten zu sehen.', 'm.ok': 'OK',
     'single.title': 'Schon geöffnet', 'single.second': 'Maison Verum Cockpit ist schon in einem anderen Fenster offen. Damit sich zwei Fenster nicht gegenseitig überschreiben, arbeitet das Tool immer nur in einem.',
     'single.lost': 'Du arbeitest jetzt in einem anderen Fenster weiter. Dieses Fenster ist angehalten, damit sich die beiden nicht überschreiben – deine Änderungen sind gesichert.',
@@ -691,6 +770,24 @@ const TEXT = {
     'chg.items': n => pl(n, 'Eintrag', 'Einträge'), 'chg.guests': n => pl(n, 'Kontakt', 'Kontakte'), 'chg.gone': '(gelöscht)',
     'chg.xl': 'Änderungen', 'chg.xlDate': 'Datum', 'chg.xlTime': 'Uhrzeit', 'chg.xlKind': 'Art', 'chg.xlName': 'Eintrag', 'chg.xlWhat': 'Was', 'chg.xlDetails': 'Einzelheiten',
     'dm.changes': 'Änderungsprotokoll', 'dm.changesL1': 'jede Änderung an allen Daten',
+    /* "Vom iPhone" (inbox.js): entries made on the iPhone, taken over here */
+    'ib.title': 'Vom iPhone', 'ib.nNew': n => n === 1 ? '1 neuer Eintrag' : `${n} neue Einträge`, 'ib.allDone': 'alles entschieden',
+    'ib.fromOne': d => `von ${d}s iPhone`, 'ib.fromMany': (n, d) => `${n} Dateien · von ${d}`,
+    'ib.newContact': 'Neuer Kontakt', 'ib.newProperty': 'Neue Immobilie', 'ib.newFollowup': 'Neues Follow-up', 'ib.newAction': x => `Neue Aktion · ${x}`, 'ib.done': 'Erledigt gemeldet',
+    'ib.unknown': 'unbekannt', 'ib.owner': n => `Eigentümer/in: ${n}`, 'ib.due': d => `fällig ${d}`, 'ib.flyers': n => `${n} Flyer`,
+    'ib.meta': (d, day, time) => `von ${d} am iPhone · erfasst ${day}, ${time} Uhr`,
+    'ib.take': 'Übernehmen', 'ib.drop': 'Verwerfen', 'ib.takeAll': 'Alle übernehmen', 'ib.hide': 'Ausblenden', 'ib.open': 'Öffnen',
+    'ib.taken': 'Übernommen', 'ib.merged': 'Zusammengeführt', 'ib.dropped': 'Verworfen', 'ib.choose': '– Kontakt wählen –',
+    'ib.gone': 'Das gibt es hier nicht (mehr). Zuordnen zu:', 'ib.goneAction': 'Dieses Follow-up gibt es hier nicht mehr.',
+    'ib.isDone': d => `Dieses Follow-up ist hier schon erledigt (${d}). Übernehmen trägt die Meldung als Notiz in den Verlauf ein.`,
+    'ib.waits': n => `Gehört zu „${n}“ weiter oben – erst das übernehmen (oder „Alle übernehmen“).`,
+    'ib.noOwner': 'Den neuen Eigentümer gibt es nicht (verworfen). Übernehmen legt die Immobilie ohne Eigentümer/in an.',
+    'ib.dupName': 'Hier gibt es schon einen Kontakt mit diesem Namen:', 'ib.dupMail': 'Hier gibt es schon einen Kontakt mit dieser E-Mail:',
+    'ib.merge': 'Zusammenführen', 'ib.asNew': 'Trotzdem neu anlegen', 'ib.mergeHelp': 'Zusammenführen ergänzt beim vorhandenen Kontakt nur leere Felder; Notizen vom iPhone kommen dorthin.',
+    'ib.doneText': x => `Am iPhone als erledigt gemeldet: ${x}`,
+    'ib.footOpen': 'Die Daten ändern sich erst, wenn du übernimmst.', 'ib.footDone': 'Die Datei kommt nach „Vom iPhone › Archiv“, sobald gespeichert ist. Am iPhone jetzt „Neu einlesen“.',
+    'ib.allTaken': n => n === 1 ? '1 Eintrag übernommen' : `${n} Einträge übernommen`, 'ib.someLeft': (n, l) => `${n} übernommen – ${l} brauchen noch deine Entscheidung`,
+    'dm.fromPhone': 'Vom iPhone', 'dm.fromPhoneL1': n => `entschieden, ${n} übernommen`,
     'chg.f.kind': 'Art', 'chg.f.salutation': 'Anrede', 'chg.f.title': 'Titel', 'chg.f.firstName': 'Vorname', 'chg.f.lastName': 'Nachname', 'chg.f.company': 'Firma', 'chg.f.position': 'Position', 'chg.f.orgId': 'Firma im Tool', 'chg.f.categories': 'Kategorie', 'chg.f.status': 'Status', 'chg.f.trade': 'Fachgebiet', 'chg.f.email': 'E-Mail', 'chg.f.phone': 'Telefon', 'chg.f.mobile': 'Mobil', 'chg.f.mobilePrivate': 'Mobil privat', 'chg.f.emailPrivate': 'E-Mail privat', 'chg.f.website': 'Webseite', 'chg.f.linkedin': 'LinkedIn', 'chg.f.birthday': 'Geburtstag', 'chg.f.street': 'Straße', 'chg.f.street2': 'Adresszusatz', 'chg.f.zip': 'PLZ', 'chg.f.city': 'Ort', 'chg.f.region': 'Region', 'chg.f.country': 'Land', 'chg.f.language': 'Sprache', 'chg.f.notes': 'Notizen', 'chg.f.referredBy': 'Vermittelt durch', 'chg.f.name': 'Bezeichnung', 'chg.f.district': 'Stadtteil', 'chg.f.type': 'Art', 'chg.f.contactId': 'Kontakt', 'chg.f.propertyId': 'Immobilie', 'chg.f.role': 'Rolle', 'chg.f.from': 'Von', 'chg.f.to': 'Bis', 'chg.f.note': 'Notiz', 'chg.f.text': 'Text', 'chg.f.date': 'Datum', 'chg.f.count': 'Anzahl Flyer', 'chg.f.responses': 'Rückmeldungen', 'chg.f.channel': 'Kanal', 'chg.f.area': 'Gebiet', 'chg.f.location': 'Ort / Treffpunkt', 'chg.f.contactIds': 'Kontakte', 'chg.f.propertyIds': 'Immobilien', 'chg.f.time': 'Uhrzeit', 'chg.f.dateTo': 'bis', 'chg.f.organizer': 'Organisator(in)', 'chg.f.organizerId': 'Organisator(in) im Tool', 'chg.f.mode': 'Meine Rolle', 'chg.f.guests': 'Gäste', 'chg.f.contactA': 'Kontakt', 'chg.f.contactB': 'Kennt', 'chg.f.doneAt': 'Erledigt am',
     'data.title': 'Daten', 'data.counts': (c, p, h, a, e, cu, inv, pj) => `${c} Kontakte (davon ${cu} Kunden) · ${p} Immobilien · ${h} Verlaufseinträge · ${a} Aktionen · ${e} Events · ${inv} Rechnungen · ${pj} Projekte`, 'data.wipe': 'Alle Daten löschen',
     'data.wipeText': 'Alle Kontakte, Immobilien, Aktionen und Events werden gelöscht. Im verbundenen Ordner bleibt die Tagessicherung erhalten.', about: v => `Maison Verum Cockpit · Version ${v}`,
@@ -843,7 +940,7 @@ const TEXT = {
     'm.start.private': 'Your data stays on this iPhone. The app never writes to the file.', 'm.start.demo': 'Look around with test data',
     'm.err.notData': 'This file could not be read. Please choose “maison-verum-cockpit.json”.', 'm.err.otherApp': 'This is not a Maison Verum Cockpit file.',
     'm.err.newerSchema': 'The file comes from a newer version of the Cockpit. Reload the app and try again.',
-    'm.readonly': 'Read only', 'm.stand': d => `As of ${d}`, 'm.stale': n => `The file is ${n} days old. Save on the Mac and read it again here.`, 'm.reread': 'Read again',
+    'm.readonly': 'File from the Mac', 'm.stand': d => `As of ${d}`, 'm.stale': n => `The file is ${n} days old. Save on the Mac and read it again here.`, 'm.reread': 'Read again',
     'm.at': (d, h) => `${d}, ${h}`,
     'm.today': 'Today', 'm.tomorrow': 'Tomorrow', 'm.yesterday': 'Yesterday', 'm.overdueDays': n => n === 1 ? '1 day overdue' : `${n} days overdue`, 'm.ago': n => n === 1 ? 'since yesterday' : `${n} days ago`,
     'm.kpiOverdue': 'Overdue', 'm.kpiToday': 'Due today', 'm.kpiEvents': 'Events in 30 days',
@@ -865,8 +962,44 @@ const TEXT = {
     'm.settings': 'Settings', 'm.ready': 'Done', 'm.file': 'File', 'm.fileStand': 'File as of', 'm.fileRead': 'Read',
     'm.rereadHelp': 'After changes on the Mac: save there, wait a moment for iCloud to sync, then read the file again here.',
     'm.language': 'Language', 'm.theme': 'Appearance', 'm.theme.auto': 'Automatic', 'm.theme.light': 'Light', 'm.theme.dark': 'Dark',
+    /* entries made on the iPhone ("From the iPhone") */
+    'm.ix.title': 'From the iPhone', 'm.ix.add': 'New', 'm.ix.noteBtn': 'Note', 'm.ix.new': 'new',
+    'm.ix.stWait': 'Not sent yet', 'm.ix.stSent': 'Sent – waiting for the Mac',
+    'm.ix.barWait': n => n === 1 ? '1 entry waiting' : `${n} entries waiting`, 'm.ix.barWaitSub': 'Not sent to the Mac yet',
+    'm.ix.barSent': n => n === 1 ? '1 entry sent' : `${n} entries sent`, 'm.ix.barSentSub': 'Take over on the Mac, then read again here',
+    'm.ix.send': 'Send', 'm.ix.show': 'View',
+    'm.ix.moreWait': n => n === 1 ? '1 entry not sent yet' : `${n} entries not sent yet`, 'm.ix.moreSent': n => n === 1 ? '1 entry waiting for the Mac' : `${n} entries waiting for the Mac`, 'm.ix.moreNone': 'Nothing open',
+    'm.ix.notYet': 'Not on the Mac yet', 'm.ix.madeHere': 'New on this iPhone', 'm.ix.edit': 'Edit',
+    'm.ix.newContact': 'New contact', 'm.ix.newProperty': 'New property', 'm.ix.newFollowup': 'New follow-up', 'm.ix.newAction': x => `New action · ${x}`, 'm.ix.newActionT': 'New action', 'm.ix.newNote': 'New note',
+    'm.ix.editEntry': 'Edit entry', 'm.ix.editContact': 'Edit contact', 'm.ix.editProperty': 'Edit property', 'm.ix.editAction': 'Edit action',
+    'm.ix.doneReported': 'Reported done', 'm.ix.ownerIs': n => `Owner: ${n}`, 'm.ix.dueOn': d => `due ${d}`,
+    'm.ix.save': 'Save', 'm.ix.saved': 'Saved – waiting for “Send”', 'm.ix.changed': 'Changed', 'm.ix.delete': 'Delete entry', 'm.ix.deleted': 'Deleted',
+    'm.ix.deletedWith': n => n === 1 ? 'Deleted, with 1 note about it' : `Deleted, with ${n} notes about it`,
+    'm.ix.stays': 'Stays on this iPhone until you send it to the Mac.', 'm.ix.about': 'About', 'm.ix.note': 'Note', 'm.ix.notePh': 'What happened, what was agreed?',
+    'm.ix.dateNow': d => `Date: ${d}`, 'm.ix.doneNote': 'Note (optional)',
+    'm.ix.person': 'Person', 'm.ix.org': 'Company', 'm.ix.company': 'Company', 'm.ix.category': 'Category', 'm.ix.city': 'Town', 'm.ix.street': 'Street and no.', 'm.ix.streetPh': 'e.g. Oederweg 12', 'm.ix.zip': 'Postcode',
+    'm.ix.moreOnMac': 'Further details (address, birthday, links) you add on the Mac.',
+    'm.ix.exists': n => `${n} is already there`, 'm.ix.sameName': 'A contact with this name is already in the data.', 'm.ix.sameMail': 'A contact with this e-mail is already in the data.',
+    'm.ix.openIt': 'Open it', 'm.ix.newAnyway': 'New anyway',
+    'm.ix.ptype': 'Type', 'm.ix.pstatus': 'Status', 'm.ix.owner': 'Owner', 'm.ix.nobody': '– nobody –', 'm.ix.none': '– none –', 'm.ix.newOwner': 'Add a new contact', 'm.ix.ownerSet': 'Contact added and filled in',
+    'm.ix.todo': 'What is to be done?', 'm.ix.withWhom': 'With whom', 'm.ix.noteOpt': 'Note (optional)', 'm.ix.areaPh': 'e.g. Nordend', 'm.ix.count': 'Number of flyers',
+    'm.ix.titlePh.followup': 'e.g. Follow up on the offer', 'm.ix.titlePh.flyer': 'e.g. Flyers Nordend', 'm.ix.titlePh.mailing': 'e.g. Mailing to owners', 'm.ix.titlePh.direct': 'e.g. Call the property manager',
+    'm.ix.mailingNote': 'Recipients and template you choose on the Mac.',
+    'm.ix.d1': 'tomorrow', 'm.ix.d3': 'in 3 days', 'm.ix.d7': 'in 1 week', 'm.ix.d14': 'in 2 weeks',
+    'm.ix.doneAsk': x => `Report “${x}” as done?`, 'm.ix.doneAskSub': 'It is ticked off when you take it over on the Mac.', 'm.ix.doneReport': 'Report done', 'm.ix.doneReportNote': 'Report done, with a note',
+    'm.ix.doneSaved': 'Reported done – waiting for “Send”',
+    'm.ix.afterCall': 'Back from the call', 'm.ix.callNoteAsk': n => `A note on the call with ${n}?`, 'm.ix.callNote': 'Write a note', 'm.ix.notNow': 'Not now',
+    'm.ix.secWait': 'Not sent yet', 'm.ix.secSent': 'Sent – not taken over on the Mac yet',
+    'm.ix.sendN': n => n === 1 ? 'Send 1 entry' : `Send ${n} entries`, 'm.ix.sendAgain': n => n === 1 ? 'Send again' : `Send all ${n} again`,
+    'm.ix.sendHow': 'Send opens “Share”: choose “Save to Files”, then in iCloud Drive the folder “Vom iPhone” in your data folder. On the Mac the entries appear on the overview.',
+    'm.ix.afterSend': 'What was sent stays marked here until you have taken it over on the Mac and read the file again here. Sending twice does no harm: the Mac takes each entry only once.',
+    'm.ix.tapToEdit': 'Tap an entry to change or delete it.', 'm.ix.nothing': 'Nothing open here. Notes, new contacts, properties and actions you add on their pages.',
+    'm.ix.sent': 'Sent', 'm.ix.sendFailed': 'Sending did not work. Please try again.',
+    'm.ix.arrived': n => n === 1 ? '1 entry has arrived on the Mac' : `${n} entries have arrived on the Mac`,
+    'm.ix.byTitle': 'This iPhone', 'm.ix.byLabel': 'Your name', 'm.ix.byHelp': 'The Mac shows for each entry who it comes from.',
+    'm.ix.forgetAsk': n => n === 1 ? '1 entry has not been sent yet' : `${n} entries have not been sent yet`, 'm.ix.forgetAskSub': 'They are lost with the data.',
     'm.forget': 'Remove data from this iPhone', 'm.forgetHelp': 'The file in iCloud Drive stays unchanged.',
-    'm.readonlyNote': 'Read only – make changes on the Mac.', 'm.age': n => `turns ${n}`,
+    'm.readonlyNote': 'The data file changes only on the Mac. What you enter here gets there through “Send”.', 'm.age': n => `turns ${n}`,
     'm.demo': 'Test data (not your file)', 'm.demoStand': 'You are looking at test data. Choose your file to see your own data.', 'm.ok': 'OK',
     'single.title': 'Already open', 'single.second': 'Maison Verum Cockpit is already open in another window. So that two windows do not overwrite each other, the tool works in one window only.',
     'single.lost': 'You are now working in another window. This window has stopped so the two do not overwrite each other – your changes are safe.',
@@ -1110,6 +1243,24 @@ const TEXT = {
     'chg.items': n => pl(n, 'entry', 'entries'), 'chg.guests': n => pl(n, 'contact', 'contacts'), 'chg.gone': '(deleted)',
     'chg.xl': 'Changes', 'chg.xlDate': 'Date', 'chg.xlTime': 'Time', 'chg.xlKind': 'Kind', 'chg.xlName': 'Record', 'chg.xlWhat': 'What', 'chg.xlDetails': 'Details',
     'dm.changes': 'Change log', 'dm.changesL1': 'every change to all data',
+    /* "From the iPhone" (inbox.js): entries made on the iPhone, taken over here */
+    'ib.title': 'From the iPhone', 'ib.nNew': n => n === 1 ? '1 new entry' : `${n} new entries`, 'ib.allDone': 'all decided',
+    'ib.fromOne': d => `from ${d}'s iPhone`, 'ib.fromMany': (n, d) => `${n} files · from ${d}`,
+    'ib.newContact': 'New contact', 'ib.newProperty': 'New property', 'ib.newFollowup': 'New follow-up', 'ib.newAction': x => `New action · ${x}`, 'ib.done': 'Reported done',
+    'ib.unknown': 'unknown', 'ib.owner': n => `Owner: ${n}`, 'ib.due': d => `due ${d}`, 'ib.flyers': n => `${n} flyers`,
+    'ib.meta': (d, day, time) => `from ${d} on the iPhone · entered ${day}, ${time}`,
+    'ib.take': 'Take over', 'ib.drop': 'Discard', 'ib.takeAll': 'Take over all', 'ib.hide': 'Hide', 'ib.open': 'Open',
+    'ib.taken': 'Taken over', 'ib.merged': 'Merged', 'ib.dropped': 'Discarded', 'ib.choose': '– choose a contact –',
+    'ib.gone': 'This is not here (any more). Assign to:', 'ib.goneAction': 'This follow-up is not here any more.',
+    'ib.isDone': d => `This follow-up is done here already (${d}). Taking over adds the report as a note to the history.`,
+    'ib.waits': n => `Belongs to “${n}” further up – take that over first (or “Take over all”).`,
+    'ib.noOwner': 'The new owner is not here (discarded). Taking over adds the property without an owner.',
+    'ib.dupName': 'There is a contact with this name here already:', 'ib.dupMail': 'There is a contact with this e-mail here already:',
+    'ib.merge': 'Merge', 'ib.asNew': 'Add as new anyway', 'ib.mergeHelp': 'Merging only fills empty fields of the existing contact; notes from the iPhone go there.',
+    'ib.doneText': x => `Reported done on the iPhone: ${x}`,
+    'ib.footOpen': 'Your data change only when you take over.', 'ib.footDone': 'The file moves to “Vom iPhone › Archiv” once saved. Now “Read again” on the iPhone.',
+    'ib.allTaken': n => n === 1 ? '1 entry taken over' : `${n} entries taken over`, 'ib.someLeft': (n, l) => `${n} taken over – ${l} still need your decision`,
+    'dm.fromPhone': 'From the iPhone', 'dm.fromPhoneL1': n => `decided, ${n} taken over`,
     'chg.f.kind': 'Kind', 'chg.f.salutation': 'Salutation', 'chg.f.title': 'Title', 'chg.f.firstName': 'First name', 'chg.f.lastName': 'Last name', 'chg.f.company': 'Company', 'chg.f.position': 'Position', 'chg.f.orgId': 'Company in the tool', 'chg.f.categories': 'Category', 'chg.f.status': 'Status', 'chg.f.trade': 'Trade', 'chg.f.email': 'Email', 'chg.f.phone': 'Phone', 'chg.f.mobile': 'Mobile', 'chg.f.mobilePrivate': 'Private mobile', 'chg.f.emailPrivate': 'Private email', 'chg.f.website': 'Website', 'chg.f.linkedin': 'LinkedIn', 'chg.f.birthday': 'Birthday', 'chg.f.street': 'Street', 'chg.f.street2': 'Address line 2', 'chg.f.zip': 'Postcode', 'chg.f.city': 'Town', 'chg.f.region': 'Region', 'chg.f.country': 'Country', 'chg.f.language': 'Language', 'chg.f.notes': 'Notes', 'chg.f.referredBy': 'Referred by', 'chg.f.name': 'Name', 'chg.f.district': 'District', 'chg.f.type': 'Type', 'chg.f.contactId': 'Contact', 'chg.f.propertyId': 'Property', 'chg.f.role': 'Role', 'chg.f.from': 'From', 'chg.f.to': 'Until', 'chg.f.note': 'Note', 'chg.f.text': 'Text', 'chg.f.date': 'Date', 'chg.f.count': 'Number of flyers', 'chg.f.responses': 'Responses', 'chg.f.channel': 'Channel', 'chg.f.area': 'Area', 'chg.f.location': 'Place / meeting point', 'chg.f.contactIds': 'Contacts', 'chg.f.propertyIds': 'Properties', 'chg.f.time': 'Time', 'chg.f.dateTo': 'until', 'chg.f.organizer': 'Organiser', 'chg.f.organizerId': 'Organiser in the tool', 'chg.f.mode': 'My role', 'chg.f.guests': 'Guests', 'chg.f.contactA': 'Contact', 'chg.f.contactB': 'Knows', 'chg.f.doneAt': 'Done on',
     'data.title': 'Data', 'data.counts': (c, p, h, a, e, cu, inv, pj) => `${c} contacts (${cu} of them customers) · ${p} properties · ${h} history entries · ${a} actions · ${e} events · ${inv} invoices · ${pj} projects`, 'data.wipe': 'Delete all data',
     'data.wipeText': 'All contacts, properties, actions and events will be deleted. In a connected folder, today\'s backup is kept.', about: v => `Maison Verum Contacts · version ${v}`,
@@ -1457,7 +1608,7 @@ const telHref = stored => 'tel:' + String(stored || '').replace(/[^\d+]/g, '');
                                             instead of a project an activity of her own as text, e.g. "Business Development")
    A customer is a contact with a customer number (customerNo, given by her, each number once) and customerSince.
 */
-const SCHEMA_VERSION = 22;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without)
+const SCHEMA_VERSION = 23;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone)
 const APP_ID = 'maison-verum-cockpit';
 const OLD_APP_IDS = ['maison-verum-kontakte'];   // files and exports from before version 1.5 (the tool was called "Kontakte")
 
@@ -1490,7 +1641,7 @@ const TRADES = {
 const DEFAULT_OWNER = 'Irina';   // the person using the tool; greeted on the overview, editable in Einstellungen
 const emptyData = () => ({
   app: APP_ID, schema: SCHEMA_VERSION, updatedAt: nowStamp(), settings: { ownerName: DEFAULT_OWNER },
-  contacts: [], properties: [], links: [], history: [], actions: [], events: [], knows: [], invoices: [], projects: [], times: [], changes: [],
+  contacts: [], properties: [], links: [], history: [], actions: [], events: [], knows: [], invoices: [], projects: [], times: [], changes: [], fromPhone: [],
 });
 
 const PHONE_KEYS = ['phone', 'mobile', 'mobilePrivate'];
@@ -1577,9 +1728,85 @@ function normalizeData(raw) {
   if ((raw.schema || 1) < 3) for (const k of ['contacts', 'properties', 'actions', 'events']) d[k].forEach(r => { r.notes = Notes.escape(r.notes); });
   /* 17: the change log; a file from before starts it with one entry that counts what was there */
   d.changes = normChanges(raw.changes);
+  /* 23: what became of the entries from the iPhone (see "entries from the iPhone" below); other fields stay */
+  d.fromPhone = normFromPhone(raw.fromPhone);
   if ((raw.schema || 1) < 17 && !d.changes.length && ['contacts', 'properties', 'events', 'actions'].some(k => d[k].length))
     d.changes.push(startEntry(d, raw.updatedAt));
   return d;
+}
+
+/* ---------------------------------------------------------------- entries from the iPhone (inbox.js on the Mac, mobile.js on the iPhone)
+   The iPhone never writes the data file. What is entered there goes as a file of its own into the folder "Vom iPhone" in the data
+   folder: { app: PHONE_APP, v: 1, device: { id, name }, sentAt, entries: [ … ] }. An entry: { id (device-number), at (when it was
+   entered), by (the name set on the iPhone), kind, … }
+     note – type (note · call · meeting · viewing), text (plain text), ctx: what it is about { contactId · propertyId · projectId · actionId }
+     done – ctx.actionId: an open follow-up reported done; text (optional)
+     new  – ent (contacts · properties · actions) and rec: the new record with an id of the iPhone (K-ip-…, I-ip-…, A-ip-…; see PHONE_ID)
+            and only the fields the iPhone asks for (PHONE_FIELDS); a property may name its owner (ownerId, perhaps a new contact)
+   The Mac decides each entry and notes it in fromPhone: { id, state: taken · dropped, recordId (the record made, or the contact it was
+   merged into), tmpId (the iPhone's id of a new record), merged (true when merged), by, at, decided }. Reading the data file again,
+   the iPhone drops what is decided and points what still waits at the Mac's records (tmpId → recordId). Kept two years, like the log. */
+const PHONE_APP = 'maison-verum-iphone', PHONE_DIR = 'Vom iPhone', PHONE_ARCHIVE = 'Archiv';
+const PHONE_ID = /^[A-Z]-ip-[\w-]+$/;
+const PHONE_NOTE_TYPES = ['note', 'call', 'meeting', 'viewing'];
+const PHONE_FIELDS = {
+  contacts: ['kind', 'firstName', 'lastName', 'company', 'categories', 'mobile', 'email', 'city', 'notes'],
+  properties: ['street', 'zip', 'city', 'type', 'status', 'notes', 'ownerId'],
+  actions: ['type', 'title', 'date', 'area', 'count', 'channel', 'contactIds', 'propertyIds', 'projectId', 'notes'],
+};
+const isPhoneId = id => PHONE_ID.test(id || '');
+const REF_RE = /^[\w-]{1,80}$/;
+/* one entry of an iPhone file as the Mac may use it, or null: only known kinds and fields, texts cut to a sane length, a new record
+   with what it needs (a name, a street, a title) */
+function phoneEntry(e) {
+  if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !/^[\w-]{3,80}$/.test(e.id)) return null;
+  const str = (v, n = 8000) => String(v ?? '').slice(0, n), ref = v => (typeof v === 'string' && REF_RE.test(v) ? v : '');
+  const refs = v => uniq((Array.isArray(v) ? v : []).map(ref).filter(Boolean)).slice(0, 20);
+  const at = typeof e.at === 'string' && !isNaN(Date.parse(e.at)) ? e.at : nowStamp();
+  const out = { id: e.id, at, by: str(e.by, 60).trim(), kind: e.kind };
+  const ctx = e.ctx && typeof e.ctx === 'object' ? e.ctx : {};
+  if (e.kind === 'note') {
+    out.type = PHONE_NOTE_TYPES.includes(e.type) ? e.type : 'note'; out.text = str(e.text);
+    out.ctx = Object.fromEntries(['contactId', 'propertyId', 'projectId', 'actionId'].map(k => [k, ref(ctx[k])]).filter(x => x[1]));
+    return out.text.trim() && Object.keys(out.ctx).length ? out : null;
+  }
+  if (e.kind === 'done') { out.text = str(e.text); out.ctx = { actionId: ref(ctx.actionId) }; return out.ctx.actionId ? out : null; }
+  if (e.kind !== 'new' || !PHONE_FIELDS[e.ent] || !e.rec || typeof e.rec !== 'object' || !isPhoneId(e.rec.id)) return null;
+  const r = e.rec, n = { id: r.id };
+  out.ent = e.ent; out.rec = n;
+  if (e.ent === 'contacts') {
+    n.kind = ENUM.contactKind.includes(r.kind) ? r.kind : 'person';
+    for (const k of ['firstName', 'lastName', 'company', 'city']) n[k] = str(r[k], 200).trim();
+    n.categories = uniq((Array.isArray(r.categories) ? r.categories : []).filter(c => ENUM.category.includes(c)));
+    n.mobile = str(r.mobile, 60).trim(); n.email = str(r.email, 200).trim(); n.notes = str(r.notes);
+    if (n.kind === 'org') { n.firstName = ''; n.lastName = ''; } else n.company = '';
+    return (n.kind === 'org' ? n.company : n.firstName || n.lastName) ? out : null;
+  }
+  if (e.ent === 'properties') {
+    for (const k of ['street', 'zip', 'city']) n[k] = str(r[k], 200).trim();
+    n.type = ENUM.propertyType.includes(r.type) ? r.type : 'apartment'; n.status = ENUM.propertyStatus.includes(r.status) ? r.status : 'contacted';
+    n.notes = str(r.notes); n.ownerId = ref(r.ownerId);
+    return n.street ? out : null;
+  }
+  n.type = ENUM.actionType.includes(r.type) ? r.type : 'followup'; n.title = str(r.title, 300).trim();
+  n.date = ISO_DAY.test(r.date || '') ? r.date : isoDate(new Date(at)); n.area = str(r.area, 200).trim();
+  n.count = Math.max(0, Math.round(Number(r.count) || 0)); n.channel = ENUM.channel.includes(r.channel) ? r.channel : '';
+  n.contactIds = refs(r.contactIds); n.propertyIds = refs(r.propertyIds); n.projectId = ref(r.projectId); n.notes = str(r.notes);
+  return n.title ? out : null;
+}
+/* an iPhone file as text → { device, sentAt, entries } (only usable entries), or null when it is not one */
+function readPhoneFile(text) {
+  let raw; try { raw = JSON.parse(text); } catch { return null; }
+  if (!raw || raw.app !== PHONE_APP || !Array.isArray(raw.entries)) return null;
+  const dev = raw.device && typeof raw.device === 'object' ? raw.device : {};
+  return { device: { id: String(dev.id || '').slice(0, 40), name: String(dev.name || '').slice(0, 60) }, sentAt: typeof raw.sentAt === 'string' ? raw.sentAt : '',
+    entries: raw.entries.map(phoneEntry).filter(Boolean) };
+}
+function normFromPhone(list) {
+  const since = new Date(Date.now() - CHANGE_KEEP_DAYS * 864e5).toISOString(), seen = new Set();
+  return (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object' && typeof x.id === 'string' && ['taken', 'dropped'].includes(x.state)
+      && !(x.decided && x.decided < since) && !seen.has(x.id) && seen.add(x.id))
+    .map(x => ({ recordId: '', tmpId: '', by: '', at: '', decided: '', ...x }));
 }
 
 /* ---------------------------------------------------------------- change log
@@ -2267,6 +2494,7 @@ const Q = {
       projects: d.projects.length, projectsRun: d.projects.filter(p => Q.projectState(p) === 'run').length, projectServices: d.projects.reduce((n, p) => n + Q.projectServices(p).length, 0),
       times: d.times.length, timesMinutes: d.times.reduce((n, x) => n + x.minutes, 0),
       changes: (d.changes || []).filter(e => !e.gone).length,
+      fromPhone: (d.fromPhone || []).length, fromPhoneTaken: (d.fromPhone || []).filter(x => x.state === 'taken').length,
     };
   },
   /* the change log, newest first, filtered: kind ('' all · contacts · properties · events · actions = actions and history ·
@@ -3063,17 +3291,19 @@ const ICONS = {
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 /* ===== mobile.js ===== */
-/* ---------------------------------------------------------------- Maison Verum Cockpit for the iPhone – read only
+/* ---------------------------------------------------------------- Maison Verum Cockpit for the iPhone
    A web app for Safari on the iPhone (on the Home Screen). It reads the data file of the desktop app (maison-verum-cockpit.json, in
    iCloud Drive) through the file picker, keeps a copy on the device (IndexedDB) until the file is read again, and never writes to the file.
+   What is entered here (notes, new contacts, properties, actions, "erledigt") stays on the device until it is sent as a small file into
+   the folder "Vom iPhone"; the Mac takes it over from there (see "entries made here" below and inbox.js).
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.2.1';
+const MOBILE_VERSION = '1.3.0';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
-  prjSt: '', invSt: 'open' };
+  prjSt: '', invSt: 'open', call: null };
 const today = () => isoDate();
 const CAT_VAR = { owner: '--cat1', tenant: '--cat2', trade: '--cat3', service: '--cat4', partner: '--cat5' };
 const HTYPE_IC = { call: 'phone', email: 'mail', whatsapp: 'whatsapp', meeting: 'meeting', viewing: 'viewing', note: 'note' };
@@ -3167,6 +3397,7 @@ function overview() {
   return `<div class="m-hello">${esc(t(h < 11 ? 'hello.morning' : h >= 18 ? 'hello.evening' : 'hello'))}, ${esc(store.data.settings.ownerName || DEFAULT_OWNER)}</div>
     <div class="m-dateline">${esc(t('days')[d.getDay()])}, ${fmtDate(td)}</div>
     ${standLine()}
+    ${outboxBar()}
     <div class="m-kpis">
       <a class="m-kpi ${b.overdue.length ? 'bad' : ''}" href="#/actions"><b>${b.overdue.length}</b><span>${esc(t('m.kpiOverdue'))}</span></a>
       <a class="m-kpi" href="#/actions"><b>${b.today.length}</b><span>${esc(t('m.kpiToday'))}</span></a>
@@ -3192,9 +3423,11 @@ const searchBox = (key) => `<label class="m-search">${ic('search')}<input type="
 const chips = (items, cur, attr) => `<div class="m-chips">${items.map(([v, label, color]) => `<button class="m-chip ${cur === v ? 'on' : ''}" data-${attr}="${v}">${color ? `<i style="background:var(${color})"></i>` : ''}${esc(label)}</button>`).join('')}</div>`;
 const seg = (items, cur, attr) => `<div class="m-seg">${items.map(([v, label]) => `<button class="${cur === v ? 'on' : ''}" data-${attr}="${v}">${esc(label)}</button>`).join('')}</div>`;
 const largeTitle = s => `<h1 class="m-h1">${esc(s)}</h1>`;
+/* a list page whose records can be added here: "+" next to the title */
+const addTitle = (s, form) => outOn() ? `<div class="m-h1row">${largeTitle(s)}<button class="m-plus" data-out-create="${form}" aria-label="${esc(t('m.ix.add'))}">${ic('plus')}</button></div>` : largeTitle(s);
 
 function contactsPage() {
-  return largeTitle(t('m.tab.contacts')) + searchBox('contacts')
+  return addTitle(t('m.tab.contacts'), 'contact') + searchBox('contacts')
     + chips([['', t('m.all')], ...ENUM.category.map(c => [c, t('cat.' + c), CAT_VAR[c]])], M.cat, 'cat') + `<div id="m-list">${contactsList()}</div>`;
 }
 function contactsList() {
@@ -3212,7 +3445,7 @@ function contactsList() {
 const PST_CLS = { project: 'acc', let: 'ok', contacted: 'warn', flyer: '', done: 'faint' };
 const pstPill = p => `<span class="m-pill ${PST_CLS[p.status]}">${esc(t('pstatus.' + p.status))}</span>`;
 function propertiesPage() {
-  return largeTitle(t('m.tab.properties')) + searchBox('properties')
+  return addTitle(t('m.tab.properties'), 'property') + searchBox('properties')
     + chips([['', t('m.all')], ...ENUM.propertyStatus.map(s => [s, t('pstatus.' + s)])], M.pst, 'pst') + `<div id="m-list">${propertiesList()}</div>`;
 }
 function propertiesList() {
@@ -3235,7 +3468,7 @@ function eventsList() {
   return `<div class="m-count">${esc(t('m.nEvents', list.length))}</div><div class="m-group">${list.map(evRow).join('')}</div>`;
 }
 function actionsPage() {
-  return largeTitle(t('m.tab.actions')) + searchBox('actions') + seg([['followups', t('m.seg.followups')], ['marketing', t('m.seg.marketing')]], M.acSeg, 'acseg') + `<div id="m-list">${actionsList()}</div>`;
+  return addTitle(t('m.tab.actions'), 'action') + searchBox('actions') + seg([['followups', t('m.seg.followups')], ['marketing', t('m.seg.marketing')]], M.acSeg, 'acseg') + `<div id="m-list">${actionsList()}</div>`;
 }
 function actionsList() {
   const td = today(), hit = a => matches(M.q.actions, actionTitle(a), a.area, a.notes, fuWho(a));
@@ -3315,7 +3548,10 @@ function morePage() {
   const td = today(), k = Q.projectKpis(td), s = Q.invoiceSums(store.data.invoices, td), ev = store.data.events.filter(e => Q.evEnd(e) >= td).length;
   const row = (href, icon, label, sub, badge = '') => `<a class="m-row" href="${href}"><span class="m-ic">${ic(icon)}</span>
     <span class="m-body"><b>${esc(label)}</b><small>${esc(sub)}</small></span>${badge}${chev}</a>`;
+  const w = outWaiting().length;
   return largeTitle(t('m.tab.more')) + `<div class="m-group">
+    ${outOn() ? `<button class="m-row" data-out-list><span class="m-ic">${ic('upload')}</span><span class="m-body"><b>${esc(t('m.ix.title'))}</b>
+      <small>${esc(w ? t('m.ix.moreWait', w) : OUT.items.length ? t('m.ix.moreSent', OUT.items.length) : t('m.ix.moreNone'))}</small></span>${w ? `<i class="m-tbadge inline warn">${w}</i>` : ''}${chev}</button>` : ''}
     ${row('#/projects', 'brief', t('m.tab.projects'), t('m.more.projects', k.run, k.plan))}
     ${row('#/customers', 'cust', t('m.tab.customers'), t('m.more.customers', Q.customers().length))}
     ${row('#/invoices', 'invoice', t('m.tab.invoices'), s.nOpen ? t('m.inv.openSum', s.nOpen, fmtMoney(s.open)) : t('m.inv.noneOpen'),
@@ -3375,6 +3611,8 @@ function projectPage(p) {
   const prog = Q.projectProgress(p, td);
   return `<div class="m-head left"><div class="m-kicker">${esc(t('m.project'))}</div><h1 class="m-name">${esc(p.title)}</h1>
       <div class="m-pills">${prjPill(p, td)}</div></div>
+    ${outOn() ? `<div class="m-quick two">${qaBtn('note', t('m.ix.noteBtn'), `data-out-new="${enc({ projectId: p.id })}"`)}${qaBtn('followup', t('actionType.followup'), `data-out-create="action" data-ctx="${enc({ projectId: p.id })}"`)}</div>` : ''}
+    ${pendingBlock({ projectId: p.id })}
     <div class="m-group">
       ${cust ? `<a class="m-kv link" href="#/contact/${cust.id}"><small>${esc(t('m.cust.one'))}</small><span>${esc(contactName(cust))}${cust.customerNo ? ' · ' + esc(cust.customerNo) : ''}</span></a>` : ''}
       ${prop ? `<a class="m-kv link" href="#/property/${prop.id}"><small>${esc(t('m.property'))}</small><span>${esc(propertyName(prop))}</span></a>` : ''}
@@ -3418,7 +3656,7 @@ function timelineBlock(ctx) {
   const all = Q.timeline(ctx), isOpen = x => x.kind === 'action' && x.rec.type === 'followup' && x.rec.status === 'open';
   const open = all.filter(isOpen).sort(byKey(x => x.date)), rest = all.filter(x => !isOpen(x) && x.date <= today()).sort(byKey(x => x.date, -1));
   const key = 'tl:' + (ctx.contactId || ctx.propertyId), showAll = M[key];
-  return `${sec(t('m.history'))}<div class="m-group">
+  return `${pendingBlock(ctx)}${sec(t('m.history'))}<div class="m-group">
     ${open.length ? `<div class="m-sub over">${esc(t('m.openFu'))} <span>${open.length}</span></div>${open.map(x => fuRow(x.rec, ctx)).join('')}` : ''}
     ${open.length && rest.length ? `<div class="m-sub">${esc(t('m.history'))}</div>` : ''}
     ${rest.length ? (showAll ? rest : rest.slice(0, 6)).map(x => tlRow(x, ctx)).join('') : open.length ? '' : `<div class="m-empty">${esc(t('m.noHistory'))}</div>`}</div>
@@ -3436,12 +3674,13 @@ function contactPage(c) {
   const links = Q.linksOfContact(c.id), knows = store.data.knows.filter(k => k.contactA === c.id || k.contactB === c.id);
   M.pick = { tel: phonesOf(c), mail: mailsOf(c) };
   const web = c.website ? (/^https?:/.test(c.website) ? c.website : 'https://' + c.website) : '';
-  return `<div class="m-head">${av(c, true)}<h1 class="m-name">${esc(contactName(c))}</h1>
+  return `${newBanner(c.id)}<div class="m-head">${av(c, true)}<h1 class="m-name">${esc(contactName(c))}</h1>
       ${contactSub(c) ? `<div class="m-headsub">${esc(contactSub(c))}</div>` : ''}
       <div class="m-pills">${c.categories.map(k => `<span class="m-pill cat" style="--c:var(${CAT_VAR[k]})">${esc(t('cat.' + k))}</span>`).join('')}
         ${c.status !== 'active' ? `<span class="m-pill">${esc(t('cstatus.' + c.status))}</span>` : ''}${c.customerNo ? `<span class="m-pill acc">${esc(t('m.customer', c.customerNo))}</span>` : ''}</div></div>
-    <div class="m-quick">${quickBtn('phone', t('m.call'), M.pick.tel, 'tel')}${quickBtn('mail', t('m.mail'), M.pick.mail, 'mail')}
-      ${quickBtn('pin', t('m.map'), hasAddress(c) ? [['', '', mapsHref(c)]] : [], 'map')}</div>
+    <div class="m-quick ${outOn() ? 'four' : ''}">${quickBtn('phone', t('m.call'), M.pick.tel, 'tel')}${quickBtn('mail', t('m.mail'), M.pick.mail, 'mail')}
+      ${quickBtn('pin', t('m.map'), hasAddress(c) ? [['', '', mapsHref(c)]] : [], 'map')}${outOn() ? qaBtn('note', t('m.ix.noteBtn'), `data-out-new="${enc({ contactId: c.id })}"`) : ''}</div>
+    ${outOn() ? `<div class="m-quick two">${qaBtn('followup', t('actionType.followup'), `data-out-create="action" data-ctx="${enc({ contactId: c.id })}"`)}${qaBtn('building', t('m.property'), `data-out-create="property" data-ctx="${enc({ ownerId: c.id })}"`)}</div>` : ''}
     ${timelineBlock({ contactId: c.id })}
     ${customerBlock(c)}
     ${sec(t('d.contactInfo'))}<div class="m-group">
@@ -3479,10 +3718,10 @@ function birthdayText(b) { const m = b.match(BDAY_RE); if (!m) return b; const [
 
 function propertyPage(p) {
   const links = Q.linksOfProperty(p.id), projects = Q.projectsAt(p.id);
-  return `<div class="m-head left"><div class="m-kicker">${esc([t('ptype.' + p.type), p.district].filter(Boolean).join(' · '))}</div>
+  return `${newBanner(p.id)}<div class="m-head left"><div class="m-kicker">${esc([t('ptype.' + p.type), p.district].filter(Boolean).join(' · '))}</div>
       <h1 class="m-name">${esc(p.name || p.street)}</h1><div class="m-headsub">${esc(p.name ? formatAddress(p) : addressLines(p).slice(1).join(', '))}</div>
       <div class="m-pills">${pstPill(p)}</div></div>
-    <div class="m-quick one">${quickBtn('pin', t('m.map'), hasAddress(p) ? [['', '', mapsHref(p)]] : [], 'map')}</div>
+    <div class="m-quick ${outOn() ? 'two' : 'one'}">${quickBtn('pin', t('m.map'), hasAddress(p) ? [['', '', mapsHref(p)]] : [], 'map')}${outOn() ? qaBtn('note', t('m.ix.noteBtn'), `data-out-new="${enc({ propertyId: p.id })}"`) : ''}</div>
     ${timelineBlock({ propertyId: p.id })}
     ${sec(t('m.people'))}<div class="m-group">${links.length ? links.map(l => { const c = Q.contact(l.contactId);
       return `<a class="m-row" href="#/contact/${c.id}">${av(c)}<span class="m-body"><b>${esc(contactName(c))}</b><small>${esc([t('role.' + l.role), l.note,
@@ -3511,8 +3750,13 @@ function eventPage(e) {
 function actionPage(a) {
   const td = today(), n = daysBetween(td, a.date), over = a.type === 'followup' && a.status === 'open' && n < 0;
   const pj = store.data.projects.find(p => p.id === a.projectId), svc = pj && a.serviceId ? Q.projectService(pj, a.serviceId) : null;
-  return `<div class="m-head left"><div class="m-kicker">${esc(t('actionType.' + a.type))}</div><h1 class="m-name">${esc(actionTitle(a))}</h1>
+  const rep = OUT.items.find(x => x.kind === 'done' && x.ctx.actionId === a.id), mine = isPhoneId(a.id);
+  const here = !outOn() || mine || a.type !== 'followup' || a.status !== 'open' ? ''
+    : rep ? `<div class="m-banner">${ic('check')}<span><b>${esc(t('m.ix.doneReported'))}</b><br>${esc(outState(rep)[0])}</span><button data-out-edit="${esc(rep.id)}">${esc(t('m.ix.edit'))}</button></div>`
+    : `<div class="m-quick two">${qaBtn('check', t('m.ix.doneReport'), `data-out-done="${esc(a.id)}"`)}${qaBtn('note', t('m.ix.noteBtn'), `data-out-new="${enc({ actionId: a.id })}"`)}</div>`;
+  return `${newBanner(a.id)}<div class="m-head left"><div class="m-kicker">${esc(t('actionType.' + a.type))}</div><h1 class="m-name">${esc(actionTitle(a))}</h1>
       <div class="m-pills"><span class="m-pill ${a.status === 'done' ? 'ok' : over ? 'bad' : 'acc'}">${esc(a.status === 'done' ? t('m.done') : over ? t('m.overdueDays', -n) : t('m.open'))}</span></div></div>
+    ${here}${pendingBlock({ actionId: a.id })}
     <div class="m-group">${kv(a.type === 'followup' ? t('m.due') : t('m.date'), longDay(a.date))}
       ${a.status === 'done' && a.doneAt ? kv(t('m.status'), t('m.doneOn', fmtDate(a.doneAt.slice(0, 10)))) : ''}
       ${kv(t('m.area'), a.area)}${a.type === 'flyer' ? kv(t('m.flyers', a.count).replace(/^\d+\s/, ''), String(a.count)) : ''}
@@ -3523,6 +3767,330 @@ function actionPage(a) {
       return `<a class="m-row" href="#/property/${p.id}"><span class="m-ic">${ic('building')}</span><span class="m-body"><b>${esc(propertyName(p))}</b><small>${esc(p.district || placeLine(p))}</small></span>${chev}</a>`; }).join('')}</div>` : ''}
     ${a.notes ? sec(t('m.notes')) + `<div class="m-card m-notes">${Notes.toHtml(a.notes)}</div>` : ''}`;
 }
+
+/* ---------------------------------------------------------------- entries made here ("Vom iPhone")
+   Notes, calls, meetings, viewings, new contacts, properties and actions, a follow-up reported done: kept on the device (IndexedDB
+   "outbox") and shown at once, marked. The data file is never written: "Senden" puts all entries not yet taken over into one small file
+   (format: "entries from the iPhone" in schema.js) and hands it to the share sheet – "In Dateien sichern" into the folder "Vom iPhone"
+   of the data folder. The Mac takes them over (inbox.js) and notes that in the data file (fromPhone); reading the file again here,
+   what is decided goes from the list and what still waits points at the Mac's records. Nothing of this in the demo (sample data). */
+const OUT = { items: [], seq: 0 };
+const outOn = () => M.loaded && !M.demo;
+const devId = () => { let d = prefs.get('m.device', ''); if (!d) { d = Math.random().toString(36).slice(2, 6); prefs.set('m.device', d); } return d; };
+const myName = () => prefs.get('m.by', '') || store.data.settings.ownerName || DEFAULT_OWNER;
+const outItem = id => OUT.items.find(x => x.id === id);
+const outNew = id => OUT.items.find(x => x.kind === 'new' && x.rec.id === id);
+const outWaiting = () => OUT.items.filter(x => x.state === 'wait');
+async function saveOut() { try { await DB.set('outbox', { items: OUT.items, seq: OUT.seq }); } catch (e) { console.warn('outbox not kept', e); } }
+async function loadOut() { try { const o = await DB.get('outbox'); if (o && Array.isArray(o.items)) Object.assign(OUT, { items: o.items, seq: o.seq || 0 }); } catch (e) { console.warn('no outbox', e); } }
+function nextIds(prefix) { const n = ++OUT.seq, d = devId(); return { id: `${d}-${n}`, rec: prefix ? `${prefix}-ip-${d}-${n}` : '' }; }
+/* the records made here, as the screens need them (all fields), next to the file's own */
+function phoneRec(x) {
+  const r = x.rec;
+  if (x.ent === 'contacts') return blankContact({ ...r, mobile: phoneStore(r.mobile), createdAt: x.at, updatedAt: x.at });
+  if (x.ent === 'properties') { const { ownerId, ...p } = r; return { name: '', street2: '', region: '', district: '', country: HOME_COUNTRY, ...p, createdAt: x.at, updatedAt: x.at }; }
+  return { location: '', responses: 0, serviceId: '', status: 'open', ...r, createdAt: x.at, updatedAt: x.at };
+}
+function showPending() {
+  const d = store.data;
+  for (const k of ['contacts', 'properties', 'actions']) d[k] = d[k].filter(r => !isPhoneId(r.id));
+  d.links = d.links.filter(l => !isPhoneId(l.id));
+  OUT.items.filter(x => x.kind === 'new').forEach(x => {
+    d[x.ent].push(phoneRec(x));
+    if (x.ent === 'properties' && x.rec.ownerId && d.contacts.some(c => c.id === x.rec.ownerId))
+      d.links.push({ id: 'L-ip-' + x.rec.id, contactId: x.rec.ownerId, propertyId: x.rec.id, role: 'owner', from: '', to: '', note: '' });
+  });
+}
+/* after reading the file: what the Mac has decided goes; what waits points at the Mac's records. Returns how many arrived */
+function applyOutbox() {
+  if (!outOn()) return 0;
+  const fp = store.data.fromPhone || [], done = new Set(fp.map(x => x.id)), map = new Map(fp.filter(x => x.tmpId && x.recordId).map(x => [x.tmpId, x.recordId]));
+  const before = OUT.items.length, r = id => map.get(id) || id;
+  OUT.items = OUT.items.filter(x => !done.has(x.id));
+  OUT.items.forEach(x => {
+    if (x.ctx) for (const k of Object.keys(x.ctx)) x.ctx[k] = r(x.ctx[k]);
+    if (x.kind === 'new' && x.rec.ownerId) x.rec.ownerId = r(x.rec.ownerId);
+    if (x.kind === 'new' && x.rec.contactIds) { x.rec.contactIds = x.rec.contactIds.map(r); x.rec.propertyIds = x.rec.propertyIds.map(r); }
+  });
+  showPending(); saveOut();
+  return before - OUT.items.length;
+}
+function toast(msg) {
+  $$('#m-app .m-toast').forEach(x => x.parentNode.removeChild(x));
+  const el = document.createElement('div'); el.className = 'm-toast'; el.setAttribute('role', 'status'); el.textContent = msg; $('#m-app').appendChild(el);
+  setTimeout(() => el.classList.add('out'), 2600); setTimeout(() => el.parentNode && el.parentNode.removeChild(el), 3000);
+}
+
+/* ---------------------------------------------------------------- how an entry is shown */
+function outLabel(x) {
+  if (x.kind === 'new') return x.ent === 'contacts' ? [t('m.ix.newContact'), 'user'] : x.ent === 'properties' ? [t('m.ix.newProperty'), 'building']
+    : [x.rec.type === 'followup' ? t('m.ix.newFollowup') : t('m.ix.newAction', t('actionType.' + x.rec.type)), x.rec.type];
+  if (x.kind === 'done') return [t('m.ix.doneReported'), 'check'];
+  return [t('htype.' + x.type), HTYPE_IC[x.type] || 'note'];
+}
+function outName(x) {
+  if (x.kind === 'new') return x.ent === 'contacts' ? contactName(x.rec) : x.ent === 'properties' ? x.rec.street : x.rec.title;
+  const c = x.ctx, g = (k, id) => store.get(k, id);
+  if (c.actionId) { const a = g('actions', c.actionId); return a ? actionTitle(a) : '?'; }
+  if (c.projectId) { const p = g('projects', c.projectId); return p ? p.title : '?'; }
+  if (c.contactId) { const k = g('contacts', c.contactId); return k ? contactName(k) : '?'; }
+  const p = g('properties', c.propertyId); return p ? propertyName(p) : '?';
+}
+function outText(x) {
+  if (x.kind !== 'new') return x.text || '';
+  const r = x.rec, who = id => { const c = store.get('contacts', id); return c ? contactName(c) : ''; }, prop = id => { const p = store.get('properties', id); return p ? propertyName(p) : ''; };
+  const line = x.ent === 'contacts' ? [r.categories.map(c => t('cat.' + c)).join(', '), phoneText(phoneStore(r.mobile)), r.email, r.city]
+    : x.ent === 'properties' ? [[r.zip, r.city].join(' ').trim(), t('ptype.' + r.type), t('pstatus.' + r.status), r.ownerId ? t('m.ix.ownerIs', who(r.ownerId)) : '']
+    : [r.type === 'followup' ? t('m.ix.dueOn', fmtDate(r.date)) : fmtDate(r.date), r.area, r.count ? t('m.flyers', r.count) : '', r.channel ? t('channel.' + r.channel) : '', ...r.contactIds.map(who), ...r.propertyIds.map(prop)];
+  return [line.filter(Boolean).join(' · '), r.notes].filter(s => s && s.trim()).join('\n');
+}
+const outState = x => x.state === 'sent' ? [t('m.ix.stSent'), 'acc'] : [t('m.ix.stWait'), 'warn'];
+function outRow(x, inCtx = false) {
+  const [lbl, icon] = outLabel(x), [st, cls] = outState(x), text = outText(x);
+  return `<button class="m-row m-out" data-out-edit="${esc(x.id)}"><span class="m-ic m-out-ic">${ic(icon)}</span>
+    <span class="m-body"><b>${esc(lbl)}${inCtx ? '' : ' · ' + esc(outName(x))}</b>${text ? `<span class="m-text">${esc(text)}</span>` : ''}
+    <small><span class="m-pill ${cls}">${esc(st)}</span> ${esc(stampText(x.at))}</small></span></button>`;
+}
+const sameCtx = (a, b) => ['contactId', 'propertyId', 'projectId', 'actionId'].some(k => a[k] && a[k] === b[k]);
+/* notes made here about a record: on its page, above its history */
+function pendingBlock(ctx) {
+  const list = OUT.items.filter(x => x.kind === 'note' && sameCtx(x.ctx, ctx));
+  return list.length ? `${sec(t('m.ix.notYet'))}<div class="m-group">${list.map(x => outRow(x, true)).join('')}</div>` : '';
+}
+/* links to a record made here: the pill "neu" (lists, people, follow-ups) */
+function markNew(root) {
+  if (!root || !outOn()) return;
+  $$('a[href*="-ip-"]', root).forEach(a => {
+    if (a.querySelector('.m-newpill') || !/^#\/(contact|property|action)\/[A-Z]-ip-/.test(a.getAttribute('href'))) return;
+    const at = a.querySelector('.m-chev, .m-pill:not(.cat)');
+    if (at) at.insertAdjacentHTML('beforebegin', newPill('I-ip-x')); else a.insertAdjacentHTML('beforeend', newPill('I-ip-x'));
+  });
+}
+const newPill = id => isPhoneId(id) ? `<span class="m-pill warn m-newpill">${esc(t('m.ix.new'))}</span>` : '';
+/* on top of a record made here */
+function newBanner(id) {
+  const x = outNew(id); if (!x) return '';
+  return `<div class="m-banner">${ic('upload')}<span><b>${esc(t('m.ix.madeHere'))}</b><br>${esc(outState(x)[0])}</span><button data-out-edit="${esc(x.id)}">${esc(t('m.ix.edit'))}</button></div>`;
+}
+function outboxBar() {
+  if (!outOn() || !OUT.items.length) return '';
+  const w = outWaiting().length, s = OUT.items.length - w;
+  return `<button class="m-outbar ${w ? '' : 'sent'}" data-out-list>${ic(w ? 'upload' : 'check')}<span>${w ? `<b>${esc(t('m.ix.barWait', w))}</b><br>${esc(t('m.ix.barWaitSub'))}`
+    : `<b>${esc(t('m.ix.barSent', s))}</b><br>${esc(t('m.ix.barSentSub'))}`}</span><em>${esc(t(w ? 'm.ix.send' : 'm.ix.show'))}</em></button>`;
+}
+const qaBtn = (icon, label, attrs) => `<button class="m-qa" ${attrs}>${ic(icon)}<span>${esc(label)}</span></button>`;
+const enc = o => esc(JSON.stringify(o));
+
+/* ---------------------------------------------------------------- the forms */
+const DUE_DAYS = [['m.ix.d1', 1], ['m.ix.d3', 3], ['m.ix.d7', 7], ['m.ix.d14', 14]], DAY_SOON = [['m.today', 0], ['m.tomorrow', 1], ['m.ix.d7', 7]];
+const fld = (k, label, v, ph = '', type = 'text', extra = '') => `<label class="m-field"><small>${esc(label)}</small><input data-k="${k}" type="${type}" value="${esc(v ?? '')}" placeholder="${esc(ph)}" ${extra}></label>`;
+const txa = (k, label, v, rows = 3, ph = '') => `<label class="m-field"><small>${esc(label)}</small><textarea data-k="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(v || '')}</textarea></label>`;
+const fbox = (label, inner) => `<div class="m-field"><small>${esc(label)}</small>${inner}</div>`;
+const pickChips = (k, items, cur, multi = false) => `<div class="m-chips wrap">${items.map(([v, l]) => `<button class="m-chip ${(multi ? (cur || []).includes(v) : cur === v) ? 'on' : ''}" data-f-set="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+const pickSeg = (k, items, cur) => `<div class="m-seg m-fseg">${items.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-f-set="${k}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+const byName = (list, name) => list.slice().sort((a, b) => name(a).localeCompare(name(b), 'de'));
+const contactSel = (k, cur) => `<select data-k="${k}"><option value="">${esc(t('m.ix.nobody'))}</option>${byName(store.data.contacts, contactSortName).map(c => `<option value="${c.id}" ${cur === c.id ? 'selected' : ''}>${esc(contactName(c))}${isPhoneId(c.id) ? ' · ' + esc(t('m.ix.new')) : ''}</option>`).join('')}</select>`;
+const propSel = (k, cur) => `<select data-k="${k}"><option value="">${esc(t('m.ix.none'))}</option>${byName(store.data.properties, propertyName).map(p => `<option value="${p.id}" ${cur === p.id ? 'selected' : ''}>${esc(propertyName(p))}${isPhoneId(p.id) ? ' · ' + esc(t('m.ix.new')) : ''}</option>`).join('')}</select>`;
+const fHead = title => `<div class="m-panel-head"><button data-f-cancel>${esc(t('m.cancel'))}</button><b>${esc(title)}</b><button data-f-save class="strong">${esc(t('m.ix.save'))}</button></div>`;
+const fLock = () => `<p class="m-note">${ic('lock')} ${esc(t('m.ix.stays'))}</p>`;
+const fDel = d => d.id ? `<div class="m-group" style="margin-top:22px"><button class="m-row m-action bad" data-f-del="${esc(d.id)}">${ic('trash')}<span>${esc(t('m.ix.delete'))}</span></button></div>` : '';
+const ctxIcon = c => c.contactId ? 'user' : c.projectId ? 'brief' : c.actionId ? 'followup' : 'building';
+
+const noteDraft = (ctx, type = 'note') => ({ form: 'note', ctx, v: { type, text: '' } });
+const contactDraft = () => ({ form: 'contact', v: { kind: 'person', firstName: '', lastName: '', company: '', categories: [], mobile: '', email: '', city: '', notes: '' } });
+const propertyDraft = (ctx = {}) => ({ form: 'property', v: { street: '', zip: '', city: 'Frankfurt am Main', type: 'apartment', status: 'contacted', ownerId: ctx.ownerId || '', notes: '' } });
+function actionDraft(ctx = {}, type = 'followup', notes = '') {
+  const p = ctx.projectId && store.get('projects', ctx.projectId), a = ctx.actionId && store.get('actions', ctx.actionId);
+  return { form: 'action', v: { type, title: '', date: addDays(today(), type === 'followup' ? 7 : 0), area: '', count: '', channel: 'phone',
+    contactId: ctx.contactId || (p && p.customerId) || (a && a.contactIds[0]) || '', propertyId: ctx.propertyId || (p && p.propertyId) || (a && a.propertyIds[0]) || '',
+    projectId: ctx.projectId || (a && a.projectId) || '', notes } };
+}
+function draftOf(x) {
+  if (x.kind !== 'new') return { form: 'note', id: x.id, done: x.kind === 'done', ctx: x.ctx, v: { type: x.type || 'note', text: x.text } };
+  const r = x.rec;
+  if (x.ent === 'contacts') return { form: 'contact', id: x.id, v: { ...r, categories: [...r.categories] } };
+  if (x.ent === 'properties') return { form: 'property', id: x.id, v: { ...r } };
+  return { form: 'action', id: x.id, v: { ...r, count: r.count || '', contactId: r.contactIds[0] || '', propertyId: r.propertyIds[0] || '' } };
+}
+const FORMS = {
+  note: d => `${fHead(d.done ? t('m.ix.doneReported') : d.id ? t('m.ix.editEntry') : t('m.ix.newNote'))}
+    <div class="m-fto">${ic(ctxIcon(d.ctx))}<span>${esc(t('m.ix.about'))} <b>${esc(outName({ kind: 'note', ctx: d.ctx }))}</b></span></div>
+    ${d.done ? '' : pickChips('type', [...PHONE_NOTE_TYPES.map(k => [k, t('htype.' + k)]), ...(d.id ? [] : [['followup', t('actionType.followup')]])], d.v.type)}
+    ${txa('text', d.done ? t('m.ix.doneNote') : t('m.ix.note'), d.v.text, 6, d.done ? '' : t('m.ix.notePh'))}
+    <p class="m-note">${esc(t('m.ix.dateNow', longDay(today())))}</p>${fLock()}${fDel(d)}`,
+  contact: d => { const v = d.v, dup = d.dup && store.get('contacts', d.dup); return `${fHead(d.id ? t('m.ix.editContact') : t('m.ix.newContact'))}
+    ${dup ? `<div class="m-banner warn">${ic('alert')}<span><b>${esc(t('m.ix.exists', contactName(dup)))}</b><br>${esc(t(d.why === 'mail' ? 'm.ix.sameMail' : 'm.ix.sameName'))}</span></div>
+      <div class="m-quick two">${qaBtn('user', t('m.ix.openIt'), `data-f-dupopen="${dup.id}"`)}${qaBtn('plus', t('m.ix.newAnyway'), 'data-f-dupok')}</div>` : ''}
+    ${pickSeg('kind', [['person', t('m.ix.person')], ['org', t('m.ix.org')]], v.kind)}
+    ${v.kind === 'org' ? fld('company', t('m.ix.company'), v.company) : `<div class="m-frow">${fld('firstName', t('f.firstName'), v.firstName)}${fld('lastName', t('f.lastName'), v.lastName)}</div>`}
+    ${fbox(t('m.ix.category'), pickChips('categories', ENUM.category.map(c => [c, t('cat.' + c)]), v.categories, true))}
+    ${fld('mobile', t('f.mobile'), v.mobile, '+49 …', 'tel')}${fld('email', t('f.email'), v.email, '', 'email', 'autocapitalize="off" autocorrect="off"')}${fld('city', t('m.ix.city'), v.city, 'Frankfurt am Main')}
+    ${txa('notes', t('m.notes'), v.notes, 3)}
+    <p class="m-note">${esc(t('m.ix.moreOnMac'))}</p>${fLock()}${fDel(d)}`; },
+  property: d => { const v = d.v; return `${fHead(d.id ? t('m.ix.editProperty') : t('m.ix.newProperty'))}
+    ${fld('street', t('m.ix.street'), v.street, t('m.ix.streetPh'))}
+    <div class="m-frow zip">${fld('zip', t('m.ix.zip'), v.zip, '', 'text', 'inputmode="numeric"')}${fld('city', t('m.ix.city'), v.city)}</div>
+    ${fbox(t('m.ix.ptype'), pickChips('type', ENUM.propertyType.map(x => [x, t('ptype.' + x)]), v.type))}
+    ${fbox(t('m.ix.pstatus'), pickChips('status', ENUM.propertyStatus.map(x => [x, t('pstatus.' + x)]), v.status))}
+    ${fbox(t('m.ix.owner'), contactSel('ownerId', v.ownerId) + `<button class="m-flink" data-f-newowner>${ic('plus')}<span>${esc(t('m.ix.newOwner'))}</span></button>`)}
+    ${txa('notes', t('m.notes'), v.notes, 3)}${fLock()}${fDel(d)}`; },
+  action: d => { const v = d.v, fu = v.type === 'followup', td = today(), pj = v.projectId && store.get('projects', v.projectId);
+    const days = fu ? DUE_DAYS : DAY_SOON, people = v.type === 'followup' || v.type === 'direct';
+    return `${fHead(d.id ? t('m.ix.editAction') : fu ? t('m.ix.newFollowup') : t('m.ix.newActionT'))}
+    ${pickChips('type', ['followup', 'flyer', 'mailing', 'direct'].map(x => [x, t('actionType.' + x)]), v.type)}
+    ${fld('title', fu ? t('m.ix.todo') : t('m.ix.title'), v.title, t('m.ix.titlePh.' + v.type))}
+    ${fbox(fu ? t('m.due') : t('m.date'), pickChips('date', days.map(([l, n]) => [addDays(td, n), t(l)]), v.date) + `<input class="m-fdate" type="date" data-k="date" value="${esc(v.date)}">`)}
+    ${v.type === 'flyer' ? `<div class="m-frow">${fld('area', t('m.area'), v.area, t('m.ix.areaPh'))}${fld('count', t('m.ix.count'), v.count || '', '', 'number', 'inputmode="numeric" min="0"')}</div>` : ''}
+    ${v.type === 'direct' ? fbox(t('m.channel'), pickChips('channel', ENUM.channel.map(c => [c, t('channel.' + c)]), v.channel)) : ''}
+    ${v.type === 'mailing' ? `<p class="m-note">${esc(t('m.ix.mailingNote'))}</p>` : ''}
+    ${people ? fbox(fu ? t('m.ix.withWhom') : t('m.contacts'), contactSel('contactId', v.contactId)) + fbox(t('m.property'), propSel('propertyId', v.propertyId)) : ''}
+    ${pj ? `<div class="m-fto">${ic('brief')}<span>${esc(t('m.project'))}: <b>${esc(pj.title)}</b></span></div>` : ''}
+    ${txa('notes', t('m.ix.noteOpt'), v.notes, 3)}${fLock()}${fDel(d)}`; },
+};
+function drawForm(focus = false) {
+  const d = OUT.draft, open = $('#m-sheet .m-sheet.panel.m-form');
+  if (open) { const y = open.scrollTop; open.innerHTML = FORMS[d.form](d); open.scrollTop = y; }   // a chip changed: no new slide-in
+  else sheet(FORMS[d.form](d), 'panel m-form');
+  if (focus && !d.id) setTimeout(() => { const f = $('#m-sheet [data-k]:not(select):not([type=date])'); if (f) f.focus(); }, 60);
+}
+function startForm(d) { if (!outOn()) return; OUT.draft = d; drawForm(true); }
+function keepDraft() { const d = OUT.draft; if (d) $$('#m-sheet [data-k]').forEach(i => { if (i.type !== 'date' || i.value) d.v[i.dataset.k] = i.value; }); }
+function closeForm() { OUT.draft = null; $('#m-sheet').innerHTML = ''; }
+function addEntry(x) { const it = { ...x, at: nowStamp(), by: myName(), state: 'wait' }; OUT.items.push(it); return it; }
+function saveForm() {
+  keepDraft();
+  const d = OUT.draft, v = d.v, bad = k => { const el = $(`#m-sheet [data-k="${k}"]`); if (el) { el.classList.add('bad'); el.focus(); } };
+  const touch = x => { x.state = 'wait'; };   // changed after sending: it goes along with the next file again
+  let x = d.id ? outItem(d.id) : null;
+  if (d.form === 'note') {
+    if (!d.done && !v.text.trim()) return bad('text');
+    if (x) { Object.assign(x, { type: d.done ? undefined : v.type, text: v.text }); touch(x); }
+    else x = addEntry({ id: nextIds().id, kind: 'note', type: v.type, text: v.text, ctx: d.ctx });
+  } else if (d.form === 'contact') {
+    if (v.kind === 'org' ? !v.company.trim() : !(v.firstName.trim() || v.lastName.trim())) return bad(v.kind === 'org' ? 'company' : 'lastName');
+    const f = { kind: v.kind, firstName: v.kind === 'person' ? v.firstName.trim() : '', lastName: v.kind === 'person' ? v.lastName.trim() : '', company: v.kind === 'org' ? v.company.trim() : '',
+      categories: v.categories, mobile: v.mobile.trim(), email: v.email.trim(), city: v.city.trim(), notes: v.notes };
+    if (!x && !d.dupOk) {
+      const dup = Q.findDuplicate(blankContact({ ...f, id: '?' }));
+      if (dup) { d.dup = dup.id; d.why = f.email && [dup.email, dup.emailPrivate].some(m => norm(m || '') === norm(f.email)) ? 'mail' : 'name'; return drawForm(); }
+    }
+    if (x) { Object.assign(x.rec, f); touch(x); } else { const ids = nextIds('K'); x = addEntry({ id: ids.id, kind: 'new', ent: 'contacts', rec: { id: ids.rec, ...f } }); }
+  } else if (d.form === 'property') {
+    if (!v.street.trim()) return bad('street');
+    const f = { street: v.street.trim(), zip: v.zip.trim(), city: v.city.trim(), type: v.type, status: v.status, notes: v.notes, ownerId: v.ownerId || '' };
+    if (x) { Object.assign(x.rec, f); touch(x); } else { const ids = nextIds('I'); x = addEntry({ id: ids.id, kind: 'new', ent: 'properties', rec: { id: ids.rec, ...f } }); }
+  } else {
+    if (!v.title.trim()) return bad('title');
+    const people = v.type === 'followup' || v.type === 'direct';
+    const f = { type: v.type, title: v.title.trim(), date: ISO_DAY.test(v.date) ? v.date : today(), area: v.type === 'flyer' ? v.area.trim() : '', count: v.type === 'flyer' ? Math.max(0, Math.round(+v.count || 0)) : 0,
+      channel: v.type === 'direct' ? v.channel : '', contactIds: people && v.contactId ? [v.contactId] : [], propertyIds: people && v.propertyId ? [v.propertyId] : [], projectId: v.projectId || '', notes: v.notes };
+    if (x) { Object.assign(x.rec, f); touch(x); } else { const ids = nextIds('A'); x = addEntry({ id: ids.id, kind: 'new', ent: 'actions', rec: { id: ids.rec, ...f } }); }
+  }
+  showPending(); saveOut();
+  const back = d.back, wasNew = !d.id;
+  if (back) { back.v[back.setKey] = x.rec.id; OUT.draft = back; drawForm(); toast(t('m.ix.ownerSet')); return; }
+  closeForm();
+  const href = x.kind === 'new' ? `#/${{ contacts: 'contact', properties: 'property', actions: 'action' }[x.ent]}/${x.rec.id}` : '';
+  if (wasNew && href && location.hash !== href) location.hash = href; else route();
+  toast(wasNew ? t('m.ix.saved') : t('m.ix.changed'));
+}
+function deleteEntry(id) {
+  const x = outItem(id); if (!x) return;
+  let n = 0;
+  OUT.items = OUT.items.filter(i => i !== x);
+  if (x.kind === 'new') {
+    const rid = x.rec.id;
+    OUT.items = OUT.items.filter(i => { const hit = i.ctx && Object.values(i.ctx).includes(rid); if (hit) n++; return !hit; });
+    OUT.items.forEach(i => { if (i.kind !== 'new') return;
+      if (i.rec.ownerId === rid) i.rec.ownerId = '';
+      if (i.rec.contactIds) { i.rec.contactIds = i.rec.contactIds.filter(c => c !== rid); i.rec.propertyIds = i.rec.propertyIds.filter(c => c !== rid); } });
+  }
+  showPending(); saveOut(); closeForm();
+  if (x.kind === 'new' && location.hash.endsWith('/' + x.rec.id)) { if (M.stack.length > 1) history.back(); else location.hash = '#/overview'; } else route();
+  toast(n ? t('m.ix.deletedWith', n) : t('m.ix.deleted'));
+}
+function reportDone(actionId) {
+  const a = store.get('actions', actionId);
+  sheet(`<div class="m-as"><div class="m-as-title">${esc(t('m.ix.doneAsk', actionTitle(a)))}<br><small>${esc(t('m.ix.doneAskSub'))}</small></div>
+    <a href="#" data-out-doneok="${esc(actionId)}">${esc(t('m.ix.doneReport'))}</a><a href="#" data-out-donenote="${esc(actionId)}">${esc(t('m.ix.doneReportNote'))}</a></div>
+    <button class="m-as-cancel" data-close>${esc(t('m.cancel'))}</button>`, 'as');
+}
+
+/* ---------------------------------------------------------------- after a call: back in the app, it offers a note */
+function callPrompt() {
+  const c = M.call && store.get('contacts', M.call.contactId); M.call = null;
+  if (!c || !outOn() || $('#m-sheet').innerHTML) return;
+  sheet(`<div class="m-as"><div class="m-as-title">${esc(t('m.ix.afterCall'))}<br><b>${esc(t('m.ix.callNoteAsk', contactName(c)))}</b></div>
+    <a href="#" data-out-callnote="${esc(c.id)}">${esc(t('m.ix.callNote'))}</a></div><button class="m-as-cancel" data-close>${esc(t('m.ix.notNow'))}</button>`, 'as');
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !M.call) return;
+  if (Date.now() - M.call.at > 1500 && Date.now() - M.call.at < 3 * 3600e3) setTimeout(callPrompt, 300); else M.call = null;
+});
+
+/* ---------------------------------------------------------------- what waits, and sending it */
+function outboxSheet() {
+  const w = outWaiting(), s = OUT.items.filter(x => x.state === 'sent');
+  sheet(`<div class="m-panel-head"><span></span><b>${esc(t('m.ix.title'))}</b><button data-close>${esc(t('m.ready'))}</button></div>
+    ${OUT.items.length ? `${w.length ? `${sec(t('m.ix.secWait'))}<div class="m-group">${w.map(x => outRow(x)).join('')}</div>` : ''}
+      ${s.length ? `${sec(t('m.ix.secSent'))}<div class="m-group">${s.map(x => outRow(x)).join('')}</div>` : ''}
+      <button class="m-btn primary m-send" data-out-send>${ic('upload')}<span>${esc(t(w.length ? 'm.ix.sendN' : 'm.ix.sendAgain', OUT.items.length))}</span></button>
+      <p class="m-note">${esc(t('m.ix.sendHow'))}</p>
+      ${s.length ? `<p class="m-note">${esc(t('m.ix.afterSend'))}</p>` : ''}<p class="m-note">${esc(t('m.ix.tapToEdit'))}</p>`
+    : `<div class="m-empty card">${esc(t('m.ix.nothing'))}</div>`}`, 'panel');
+}
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'iphone';
+function outFile() {
+  const now = new Date(), name = `vom-iphone-${slug(myName())}-${isoDate(now)}-${pad2(now.getHours())}${pad2(now.getMinutes())}.json`;
+  const entries = OUT.items.map(({ state, sentAt, ...e }) => e);
+  const text = JSON.stringify({ app: PHONE_APP, v: 1, device: { id: devId(), name: myName() }, sentAt: now.toISOString(), entries }, null, 1);
+  return new File([text], name, { type: 'application/json' });
+}
+/* the share sheet with the file ("In Dateien sichern"); where it cannot take files, the file is downloaded instead */
+async function sendOut() {
+  if (!outOn() || !OUT.items.length) return;
+  const file = outFile();
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+  } catch (e) { if (e && e.name === 'AbortError') return; showError(t('m.ix.sendFailed')); return; }
+  const at = nowStamp(); OUT.items.forEach(x => { x.state = 'sent'; x.sentAt = at; });
+  saveOut(); route(); toast(t('m.ix.sent'));
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#m-app')) return;
+  const tel = e.target.closest('a[href^="tel:"]');
+  if (tel) { const m = location.hash.match(/^#\/contact\/(.+)$/); M.call = m ? { contactId: m[1], at: Date.now() } : null; return; }   // the call itself goes ahead
+  const el = e.target.closest('[data-out-new],[data-out-create],[data-out-edit],[data-out-done],[data-out-doneok],[data-out-donenote],[data-out-callnote],[data-out-list],[data-out-send],[data-f-save],[data-f-cancel],[data-f-set],[data-f-del],[data-f-newowner],[data-f-dupopen],[data-f-dupok]');
+  if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = el.dataset, ctx = d.ctx ? JSON.parse(d.ctx) : {};
+  if (d.outNew) startForm(noteDraft(JSON.parse(d.outNew)));
+  else if (d.outCreate) startForm(d.outCreate === 'contact' ? contactDraft() : d.outCreate === 'property' ? propertyDraft(ctx) : actionDraft(ctx, d.type || 'followup'));
+  else if (d.outEdit) { const x = outItem(d.outEdit); if (x) { OUT.draft = draftOf(x); drawForm(); } }
+  else if (d.outDone) reportDone(d.outDone);
+  else if (d.outDoneok || d.outDonenote) {
+    const id = nextIds().id; addEntry({ id, kind: 'done', text: '', ctx: { actionId: d.outDoneok || d.outDonenote } }); saveOut();
+    if (d.outDonenote) { $('#m-sheet').innerHTML = ''; OUT.draft = draftOf(outItem(id)); drawForm(true); } else { route(); toast(t('m.ix.doneSaved')); }
+  }
+  else if (d.outCallnote) { $('#m-sheet').innerHTML = ''; startForm(noteDraft({ contactId: d.outCallnote }, 'call')); }
+  else if ('outList' in d) outboxSheet();
+  else if ('outSend' in d) sendOut();
+  else if ('fSave' in d) saveForm();
+  else if ('fCancel' in d) { const back = OUT.draft && OUT.draft.back; if (back) { OUT.draft = back; drawForm(); } else closeForm(); }
+  else if (d.fSet) {
+    keepDraft(); const v = OUT.draft.v, k = d.fSet, val = d.v;
+    if (OUT.draft.form === 'note' && k === 'type' && val === 'followup') { OUT.draft = actionDraft(OUT.draft.ctx, 'followup', v.text); return drawForm(); }
+    if (Array.isArray(v[k])) v[k] = v[k].includes(val) ? v[k].filter(x => x !== val) : [...v[k], val]; else v[k] = val;
+    if (OUT.draft.form === 'action' && k === 'type') v.date = addDays(today(), val === 'followup' ? 7 : 0);
+    drawForm();
+  }
+  else if (d.fDel) deleteEntry(d.fDel);
+  else if ('fNewowner' in d) { keepDraft(); const back = OUT.draft; back.setKey = 'ownerId'; OUT.draft = { ...contactDraft(), back }; OUT.draft.v.categories = ['owner']; drawForm(true); }
+  else if (d.fDupopen) { closeForm(); location.hash = '#/contact/' + d.fDupopen; }
+  else if ('fDupok' in d) { keepDraft(); OUT.draft.dupOk = true; OUT.draft.dup = ''; saveForm(); }
+}, true);
+document.addEventListener('change', e => { if (e.target.id === 'm-by') { prefs.set('m.by', e.target.value.trim()); } });
 
 /* ---------------------------------------------------------------- sheets: which number, settings */
 function sheet(html, cls = '') {
@@ -3539,6 +4107,8 @@ function settingsSheet() {
     ${sec(t('m.file'))}<div class="m-group">${M.demo ? kv(t('m.file'), t('m.demo')) : kv(t('m.file'), M.fileName) + kv(t('m.fileStand'), stampText(store.data.updatedAt)) + kv(t('m.fileRead'), stampText(M.readAt))}
       <label class="m-row m-action">${ic(M.demo ? 'folder' : 'refresh')}<span>${esc(t(M.demo ? 'm.start.pick' : 'm.reread'))}</span><input type="file" id="m-file2" accept=".json,application/json" hidden></label></div>
     <p class="m-note">${esc(t('m.rereadHelp'))}</p>
+    ${outOn() ? `${sec(t('m.ix.byTitle'))}<div class="m-group"><label class="m-field flat"><small>${esc(t('m.ix.byLabel'))}</small><input id="m-by" value="${esc(prefs.get('m.by', ''))}" placeholder="${esc(store.data.settings.ownerName || DEFAULT_OWNER)}" autocomplete="off"></label></div>
+      <p class="m-note">${esc(t('m.ix.byHelp'))}</p>` : ''}
     ${sec(t('m.language'))}${seg([['de', 'Deutsch'], ['en', 'English']], lang, 'lang')}
     ${sec(t('m.theme'))}${seg([['auto', t('m.theme.auto')], ['light', t('m.theme.light')], ['dark', t('m.theme.dark')]], M.theme, 'set-theme')}
     <div class="m-group" style="margin-top:28px"><button class="m-row m-action bad" data-forget>${ic('trash')}<span>${esc(t('m.forget'))}</span></button></div>
@@ -3581,6 +4151,7 @@ function route() {
   bar.innerHTML = barHtml({ back });
   tabs.innerHTML = tabsHtml(tab);
   main.innerHTML = html;
+  markNew(main);
   main.scrollTop = M.scroll[hash] || 0;
   onScroll();
 }
@@ -3615,6 +4186,7 @@ const DB = {
 function loadData(raw, name, readAt = nowStamp(), demo = false) {
   store.data = normalizeData(raw);   // throws for a file that is not ours or too new
   Object.assign(M, { loaded: true, demo, fileName: name, readAt, err: '', stack: [], scroll: {} });
+  return applyOutbox();   // the entries made here: what the Mac has taken over goes, the rest is shown again
 }
 const errText = e => t('m.err.' + (['otherApp', 'newerSchema'].includes(e && e.message) ? e.message : 'notData'));
 function showError(msg) {
@@ -3625,25 +4197,43 @@ async function readFile(file) {
   let raw;
   try { raw = JSON.parse(await file.text()); normalizeData(raw); }
   catch (e) { showError(errText(e)); return; }   // the data read before stays as it is
-  loadData(raw, file.name);
+  const arrived = loadData(raw, file.name);
   try { await DB.set('file', { raw, name: file.name, readAt: M.readAt }); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); }
   catch (e) { console.warn('not kept on the device', e); }
   if (location.hash === '#/overview') route(); else location.hash = '#/overview';
+  if (arrived) toast(t('m.ix.arrived', arrived));
+}
+function forgetAsk() {
+  const n = outWaiting().length;
+  if (!n) return forget();
+  sheet(`<div class="m-as"><div class="m-as-title"><b>${esc(t('m.ix.forgetAsk', n))}</b><br><small>${esc(t('m.ix.forgetAskSub'))}</small></div>
+    <a href="#" class="bad" data-forget-ok>${esc(t('m.forget'))}</a></div><button class="m-as-cancel" data-close>${esc(t('m.cancel'))}</button>`, 'as');
 }
 async function forget() {
-  try { await DB.del('file'); } catch (e) { console.warn(e); }
+  OUT.items = []; OUT.seq = 0;
+  try { await DB.del('file'); await DB.del('outbox'); } catch (e) { console.warn(e); }
   store.data = emptyData(); Object.assign(M, { loaded: false, demo: false, fileName: '', readAt: '', err: '' });
   if (location.hash === '#/start') route(); else location.hash = '#/start';
 }
 function setTheme(v) {
   M.theme = v; prefs.set('m.theme', v);
   if (v === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+  barColour(v);
   document.dispatchEvent(new Event('mvm:theme'));
+}
+/* the strip above the header (status bar) takes its colour from "theme-color". Those tags follow the iPhone's own setting;
+   with "Hell" or "Dunkel" chosen here, both take the app's background, so the strip matches the app. "Automatisch" puts them back. */
+function barColour(v) {
+  const bg = getComputedStyle(document.body).backgroundColor;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+    m.dataset.own ||= m.content;
+    m.content = v === 'auto' ? m.dataset.own : bg;
+  });
 }
 function setLang(l) { lang = l; prefs.set('m.lang', l); document.documentElement.lang = l; document.dispatchEvent(new Event('mvm:lang')); route(); }
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-back],[data-sheet],[data-close],[data-pick],[data-cat],[data-pst],[data-prjst],[data-invst],[data-evseg],[data-acseg],[data-showdone],[data-tlall],[data-lang],[data-set-theme],[data-forget],[data-demo],[data-tab]');
+  const el = e.target.closest('[data-back],[data-sheet],[data-close],[data-pick],[data-cat],[data-pst],[data-prjst],[data-invst],[data-evseg],[data-acseg],[data-showdone],[data-tlall],[data-lang],[data-set-theme],[data-forget],[data-forget-ok],[data-demo],[data-tab]');
   if (!el || !el.closest('#m-app')) return;
   const d = el.dataset;
   if ('back' in d) { if (M.stack.length > 1) history.back(); else location.hash = d.back; }
@@ -3656,11 +4246,12 @@ document.addEventListener('click', e => {
   else if ('invst' in d) { M.invSt = d.invst; route(); }
   else if (d.evseg) { M.evSeg = d.evseg; route(); }
   else if (d.acseg) { M.acSeg = d.acseg; route(); }
-  else if ('showdone' in d) { M.showDone = !M.showDone; $('#m-list').innerHTML = actionsList(); }
+  else if ('showdone' in d) { M.showDone = !M.showDone; $('#m-list').innerHTML = actionsList(); markNew($('#m-list')); }
   else if (d.tlall) { M[d.tlall] = true; route(); }
   else if (d.lang) { setLang(d.lang); if (el.closest('.m-sheet')) settingsSheet(); }
   else if (d.setTheme) { setTheme(d.setTheme); settingsSheet(); }
-  else if ('forget' in d) forget();
+  else if ('forget' in d) forgetAsk();
+  else if ('forgetOk' in d) { e.preventDefault(); forget(); }
   else if ('demo' in d) { loadData(makeSampleData(), '', nowStamp(), true); location.hash = '#/overview'; route(); }
   else if (d.tab && location.hash === '#/' + d.tab) { e.preventDefault(); $('#m-main').scrollTo({ top: 0, behavior: 'smooth' }); }
 });
@@ -3669,6 +4260,7 @@ document.addEventListener('input', e => {
   if (!k) return;
   M.q[k] = e.target.value;
   $('#m-list').innerHTML = { contacts: contactsList, properties: propertiesList, events: eventsList, actions: actionsList, projects: projectsList, customers: customersList, invoices: invoicesList }[k]();
+  markNew($('#m-list'));
 });
 document.addEventListener('change', e => { if (e.target.id === 'm-file' || e.target.id === 'm-file2') { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; } });
 window.addEventListener('hashchange', route);
@@ -3710,6 +4302,7 @@ async function bootMobile() {
   document.documentElement.lang = lang;
   setTheme(prefs.get('m.theme', 'auto'));
   mount(document.body);
+  await loadOut();
   try { const kept = await DB.get('file'); if (kept && kept.raw) loadData(kept.raw, kept.name, kept.readAt); }
   catch (e) { console.warn('no copy on the device', e); }
   if (!M.loaded && location.hash !== '#/start') history.replaceState(null, '', '#/start');
@@ -3718,7 +4311,7 @@ async function bootMobile() {
   /* offline start from the Home Screen: the service worker keeps the app's own files (never data); only over https */
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(e => console.warn('no service worker', e));
 }
-const MVM = { M, store, DB, route, afterTurn, loadData, readFile, forget, setTheme, setLang, mount, version: MOBILE_VERSION };
+const MVM = { M, store, DB, OUT, route, afterTurn, loadData, readFile, forget, setTheme, setLang, mount, outFile, sendOut, version: MOBILE_VERSION };
 if (!window.__MVM_MOCKUP) bootMobile();
 
 </script>
