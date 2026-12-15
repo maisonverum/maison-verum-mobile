@@ -839,7 +839,7 @@ const TEXT = {
     'impact.prjInvoices': n => `${pl(n, 'Rechnung bleibt', 'Rechnungen bleiben')} erhalten, ohne Projekt`, 'impact.prjActions': n => `${pl(n, 'Aktion bleibt', 'Aktionen bleiben')} erhalten, ohne Projekt`,
     'chg.k.projects': 'Projekt', 'chg.kind.projects': 'Projekte', 'chg.f.customerId': 'Kunde', 'chg.f.start': 'Start', 'chg.f.end': 'Ende', 'chg.f.projectId': 'Projekt', 'chg.f.serviceId': 'Leistung',
     'dm.projects': 'Projekte', 'dm.projectsL1': (r, s) => `laufen: ${r} · Leistungen: ${s}`, 'dm.projectsL2': 'mit Kontakten, Rechnungen',
-    'nav.customers': 'Kunden', 'new.menu.customer': 'Kunde', 'new.menu.invoice': 'Rechnung', 'quick.customer': 'Kunde', 'quick.trip': 'Reisekosten', 'new.menu.trip': 'Reisekosten (Fahrt, Übernachtung, Bewirtung …)', 'tr.newTitle': 'Reisekosten erfassen', 'tr.newText': 'Was möchtest du eintragen?', 'quick.invoice': 'Rechnung',
+    'nav.customers': 'Kunden', 'new.menu.customer': 'Kunde', 'new.menu.invoice': 'Rechnung', 'quick.customer': 'Kunde', 'quick.trip': 'Ausgabe', 'new.menu.trip': 'Ausgabe (Abo, Fahrt, Bewirtung …)', 'tr.newTitle': 'Ausgabe erfassen', 'tr.newText': 'Was möchtest du eintragen?', 'quick.invoice': 'Rechnung',
     'add.customer': 'Kunde hinzufügen', 'new.customer': 'Neuer Kunde', 'edit.customer': 'Kunde bearbeiten',
     'f.customerNo': 'Kundennummer', 'f.customerNoPh': 'z. B. MV-1001', 'f.customerSince': 'Kunde seit', 'f.customer': 'Kunde',
     'f.invNo': 'Rechnungsnummer', 'f.invNoParts': 'Rechnungsnummer (Jahr – Kundennr. + lfd. Nr.)', 'inv.part.y': 'Jahr', 'inv.part.c': 'Kundennr.', 'inv.part.s': 'lfd. Nr.', 'f.invDate': 'Rechnungsdatum', 'f.invRef': 'Bezieht sich auf', 'f.invServices': 'Leistungen', 'err.invService': 'Bitte mindestens eine Leistung wählen', 'f.invTitle': 'Beschreibung',
@@ -872,26 +872,24 @@ const TEXT = {
     'chg.k.times': 'Zeit', 'chg.kind.times': 'Zeiten', 'chg.f.minutes': 'Dauer', 'chg.f.tag': 'Leistung', 'chg.f.billable': 'Abrechenbar',
     'dm.times': 'Zeiten', 'dm.timesL1': hm => `${hm} Stunden erfasst`, 'dm.timesEnd': 'Projekt: 0–1', 'xl.hours': 'Stunden',
     /* Reisekosten (trips.js) */
-    'nav.trips': 'Reisekosten', 'tr.capture': 'Erfassen', 'tr.journey': 'Reise',
+    'nav.trips': 'Ausgaben', 'tr.capture': 'Erfassen', 'tr.journey': 'Reise',
     'tr.kind.trip': 'Fahrt', 'tr.kind.hotel': 'Übernachtung', 'tr.kind.event': 'Eventkosten', 'tr.kind.meal': 'Bewirtung',
     'tr.kinds.trip': 'Fahrten', 'tr.kinds.hotel': 'Übernachtungen', 'tr.kinds.event': 'Eventkosten', 'tr.kinds.meal': 'Bewirtungen',
     'tr.add.trip': 'Fahrt erfassen', 'tr.add.hotel': 'Übernachtung erfassen', 'tr.add.event': 'Eventkosten erfassen', 'tr.add.meal': 'Bewirtung erfassen', 'tr.add.journey': 'Reise anlegen',
     'tr.edit.trip': 'Fahrt bearbeiten', 'tr.edit.hotel': 'Übernachtung bearbeiten', 'tr.edit.event': 'Eventkosten bearbeiten', 'tr.edit.meal': 'Bewirtung bearbeiten', 'tr.edit.journey': 'Reise bearbeiten',
     'tr.mode.car': 'Eigener PKW', 'tr.mode.rail': 'Bahn', 'tr.mode.local': 'Nahverkehr', 'tr.mode.flight': 'Flug', 'tr.mode.rental': 'Mietwagen', 'tr.mode.taxi': 'Taxi',
     'tr.receipt.yes': 'Vorhanden', 'tr.receipt.no': 'Fehlt', 'tr.receipt.none': 'Nicht nötig', 'tr.rc.yes': '✓ Beleg', 'tr.rc.no': 'fehlt', 'tr.rc.none': 'nicht nötig',
-    'tr.sub': (y, a, b, c, d) => `${y}: ${pl(a, 'Fahrt', 'Fahrten')} · ${pl(b, 'Übernachtung', 'Übernachtungen')} · ${c} Eventkosten · ${pl(d, 'Bewirtung', 'Bewirtungen')}`,
-    'tr.kpi.travel': 'Fahrtkosten', 'tr.kpi.travelSub': (n, km) => `${pl(n, 'Fahrt', 'Fahrten')} · ${km || 0} km PKW`, 'tr.kpi.hotel': 'Übernachtung',
-    'tr.kpi.meals': 'Verpflegungspauschale', 'tr.kpi.mealsSub': (n, open) => `${pl(n, 'Tag', 'Tage')}${open ? ' · Ausland offen' : ''}`,
-    'tr.kpi.evm': 'Events und Bewirtung', 'tr.kpi.evmSub': 'Bewirtung zu 70 % absetzbar', 'tr.kpi.total': 'Absetzbar gesamt',
+    'tr.sub': (y, a, b, c) => `${y}: ${a} Reisekosten · ${pl(b, 'weitere Ausgabe', 'weitere Ausgaben')} · ${pl(c, 'laufendes Abo', 'laufende Abos')}`,
+    'tr.kpi.total': 'Absetzbar gesamt',
     'tr.view.list': 'Liste', 'tr.view.month': 'Monate', 'tr.view.tax': y => `Steuer ${y}`, 'tr.year': y => `Steuerjahr ${y}`, 'tr.yearAria': 'Steuerjahr',
-    'tr.search': 'Ziel, Anlass, Kontakt, Immobilie …', 'tr.col.date': 'Datum', 'tr.col.kind': 'Art', 'tr.col.what': 'Was · Anlass', 'tr.col.km': 'Einfache km',
+    'tr.search': 'Was, Ziel, Anlass, Kontakt, Projekt …', 'tr.col.date': 'Datum', 'tr.col.kind': 'Art', 'tr.col.what': 'Was · Anlass',
     'tr.col.tax': 'Steuerlich', 'tr.col.receipt': 'Beleg', 'tr.noPurpose': 'Anlass fehlt', 'tr.nights': n => pl(n, 'Nacht', 'Nächte'), 'tr.withBreakfast': 'mit Frühstück',
     'tr.kmCalc': (km, rate) => `${km} km × ${rate}`, 'tr.mealShare': a => `70 % von ${a}`,
     'tr.journeys': y => `Reisen ${y}`, 'tr.journeysSub': 'mehrere Tage – daraus die Verpflegungspauschale',
     'tr.journeyRow': (d, a, b, c, land) => `${pl(d, 'Tag', 'Tage')} · ${pl(a, 'Fahrt', 'Fahrten')} · ${pl(b, 'Übernachtung', 'Übernachtungen')}${c ? ` · ${pl(c, 'Bewirtung', 'Bewirtungen')}` : ''} · ${land}`,
-    'empty.trips': 'Noch keine Reisekosten', 'empty.tripsText': 'Mit „Erfassen“ die erste Fahrt, Übernachtung, Eventkosten oder Bewirtung eintragen.',
-    'tr.months': y => `Monate ${y}`, 'tr.monthsSub': 'was absetzbar ist, je Monat und Art (ohne Verpflegungspauschale)',
-    'tr.mcol.month': 'Monat', 'tr.mcol.n': 'Einträge', 'tr.mcol.km': 'km PKW', 'tr.mcol.trip': 'Fahrten', 'tr.mcol.hotel': 'Übernachtung', 'tr.mcol.event': 'Events', 'tr.mcol.meal': 'Bewirtung 70 %', 'tr.mcol.sum': 'Summe',
+    'empty.trips': 'Noch keine Ausgaben', 'empty.tripsText': 'Mit „Erfassen“ die erste Ausgabe, ein Abo, eine Fahrt, Übernachtung, Eventkosten oder Bewirtung eintragen.',
+    'tr.months': y => `Monate ${y}`, 'tr.monthsSub': 'was absetzbar ist, je Monat und Wofür (ohne Verpflegungspauschale)',
+    'tr.mcol.month': 'Monat', 'tr.mcol.n': 'Einträge', 'tr.mcol.km': 'km PKW', 'tr.mcol.sum': 'Summe',
     'tr.taxTitle': y => `Für WISO Steuer ${y}`, 'tr.taxSub.small': y => `Steuerjahr ${y} · selbständig, Anlage EÜR, brutto`, 'tr.taxSub.vat': y => `Steuerjahr ${y} · selbständig, Anlage EÜR, netto mit Vorsteuer`,
     'tr.taxSub.emp': y => `Steuerjahr ${y} · angestellt, Anlage N`,
     'tr.tcol.what': 'Was · wo in WISO', 'tr.tcol.vat': 'Vorsteuer', 'tr.tcol.net': 'Netto', 'tr.tcol.amount': 'Betrag',
@@ -918,12 +916,12 @@ const TEXT = {
     'tr.c.meals': (n, a) => `${pl(n, 'Bewirtung', 'Bewirtungen')}, zusammen ${a}`, 'tr.c.mealOff': 'wird mit angegeben, mindert den Gewinn aber nicht',
     'tr.c.empMeal': 'bei Angestellten meist nicht absetzbar – zählt nicht mit',
     'tr.taxSum': 'Absetzbar zusammen', 'tr.copy': 'Kopieren', 'tr.copyTip': 'Zahl kopieren', 'tr.copied': v => `„${v}“ kopiert – in WISO einfügen`,
-    'tr.taxNote': 'Grau: wird angegeben, zählt aber nicht mit. Die Wege folgen den Formularen; wo genau WISO Steuer die Felder zeigt, kann sich je Version ändern. Einen Datei-Import für Reisekosten hat WISO Steuer nicht – darum je Wert „Kopieren“ und die Excel-Liste als Nachweis für die Belegablage.',
+    'tr.taxNote': 'Grau: wird angegeben, zählt aber nicht mit. Die Wege folgen den Formularen; wo genau WISO Steuer die Felder zeigt, kann sich je Version ändern. Einen Datei-Import für Ausgaben hat WISO Steuer nicht – darum je Wert „Kopieren“ und die Excel-Liste als Nachweis für die Belegablage.',
     'tr.checks': 'Vor der Steuer prüfen', 'tr.checksOpen': n => `${n} offen`, 'tr.checksOk': 'alles da', 'tr.ckAllOk': 'Alle Einträge haben Anlass, Kilometer bzw. Betrag und Beleg.',
     'tr.ck.purpose': 'Anlass fehlt', 'tr.ck.km': 'Kilometer fehlen', 'tr.ck.cost': 'Betrag fehlt', 'tr.ck.receipt': 'Beleg fehlt',
     'tr.ck.guests': 'Teilnehmer fehlen (Pflicht auf dem Bewirtungsbeleg)', 'tr.ck.rate': land => `Tagessatz ${land} aus der BMF-Liste fehlt`,
     'tr.proof': 'Nachweis', 'tr.proofSub': 'für die Belegablage oder das Finanzamt', 'tr.xlsxBtn': y => `Excel-Liste ${y}`,
-    'tr.proofNote': 'Ein Blatt mit jedem Eintrag (Datum, Art, Von, Nach bzw. Ort, Anlass, Bezug und Teilnehmer, km, Betrag, MwSt., abziehbar, Beleg), eins mit den Reisen und eins mit den Summen wie links.',
+    'tr.proofNote': 'Ein Blatt mit jedem Eintrag (Datum, Art, Von, Nach bzw. Ort oder Was, Anlass, Bezug und Teilnehmer, km, Betrag, MwSt., abziehbar, Wofür, Bezahlt mit, Beleg und Beleg-Datei), eins mit den Reisen, eins mit den Abos und eins mit den Summen wie links.',
     'tr.settings': 'Deine Angaben', 'tr.settingsSub': 'gelten für alle Jahre', 'tr.set.role': 'Steuerlich', 'tr.role.self': 'Selbständig (Anlage EÜR)', 'tr.role.emp': 'Angestellt (Anlage N)',
     'tr.set.vat': 'Umsatzsteuer', 'tr.vat.small': 'Kleinunternehmerin – brutto', 'tr.vat.vat': 'Mit Vorsteuerabzug – netto',
     'tr.set.home': 'Start der Fahrten', 'tr.set.homePh': 'z. B. Büro, Grüneburgweg 12', 'tr.set.homeHelp': 'Steht bei einer neuen Fahrt unter „Von“.',
@@ -958,20 +956,97 @@ const TEXT = {
     'tr.saveMore': 'Speichern und weitere', 'tr.saved': (k, a) => `${k} gespeichert · ${a}`, 'tr.savedNoPurpose': ' · Anlass fehlt noch', 'tr.deleted': k => `${k} gelöscht`,
     'tr.jSaved': title => `Reise „${title}“ gespeichert`, 'tr.jDeleted': 'Reise gelöscht',
     'err.trKm': 'Bitte die Kilometer eintragen', 'err.trJourneyEnd': 'Liegt vor dem Beginn',
-    'tr.boxN': n => n === 1 ? 'Eintrag' : 'Einträge', 'tr.boxKm': 'km PKW', 'tr.boxDed': 'absetzbar', 'tr.boxAll': n => `Alle ${n} unter Reisekosten`,
+    'tr.boxN': n => n === 1 ? 'Eintrag' : 'Einträge', 'tr.boxKm': 'km PKW', 'tr.boxDed': 'absetzbar', 'tr.boxAll': n => `Alle ${n} unter Ausgaben`,
     'tr.boxNone': 'Noch nichts erfasst. „Hinzufügen“ trägt einen Eintrag mit Bezug auf diese Seite ein.', 'tr.boxMeet': n => `Termin mit ${n}`,
     'tr.sg.went': 'Schon gefahren', 'tr.sg.purposes': 'Frühere Anlässe', 'tr.sg.props': 'Immobilien', 'tr.sg.events': 'Events', 'tr.sg.contacts': 'Kontakte', 'tr.sg.noAddress': 'keine Adresse hinterlegt', 'tr.sg.hotels': 'Schon übernachtet', 'tr.sg.meals': 'Schon bewirtet', 'tr.sg.what': 'Wofür',
     'tr.sg.whatList': ['Eintritt', 'Teilnahmegebühr', 'Messeticket', 'Catering und Getränke', 'Standmiete', 'Garderobe'],
-    'tr.xl.file': 'reisekosten', 'tr.xl.entries': y => `Einträge ${y}`, 'tr.xl.journeys': y => `Reisen ${y}`, 'tr.xl.journeysAll': 'Reisen', 'tr.xl.sums': y => `Summen ${y}`,
+    'tr.xl.file': 'ausgaben', 'tr.xl.entries': y => `Einträge ${y}`, 'tr.xl.journeys': y => `Reisen ${y}`, 'tr.xl.journeysAll': 'Reisen', 'tr.xl.sums': y => `Summen ${y}`,
     'tr.xl.toPlace': 'Nach / Ort', 'tr.xl.ref': 'Bezug, Teilnehmer', 'tr.xl.amount': 'Betrag €', 'tr.xl.vat': 'MwSt. %', 'tr.xl.ded': 'Abziehbar €', 'tr.xl.yes': 'ja', 'tr.xl.no': 'nein',
     'tr.xl.days': 'Tage', 'tr.xl.breakfasts': 'Frühstück gestellt', 'tr.xl.allow': 'Verpflegung €', 'tr.xl.item': 'Posten',
-    'tr.xl.s.car': km => `Eigener PKW: ${km} km × 0,30 €`, 'tr.xl.s.extra': 'Parken, Maut', 'tr.xl.s.rail': 'Bahn und Nahverkehr', 'tr.xl.s.flight': 'Flüge', 'tr.xl.s.rental': 'Mietwagen, Taxi',
-    'tr.xl.s.hotel': 'Übernachtung', 'tr.xl.s.allow': 'Verpflegungsmehraufwand', 'tr.xl.s.event': 'Eventkosten', 'tr.xl.s.meal': 'Bewirtung gesamt', 'tr.xl.s.mealDed': 'Bewirtung abziehbar (70 %)',
     'tr.xl.s.total': 'Absetzbar zusammen',
-    'chg.k.trips': 'Reisekosten', 'chg.kind.trips': 'Reisekosten', 'chg.k.journeys': 'Reise', 'chg.f.purpose': 'Anlass', 'chg.f.cost': 'Betrag', 'chg.f.vat': 'MwSt.', 'chg.f.receipt': 'Beleg',
+    'chg.k.trips': 'Ausgabe', 'chg.kind.trips': 'Ausgaben', 'chg.k.journeys': 'Reise', 'chg.f.purpose': 'Anlass', 'chg.f.cost': 'Betrag', 'chg.f.vat': 'MwSt.', 'chg.f.receipt': 'Beleg',
     'chg.f.eventId': 'Event', 'chg.f.journeyId': 'Reise', 'chg.f.km': 'Kilometer', 'chg.f.extra': 'Parken, Maut', 'chg.f.round': 'Hin und zurück', 'chg.f.nights': 'Nächte',
     'chg.f.breakfast': 'Frühstück', 'chg.f.place': 'Ort', 'chg.f.what': 'Wofür', 'chg.f.tip': 'Trinkgeld', 'chg.f.away': 'Unterwegs', 'chg.f.rate8': 'Tagessatz An-/Abreise', 'chg.f.rate24': 'Tagessatz 24 Std.',
-    'dm.trips': 'Reisekosten', 'dm.tripsL1': km => `${km} km mit dem eigenen PKW`, 'dm.journeys': 'Reisen', 'dm.journeysL1': 'mehrere Tage, ein Land', 'dm.journeysEnd': 'Reise: 0–1',
+    'dm.trips': 'Ausgaben', 'dm.tripsL1': km => `${km} km mit dem eigenen PKW`, 'dm.journeys': 'Reisen', 'dm.journeysL1': 'mehrere Tage, ein Land', 'dm.journeysEnd': 'Reise: 0–1',
+    /* Ausgaben (1.13): other costs, "Wofür", "Bezahlt mit", receipt files, subscriptions */
+    'tr.kind.cost': 'Ausgabe', 'tr.kinds.cost': 'Weitere Ausgaben', 'tr.add.cost': 'Ausgabe erfassen', 'tr.edit.cost': 'Ausgabe bearbeiten',
+    'tr.sub1': 'Abo', 'tr.add.sub': 'Abo erfassen', 'tr.edit.sub': n => `Abo: ${n}`, 'tr.gift': 'Geschenk', 'tr.view.subs': 'Abos',
+    'tr.cat.abo': 'Abos und Software', 'tr.cat.ads': 'Werbung und Marketing', 'tr.cat.gift': 'Geschenke an Geschäftspartner', 'tr.cat.fee': 'Mitgliedschaften und Beiträge',
+    'tr.cat.phone': 'Telefon und Internet', 'tr.cat.office': 'Bürobedarf, Porto, Fachliteratur', 'tr.cat.learn': 'Fortbildung (Seminare, Kurse)', 'tr.cat.tools': 'Arbeitsmittel (Laptop, Möbel …)',
+    'tr.cat.material': 'Material und Fremdleistung (Projekt)', 'tr.cat.other': 'Sonstiges',
+    'tr.catShort.abo': 'Abo, Software', 'tr.catShort.ads': 'Werbung', 'tr.catShort.gift': 'Geschenk', 'tr.catShort.fee': 'Beitrag', 'tr.catShort.phone': 'Telefon, Internet',
+    'tr.catShort.office': 'Büro, Porto', 'tr.catShort.learn': 'Fortbildung', 'tr.catShort.tools': 'Arbeitsmittel', 'tr.catShort.material': 'Material', 'tr.catShort.other': 'Sonstiges',
+    'tr.scope.project': 'Projekt', 'tr.scope.bd': 'Business Development', 'tr.scope.general': 'Allgemein',
+    'tr.paid.biz': 'Geschäftskonto', 'tr.paid.card': 'Geschäftskarte', 'tr.paid.private': 'Privat', 'tr.paidList.biz': 'Geschäftskonto', 'tr.paidList.card': 'Geschäftskarte', 'tr.paidList.private': 'privat bezahlt',
+    'tr.life.one': 'Computer oder Software – im selben Jahr', 'tr.life.more': 'Anderes – über mehrere Jahre',
+    'tr.f.scope': 'Wofür', 'tr.f.paidWith': 'Bezahlt mit', 'tr.f.cat': 'Kostenart', 'tr.f.paidOn': 'Bezahlt am', 'tr.f.costWhat': 'Was / bei wem', 'tr.f.costWhatPh': 'z. B. Visitenkarten, Moo',
+    'tr.f.costPurposePh': 'z. B. Akquise Vermietung, Exposés', 'tr.f.recipients': 'Kontakte – bei Geschenken: Empfänger', 'tr.f.file': 'Beleg-Datei', 'tr.f.life': 'Über 800 € netto: Abschreibung',
+    'tr.f.subName': 'Abo', 'tr.f.subNamePh': 'z. B. Canva Pro', 'tr.f.provider': 'Anbieter', 'tr.f.providerPh': 'z. B. Canva Pty Ltd, Australien', 'tr.f.abroad': 'Anbieter sitzt in',
+    'tr.f.subAmount': 'Betrag je Zahlung (€, brutto)', 'tr.f.share': 'Geschäftlicher Anteil (%)', 'tr.f.rhythm': 'Zahlung', 'tr.f.term': 'Laufzeit', 'tr.f.notice': 'Kündigen',
+    'tr.f.subStart': 'Seit', 'tr.f.subEnd': 'Gekündigt zum (optional)', 'tr.f.subPurpose': 'Wofür nutzt du es?', 'tr.f.subPurposePh': 'z. B. Exposés und Social Media',
+    'tr.abroad.de': 'Deutschland', 'tr.abroad.eu': 'EU-Ausland', 'tr.abroad.world': 'außerhalb der EU',
+    'tr.rhythm.month': 'monatlich', 'tr.rhythm.quarter': 'vierteljährlich', 'tr.rhythm.year': 'jährlich',
+    'tr.term.1': 'monatlich kündbar', 'tr.term.12': '12 Monate', 'tr.term.24': '24 Monate',
+    'tr.notice.0': 'bis zum Ende der Laufzeit', 'tr.notice.1': '1 Monat vorher', 'tr.notice.3': '3 Monate vorher',
+    'tr.file.label': 'Beleg', 'tr.file.drop': 'PDF oder Foto hierher ziehen – oder klicken zum Auswählen', 'tr.file.open': 'Öffnen', 'tr.file.remove': 'Entfernen',
+    'tr.file.where': p => `im Datenordner › ${p}`, 'tr.file.pending': 'wird beim Speichern in den Datenordner kopiert',
+    'tr.file.noFolder': 'Beleg-Dateien liegen im Datenordner – dafür erst oben den Datenordner wählen.', 'tr.file.saved': p => `Beleg abgelegt: ${p}`,
+    'tr.file.failed': 'Der Beleg konnte nicht in den Datenordner kopiert werden.', 'tr.file.missing': p => `Beleg nicht gefunden: ${p}`,
+    'tr.file.removed': 'Verknüpfung entfernt – die Datei bleibt im Ordner „Belege“.',
+    'tr.calc.giftWho': 'Bei Geschenken den Empfänger als ersten Kontakt eintragen – die 50-€-Grenze gilt je Person und Jahr.',
+    'tr.calc.giftSum': (n, y, s) => `Geschenke an ${n} ${y}: ${s} von 50 €.`, 'tr.calc.giftOver': (n, y, s) => `Geschenke an ${n} ${y}: ${s} – über 50 €, damit insgesamt nicht absetzbar.`,
+    'tr.calc.gwg': n => `${n} netto – bis 800 €: geringwertiges Wirtschaftsgut, sofort absetzbar.`,
+    'tr.calc.afa': n => `${n} netto – über 800 €: Abschreibung; Computer und Software im selben Jahr (Nutzungsdauer 1 Jahr).`,
+    'tr.calc.afaMore': n => `${n} netto – über 800 €: wird über mehrere Jahre abgeschrieben; in WISO im Anlageverzeichnis eintragen, hier nicht mitgezählt.`,
+    'tr.calc.asSub': 'Kommt das regelmäßig?', 'tr.calc.asSubBtn': 'Als Abo anlegen',
+    'tr.calc.private': 'Privat bezahlt: zählt trotzdem als Betriebsausgabe; vermerkt in der Steuer-Ansicht und in der Excel-Liste.',
+    'tr.sc.ended': d => `Gekündigt zum ${d} – keine weiteren Zahlungen.`, 'tr.sc.next': d => `Nächste Zahlung ${d}`,
+    'tr.sc.deadline': (term, by) => `Laufzeit endet ${term}, kündigen spätestens bis <b>${by}</b>`, 'tr.sc.booked': n => `Das Tool bucht jede Zahlung selbst als Ausgabe (${n} bisher).`,
+    'tr.sc.hint': 'Betrag und Beginn eintragen.', 'tr.sc.abroad': 'Anbieter im Ausland: Umsatzsteuer nach § 13b UStG (Reverse Charge) prüfen – das gilt auch für Kleinunternehmerinnen.',
+    'tr.subCreated': (n, k) => `Abo „${n}“ angelegt · ${pl(k, 'Zahlung', 'Zahlungen')} gebucht`, 'tr.subSaved': n => `Abo „${n}“ gespeichert`, 'tr.subDelTitle': 'Abo löschen?',
+    'tr.subDelText': (n, k) => `„${n}“ und ${k === 1 ? 'seine gebuchte Zahlung verschwindet' : `seine ${k} gebuchten Zahlungen verschwinden`} aus den Ausgaben. Ist es gekündigt, trag besser „Gekündigt zum“ ein – dann bleiben die Zahlungen.`,
+    'tr.subDeleted': n => `Abo „${n}“ gelöscht`,
+    'tr.allKinds': 'Alle Arten', 'tr.grpTravel': 'Reisen und Bewirtung', 'tr.grpCost': 'Weitere Ausgaben', 'tr.col.scope': 'Wofür · bezahlt',
+    'tr.giftOver': a => `über 50 € je Person (${a})`, 'tr.giftWho': a => `Empfänger fehlt (${a})`, 'tr.afa': a => `Abschreibung, 1 Jahr (${a})`, 'tr.afaMore': a => `über Jahre – in WISO (${a})`,
+    'tr.shareOf': (p, a) => `${p} % von ${a}`,
+    'tr.kpi.totalSub': a => `mit Verpflegungspauschale ${a}`, 'tr.kpi.project': 'Projekte', 'tr.kpi.projectSub': n => pl(n, 'Eintrag', 'Einträge'),
+    'tr.kpi.bd': 'Business Development', 'tr.kpi.bdSub': 'Akquise, Events, Bewirtung, Werbung', 'tr.kpi.general': 'Allgemein', 'tr.kpi.generalSub': 'Büro, Beiträge, Fortbildung',
+    'tr.kpi.subs': 'Abos im Monat', 'tr.kpi.subsSub': (n, y) => `${n} laufend · ${y} im Jahr`,
+    'tr.mcol.project': 'Projekte', 'tr.mcol.bd': 'Business Development', 'tr.mcol.general': 'Allgemein',
+    'tr.subs': 'Abos', 'tr.subsSub': 'Das Tool bucht jede Zahlung selbst als Ausgabe.', 'tr.subsRun': 'laufend', 'tr.subsMonth': 'im Monat', 'tr.subsYear': 'im Jahr',
+    'tr.scol.name': 'Abo', 'tr.scol.scope': 'Wofür · bezahlt', 'tr.scol.amount': 'Betrag', 'tr.scol.next': 'Nächste Zahlung', 'tr.scol.cancel': 'Kündigen',
+    'tr.endedAt': d => `gekündigt zum ${d}`, 'tr.cancelBy': d => `bis ${d}`, 'tr.termTo': (d, term) => `zum ${d} · Laufzeit ${term}`, 'tr.perMonth': a => `${a} im Monat`,
+    'tr.sharePct': p => `${p} % geschäftlich`, 'tr.abroadWarn': 'Ausland – Reverse Charge prüfen',
+    'tr.deadlines': 'Kündigungsfristen', 'tr.deadlinesSub': 'die nächsten 60 Tage – Verträge mit 12 oder 24 Monaten Laufzeit',
+    'tr.deadlineRow': (by, n, term, len) => `<b>${by}</b> · ${n} – sonst verlängert es sich ab ${term} um ${len}`,
+    'empty.subs': 'Noch keine Abos', 'empty.subsText': 'Software, Mitgliedschaften, Telefon: einmal erfassen – das Tool bucht jede Zahlung selbst und zeigt die Kündigungsfristen.',
+    'tr.grp.cost': 'Weitere Betriebsausgaben', 'tr.grp.costEmp': 'Weitere Werbungskosten',
+    'tr.t.self.c-abo': 'Software und Abos', 'tr.w.self.c-abo': 'EÜR › Laufende EDV-Kosten',
+    'tr.t.self.c-ads': 'Werbung und Marketing', 'tr.w.self.c-ads': 'EÜR › Werbekosten (z. B. Inserate, Werbespots, Plakate)',
+    'tr.t.self.c-fee': 'Mitgliedschaften und Beiträge', 'tr.w.self.c-fee': 'EÜR › Beiträge, Gebühren, Abgaben und Versicherungen',
+    'tr.t.self.c-phone': 'Telefon und Internet', 'tr.w.self.c-phone': 'EÜR › Aufwendungen für Telekommunikation',
+    'tr.t.self.c-office': 'Bürobedarf, Porto, Fachliteratur', 'tr.w.self.c-office': 'EÜR › Arbeitsmittel (z. B. Bürobedarf, Porto, Fachliteratur)',
+    'tr.t.self.c-learn': 'Fortbildung', 'tr.w.self.c-learn': 'EÜR › Fortbildungskosten (ohne Reisekosten)',
+    'tr.t.self.c-material': 'Material und Fremdleistungen', 'tr.w.self.c-material': 'EÜR › Waren, Rohstoffe und Hilfsstoffe bzw. bezogene Fremdleistungen',
+    'tr.t.self.c-other': 'Sonstiges', 'tr.w.self.c-other': 'EÜR › Übrige unbeschränkt abziehbare Betriebsausgaben',
+    'tr.t.self.giftOk': 'Geschenke – abziehbar', 'tr.w.self.giftOk': 'EÜR › Geschenke (abziehbar)',
+    'tr.t.self.giftOff': 'Geschenke – nicht abziehbar', 'tr.w.self.giftOff': 'EÜR › Geschenke (nicht abziehbar) – über 50 € je Person und Jahr oder ohne Empfänger',
+    'tr.t.self.gwg': 'Arbeitsmittel bis 800 € netto', 'tr.w.self.gwg': 'EÜR › Aufwendungen für geringwertige Wirtschaftsgüter',
+    'tr.t.self.afa': 'Computer und Software über 800 € netto', 'tr.w.self.afa': 'EÜR › AfA auf bewegliche Wirtschaftsgüter (Nutzungsdauer 1 Jahr)',
+    'tr.t.self.afaMore': 'Anschaffungen über 800 € netto, über Jahre', 'tr.w.self.afaMore': 'EÜR › AfA auf bewegliche Wirtschaftsgüter – in WISO im Anlageverzeichnis; hier nicht mitgezählt',
+    'tr.t.emp.work': 'Arbeitsmittel', 'tr.w.emp.work': 'Anlage N › Werbungskosten › Arbeitsmittel',
+    'tr.t.emp.other': 'Weitere Ausgaben', 'tr.w.emp.other': 'Anlage N › Werbungskosten › Weitere Werbungskosten',
+    'tr.c.giftOk': n => `${pl(n, 'Geschenk', 'Geschenke')} · höchstens 50 € je Person und Jahr`, 'tr.c.giftOff': n => pl(n, 'Geschenk', 'Geschenke'),
+    'tr.ck.giftWho': 'Empfänger des Geschenks fehlt', 'tr.ck.giftOver': (n, s) => `Geschenke an ${n}: ${s} – über 50 €, nicht absetzbar`,
+    'tr.ck.afa': n => `${n} netto – in WISO als Abschreibung eintragen (Nutzungsdauer 1 Jahr)`, 'tr.ck.afaMore': n => `${n} netto – in WISO im Anlageverzeichnis eintragen (Abschreibung über Jahre)`,
+    'tr.ck.abroad': () => 'Abo aus dem Ausland – Reverse Charge prüfen',
+    'tr.privNote': (n, a) => `Privat bezahlt: ${pl(n, 'Eintrag', 'Einträge')}, ${a} – zählen mit; in der Excel-Liste in der Spalte „Bezahlt mit“.`,
+    'tr.navTip': n => `${pl(n, 'Abo', 'Abos')} in den nächsten 30 Tagen kündigen – sonst verlängert es sich`,
+    'err.trProject': 'Bitte ein Projekt wählen', 'err.trSubEnd': 'Liegt vor dem Beginn', 'tr.sg.costs': 'Frühere Ausgaben',
+    'tr.xl.share': 'Anteil %', 'tr.xl.perMonth': '€ im Monat', 'tr.xl.cancelBy': 'Kündigen bis', 'tr.xl.counts': 'Zählt', 'tr.xl.notCounted': 'zählt nicht', 'tr.xl.where': 'Wo in WISO', 'tr.xl.net': '(netto)',
+    'chg.k.subs': 'Abo', 'chg.f.cat': 'Kostenart', 'chg.f.scope': 'Wofür', 'chg.f.paidWith': 'Bezahlt mit', 'chg.f.life': 'Abschreibung', 'chg.f.receiptFile': 'Beleg-Datei', 'chg.f.provider': 'Anbieter',
+    'chg.f.abroad': 'Anbieter sitzt in', 'chg.f.rhythm': 'Zahlung', 'chg.f.term': 'Laufzeit', 'chg.f.notice': 'Kündigen', 'chg.f.share': 'Geschäftlicher Anteil',
+    'dm.subs': 'Abos', 'dm.subsL1': n => `${n} laufend`, 'dm.subsEnd': 'bucht Zahlungen',
     'inv.navTip': (n, o) => `${pl(n, 'offene Rechnung', 'offene Rechnungen')}${o ? `, ${o} überfällig` : ''}`,
     'inv.kpiYear': (y, n) => `Umsatz ${y} · ${pl(n, 'Rechnung', 'Rechnungen')}`, 'inv.kpiPaid': 'davon bezahlt',
     'inv.kpiOpen': n => `offen · ${pl(n, 'Rechnung', 'Rechnungen')}`, 'inv.kpiOver': n => `überfällig · ${pl(n, 'Rechnung', 'Rechnungen')}`,
@@ -1415,7 +1490,7 @@ const TEXT = {
     'impact.prjInvoices': n => `${pl(n, 'invoice stays', 'invoices stay')}, without the project`, 'impact.prjActions': n => `${pl(n, 'action stays', 'actions stay')}, without the project`,
     'chg.k.projects': 'Project', 'chg.kind.projects': 'Projects', 'chg.f.customerId': 'Customer', 'chg.f.start': 'Start', 'chg.f.end': 'End', 'chg.f.projectId': 'Project', 'chg.f.serviceId': 'Service',
     'dm.projects': 'Projects', 'dm.projectsL1': (r, s) => `running: ${r} · services: ${s}`, 'dm.projectsL2': 'with contacts, invoices',
-    'nav.customers': 'Customers', 'new.menu.customer': 'Customer', 'new.menu.invoice': 'Invoice', 'quick.customer': 'Customer', 'quick.trip': 'Travel costs', 'new.menu.trip': 'Travel costs (trip, hotel stay, business meal …)', 'tr.newTitle': 'Add travel costs', 'tr.newText': 'What would you like to enter?', 'quick.invoice': 'Invoice',
+    'nav.customers': 'Customers', 'new.menu.customer': 'Customer', 'new.menu.invoice': 'Invoice', 'quick.customer': 'Customer', 'quick.trip': 'Expense', 'new.menu.trip': 'Expense (subscription, trip, business meal …)', 'tr.newTitle': 'Add an expense', 'tr.newText': 'What would you like to enter?', 'quick.invoice': 'Invoice',
     'add.customer': 'Add customer', 'new.customer': 'New customer', 'edit.customer': 'Edit customer',
     'f.customerNo': 'Customer number', 'f.customerNoPh': 'e.g. MV-1001', 'f.customerSince': 'Customer since', 'f.customer': 'Customer',
     'f.invNo': 'Invoice number', 'f.invNoParts': 'Invoice number (year – cust. no. + no.)', 'inv.part.y': 'Year', 'inv.part.c': 'Cust. no.', 'inv.part.s': 'No.', 'f.invDate': 'Invoice date', 'f.invRef': 'Relates to', 'f.invServices': 'Services', 'err.invService': 'Please choose at least one service', 'f.invTitle': 'Description',
@@ -1448,26 +1523,24 @@ const TEXT = {
     'chg.k.times': 'Time', 'chg.kind.times': 'Times', 'chg.f.minutes': 'Duration', 'chg.f.tag': 'Service', 'chg.f.billable': 'Billable',
     'dm.times': 'Times', 'dm.timesL1': hm => `${hm} hours recorded`, 'dm.timesEnd': 'project: 0–1', 'xl.hours': 'Hours',
     /* Reisekosten (trips.js) */
-    'nav.trips': 'Travel costs', 'tr.capture': 'Add', 'tr.journey': 'Journey',
+    'nav.trips': 'Expenses', 'tr.capture': 'Add', 'tr.journey': 'Journey',
     'tr.kind.trip': 'Trip', 'tr.kind.hotel': 'Hotel stay', 'tr.kind.event': 'Event costs', 'tr.kind.meal': 'Business meal',
     'tr.kinds.trip': 'Trips', 'tr.kinds.hotel': 'Hotel stays', 'tr.kinds.event': 'Event costs', 'tr.kinds.meal': 'Business meals',
     'tr.add.trip': 'Add trip', 'tr.add.hotel': 'Add hotel stay', 'tr.add.event': 'Add event costs', 'tr.add.meal': 'Add business meal', 'tr.add.journey': 'New journey',
     'tr.edit.trip': 'Edit trip', 'tr.edit.hotel': 'Edit hotel stay', 'tr.edit.event': 'Edit event costs', 'tr.edit.meal': 'Edit business meal', 'tr.edit.journey': 'Edit journey',
     'tr.mode.car': 'Own car', 'tr.mode.rail': 'Train', 'tr.mode.local': 'Local transport', 'tr.mode.flight': 'Flight', 'tr.mode.rental': 'Rental car', 'tr.mode.taxi': 'Taxi',
     'tr.receipt.yes': 'Available', 'tr.receipt.no': 'Missing', 'tr.receipt.none': 'Not needed', 'tr.rc.yes': '✓ Receipt', 'tr.rc.no': 'missing', 'tr.rc.none': 'not needed',
-    'tr.sub': (y, a, b, c, d) => `${y}: ${pl(a, 'trip', 'trips')} · ${pl(b, 'hotel stay', 'hotel stays')} · ${c} event costs · ${pl(d, 'business meal', 'business meals')}`,
-    'tr.kpi.travel': 'Travel', 'tr.kpi.travelSub': (n, km) => `${pl(n, 'trip', 'trips')} · ${km || 0} km by car`, 'tr.kpi.hotel': 'Hotel stays',
-    'tr.kpi.meals': 'Meal allowance', 'tr.kpi.mealsSub': (n, open) => `${pl(n, 'day', 'days')}${open ? ' · abroad open' : ''}`,
-    'tr.kpi.evm': 'Events and meals', 'tr.kpi.evmSub': 'business meals 70 % deductible', 'tr.kpi.total': 'Deductible in total',
+    'tr.sub': (y, a, b, c) => `${y}: ${pl(a, 'travel entry', 'travel entries')} · ${pl(b, 'other expense', 'other expenses')} · ${pl(c, 'running subscription', 'running subscriptions')}`,
+    'tr.kpi.total': 'Deductible in total',
     'tr.view.list': 'List', 'tr.view.month': 'Months', 'tr.view.tax': y => `Tax ${y}`, 'tr.year': y => `Tax year ${y}`, 'tr.yearAria': 'Tax year',
-    'tr.search': 'Destination, purpose, contact, property …', 'tr.col.date': 'Date', 'tr.col.kind': 'Kind', 'tr.col.what': 'What · purpose', 'tr.col.km': 'One-way km',
+    'tr.search': 'What, destination, purpose, contact, project …', 'tr.col.date': 'Date', 'tr.col.kind': 'Kind', 'tr.col.what': 'What · purpose',
     'tr.col.tax': 'For tax', 'tr.col.receipt': 'Receipt', 'tr.noPurpose': 'Purpose missing', 'tr.nights': n => pl(n, 'night', 'nights'), 'tr.withBreakfast': 'with breakfast',
     'tr.kmCalc': (km, rate) => `${km} km × ${rate}`, 'tr.mealShare': a => `70 % of ${a}`,
     'tr.journeys': y => `Journeys ${y}`, 'tr.journeysSub': 'several days – they give the meal allowance',
     'tr.journeyRow': (d, a, b, c, land) => `${pl(d, 'day', 'days')} · ${pl(a, 'trip', 'trips')} · ${pl(b, 'hotel stay', 'hotel stays')}${c ? ` · ${pl(c, 'business meal', 'business meals')}` : ''} · ${land}`,
-    'empty.trips': 'No travel costs yet', 'empty.tripsText': 'Use “Add” to enter the first trip, hotel stay, event costs or business meal.',
-    'tr.months': y => `Months ${y}`, 'tr.monthsSub': 'what is deductible, per month and kind (without the meal allowance)',
-    'tr.mcol.month': 'Month', 'tr.mcol.n': 'Entries', 'tr.mcol.km': 'km by car', 'tr.mcol.trip': 'Trips', 'tr.mcol.hotel': 'Hotel', 'tr.mcol.event': 'Events', 'tr.mcol.meal': 'Meals 70 %', 'tr.mcol.sum': 'Total',
+    'empty.trips': 'No expenses yet', 'empty.tripsText': 'Use “Add” to enter the first expense, a subscription, a trip, hotel stay, event costs or business meal.',
+    'tr.months': y => `Months ${y}`, 'tr.monthsSub': 'what is deductible, per month and what for (without the meal allowance)',
+    'tr.mcol.month': 'Month', 'tr.mcol.n': 'Entries', 'tr.mcol.km': 'km by car', 'tr.mcol.sum': 'Total',
     'tr.taxTitle': y => `For WISO Steuer ${y}`, 'tr.taxSub.small': y => `Tax year ${y} · self-employed, Anlage EÜR, gross`, 'tr.taxSub.vat': y => `Tax year ${y} · self-employed, Anlage EÜR, net with input VAT`,
     'tr.taxSub.emp': y => `Tax year ${y} · employed, Anlage N`,
     'tr.tcol.what': 'What · where in WISO', 'tr.tcol.vat': 'Input VAT', 'tr.tcol.net': 'Net', 'tr.tcol.amount': 'Amount',
@@ -1494,12 +1567,12 @@ const TEXT = {
     'tr.c.meals': (n, a) => `${pl(n, 'business meal', 'business meals')}, together ${a}`, 'tr.c.mealOff': 'is stated as well but does not lower the profit',
     'tr.c.empMeal': 'usually not deductible for employees – not counted',
     'tr.taxSum': 'Deductible together', 'tr.copy': 'Copy', 'tr.copyTip': 'Copy the figure', 'tr.copied': v => `“${v}” copied – paste it into WISO`,
-    'tr.taxNote': 'Grey: stated, but not counted. The paths follow the tax forms; where exactly WISO Steuer shows the fields may change with each version. WISO Steuer cannot import travel costs from a file – hence “Copy” per figure and the Excel list as proof for your receipts.',
+    'tr.taxNote': 'Grey: stated, but not counted. The paths follow the tax forms; where exactly WISO Steuer shows the fields may change with each version. WISO Steuer cannot import expenses from a file – hence “Copy” per figure and the Excel list as proof for your receipts.',
     'tr.checks': 'Check before the tax return', 'tr.checksOpen': n => `${n} open`, 'tr.checksOk': 'all there', 'tr.ckAllOk': 'All entries have a purpose, km or an amount, and a receipt.',
     'tr.ck.purpose': 'purpose missing', 'tr.ck.km': 'km missing', 'tr.ck.cost': 'amount missing', 'tr.ck.receipt': 'receipt missing',
     'tr.ck.guests': 'guests missing (required on the receipt)', 'tr.ck.rate': land => `daily rate for ${land} (BMF list) missing`,
     'tr.proof': 'Proof', 'tr.proofSub': 'for your receipts or the tax office', 'tr.xlsxBtn': y => `Excel list ${y}`,
-    'tr.proofNote': 'One sheet with every entry (date, kind, from, to or place, purpose, links and guests, km, amount, VAT, deductible, receipt), one with the journeys and one with the totals as on the left.',
+    'tr.proofNote': 'One sheet with every entry (date, kind, from, to or place or what, purpose, links and guests, km, amount, VAT, deductible, what for, paid with, receipt and receipt file), one with the journeys, one with the subscriptions and one with the totals as on the left.',
     'tr.settings': 'Your details', 'tr.settingsSub': 'for all years', 'tr.set.role': 'For tax you are', 'tr.role.self': 'Self-employed (Anlage EÜR)', 'tr.role.emp': 'Employed (Anlage N)',
     'tr.set.vat': 'VAT', 'tr.vat.small': 'Small business – gross', 'tr.vat.vat': 'With input VAT – net',
     'tr.set.home': 'Where trips start', 'tr.set.homePh': 'e.g. office, Grüneburgweg 12', 'tr.set.homeHelp': 'Filled in as “From” for a new trip.',
@@ -1534,20 +1607,97 @@ const TEXT = {
     'tr.saveMore': 'Save and add another', 'tr.saved': (k, a) => `${k} saved · ${a}`, 'tr.savedNoPurpose': ' · purpose still missing', 'tr.deleted': k => `${k} deleted`,
     'tr.jSaved': title => `Journey “${title}” saved`, 'tr.jDeleted': 'Journey deleted',
     'err.trKm': 'Please enter the km', 'err.trJourneyEnd': 'Is before the start',
-    'tr.boxN': n => n === 1 ? 'entry' : 'entries', 'tr.boxKm': 'km by car', 'tr.boxDed': 'deductible', 'tr.boxAll': n => `All ${n} under travel costs`,
+    'tr.boxN': n => n === 1 ? 'entry' : 'entries', 'tr.boxKm': 'km by car', 'tr.boxDed': 'deductible', 'tr.boxAll': n => `All ${n} under expenses`,
     'tr.boxNone': 'Nothing yet. “Add” enters an entry linked to this page.', 'tr.boxMeet': n => `Meeting with ${n}`,
     'tr.sg.went': 'Been there', 'tr.sg.purposes': 'Earlier purposes', 'tr.sg.props': 'Properties', 'tr.sg.events': 'Events', 'tr.sg.contacts': 'Contacts', 'tr.sg.noAddress': 'no address on file', 'tr.sg.hotels': 'Stayed before', 'tr.sg.meals': 'Been before', 'tr.sg.what': 'For',
     'tr.sg.whatList': ['Admission', 'Participation fee', 'Fair ticket', 'Catering and drinks', 'Stand rental', 'Cloakroom'],
-    'tr.xl.file': 'travel-costs', 'tr.xl.entries': y => `Entries ${y}`, 'tr.xl.journeys': y => `Journeys ${y}`, 'tr.xl.journeysAll': 'Journeys', 'tr.xl.sums': y => `Totals ${y}`,
+    'tr.xl.file': 'expenses', 'tr.xl.entries': y => `Entries ${y}`, 'tr.xl.journeys': y => `Journeys ${y}`, 'tr.xl.journeysAll': 'Journeys', 'tr.xl.sums': y => `Totals ${y}`,
     'tr.xl.toPlace': 'To / place', 'tr.xl.ref': 'Links, guests', 'tr.xl.amount': 'Amount €', 'tr.xl.vat': 'VAT %', 'tr.xl.ded': 'Deductible €', 'tr.xl.yes': 'yes', 'tr.xl.no': 'no',
     'tr.xl.days': 'Days', 'tr.xl.breakfasts': 'Breakfasts included', 'tr.xl.allow': 'Meal allowance €', 'tr.xl.item': 'Item',
-    'tr.xl.s.car': km => `Own car: ${km} km × 0.30 €`, 'tr.xl.s.extra': 'Parking, tolls', 'tr.xl.s.rail': 'Train and local transport', 'tr.xl.s.flight': 'Flights', 'tr.xl.s.rental': 'Rental car, taxi',
-    'tr.xl.s.hotel': 'Hotel stays', 'tr.xl.s.allow': 'Meal allowance', 'tr.xl.s.event': 'Event costs', 'tr.xl.s.meal': 'Business meals in total', 'tr.xl.s.mealDed': 'Business meals deductible (70 %)',
     'tr.xl.s.total': 'Deductible together',
-    'chg.k.trips': 'Travel costs', 'chg.kind.trips': 'Travel costs', 'chg.k.journeys': 'Journey', 'chg.f.purpose': 'Purpose', 'chg.f.cost': 'Amount', 'chg.f.vat': 'VAT', 'chg.f.receipt': 'Receipt',
+    'chg.k.trips': 'Expense', 'chg.kind.trips': 'Expenses', 'chg.k.journeys': 'Journey', 'chg.f.purpose': 'Purpose', 'chg.f.cost': 'Amount', 'chg.f.vat': 'VAT', 'chg.f.receipt': 'Receipt',
     'chg.f.eventId': 'Event', 'chg.f.journeyId': 'Journey', 'chg.f.km': 'Kilometres', 'chg.f.extra': 'Parking, tolls', 'chg.f.round': 'There and back', 'chg.f.nights': 'Nights',
     'chg.f.breakfast': 'Breakfast', 'chg.f.place': 'Place', 'chg.f.what': 'For', 'chg.f.tip': 'Tip', 'chg.f.away': 'Away', 'chg.f.rate8': 'Daily rate arrival/departure', 'chg.f.rate24': 'Daily rate 24 h',
-    'dm.trips': 'Travel costs', 'dm.tripsL1': km => `${km} km with own car`, 'dm.journeys': 'Journeys', 'dm.journeysL1': 'several days, one country', 'dm.journeysEnd': 'journey: 0–1',
+    'dm.trips': 'Expenses', 'dm.tripsL1': km => `${km} km with own car`, 'dm.journeys': 'Journeys', 'dm.journeysL1': 'several days, one country', 'dm.journeysEnd': 'journey: 0–1',
+    /* Expenses (1.13) */
+    'tr.kind.cost': 'Expense', 'tr.kinds.cost': 'Other expenses', 'tr.add.cost': 'Add expense', 'tr.edit.cost': 'Edit expense',
+    'tr.sub1': 'Subscription', 'tr.add.sub': 'Add subscription', 'tr.edit.sub': n => `Subscription: ${n}`, 'tr.gift': 'Gift', 'tr.view.subs': 'Subscriptions',
+    'tr.cat.abo': 'Subscriptions and software', 'tr.cat.ads': 'Advertising and marketing', 'tr.cat.gift': 'Gifts to business partners', 'tr.cat.fee': 'Memberships and fees',
+    'tr.cat.phone': 'Phone and internet', 'tr.cat.office': 'Office supplies, postage, books', 'tr.cat.learn': 'Further training (seminars, courses)', 'tr.cat.tools': 'Equipment (laptop, furniture …)',
+    'tr.cat.material': 'Material and services (project)', 'tr.cat.other': 'Other',
+    'tr.catShort.abo': 'Subscription', 'tr.catShort.ads': 'Advertising', 'tr.catShort.gift': 'Gift', 'tr.catShort.fee': 'Fee', 'tr.catShort.phone': 'Phone, internet',
+    'tr.catShort.office': 'Office, postage', 'tr.catShort.learn': 'Training', 'tr.catShort.tools': 'Equipment', 'tr.catShort.material': 'Material', 'tr.catShort.other': 'Other',
+    'tr.scope.project': 'Project', 'tr.scope.bd': 'Business development', 'tr.scope.general': 'General',
+    'tr.paid.biz': 'Business account', 'tr.paid.card': 'Business card', 'tr.paid.private': 'Private', 'tr.paidList.biz': 'business account', 'tr.paidList.card': 'business card', 'tr.paidList.private': 'paid privately',
+    'tr.life.one': 'Computer or software – in the same year', 'tr.life.more': 'Something else – over several years',
+    'tr.f.scope': 'What for', 'tr.f.paidWith': 'Paid with', 'tr.f.cat': 'Kind of expense', 'tr.f.paidOn': 'Paid on', 'tr.f.costWhat': 'What / from whom', 'tr.f.costWhatPh': 'e.g. business cards, Moo',
+    'tr.f.costPurposePh': 'e.g. letting acquisition, exposés', 'tr.f.recipients': 'Contacts – for gifts: the recipient', 'tr.f.file': 'Receipt file', 'tr.f.life': 'Over 800 € net: depreciation',
+    'tr.f.subName': 'Subscription', 'tr.f.subNamePh': 'e.g. Canva Pro', 'tr.f.provider': 'Provider', 'tr.f.providerPh': 'e.g. Canva Pty Ltd, Australia', 'tr.f.abroad': 'Provider is in',
+    'tr.f.subAmount': 'Amount per payment (€, gross)', 'tr.f.share': 'Business share (%)', 'tr.f.rhythm': 'Payment', 'tr.f.term': 'Term', 'tr.f.notice': 'Cancel',
+    'tr.f.subStart': 'Since', 'tr.f.subEnd': 'Cancelled as of (optional)', 'tr.f.subPurpose': 'What do you use it for?', 'tr.f.subPurposePh': 'e.g. exposés and social media',
+    'tr.abroad.de': 'Germany', 'tr.abroad.eu': 'other EU country', 'tr.abroad.world': 'outside the EU',
+    'tr.rhythm.month': 'monthly', 'tr.rhythm.quarter': 'quarterly', 'tr.rhythm.year': 'yearly',
+    'tr.term.1': 'cancel any month', 'tr.term.12': '12 months', 'tr.term.24': '24 months',
+    'tr.notice.0': 'up to the end of the term', 'tr.notice.1': '1 month before', 'tr.notice.3': '3 months before',
+    'tr.file.label': 'Receipt', 'tr.file.drop': 'Drop a PDF or photo here – or click to choose', 'tr.file.open': 'Open', 'tr.file.remove': 'Remove',
+    'tr.file.where': p => `in the data folder › ${p}`, 'tr.file.pending': 'copied into the data folder when you save',
+    'tr.file.noFolder': 'Receipt files live in the data folder – choose the data folder at the top first.', 'tr.file.saved': p => `Receipt filed: ${p}`,
+    'tr.file.failed': 'The receipt could not be copied into the data folder.', 'tr.file.missing': p => `Receipt not found: ${p}`,
+    'tr.file.removed': 'Link removed – the file stays in the folder “Belege”.',
+    'tr.calc.giftWho': 'For a gift, enter the recipient as the first contact – the 50 € limit is per person and year.',
+    'tr.calc.giftSum': (n, y, s) => `Gifts to ${n} in ${y}: ${s} of 50 €.`, 'tr.calc.giftOver': (n, y, s) => `Gifts to ${n} in ${y}: ${s} – over 50 €, so none of them is deductible.`,
+    'tr.calc.gwg': n => `${n} net – up to 800 €: a low-value asset, deductible at once.`,
+    'tr.calc.afa': n => `${n} net – over 800 €: depreciation; computers and software in the same year (useful life one year).`,
+    'tr.calc.afaMore': n => `${n} net – over 800 €: depreciated over several years; enter it in WISO's list of fixed assets – not counted here.`,
+    'tr.calc.asSub': 'Is it paid regularly?', 'tr.calc.asSubBtn': 'Add as subscription',
+    'tr.calc.private': 'Paid privately: still a business expense; noted in the tax view and in the Excel list.',
+    'tr.sc.ended': d => `Cancelled as of ${d} – no further payments.`, 'tr.sc.next': d => `Next payment ${d}`,
+    'tr.sc.deadline': (term, by) => `term ends ${term}, cancel by <b>${by}</b> at the latest`, 'tr.sc.booked': n => `The tool books every payment as an expense (${n} so far).`,
+    'tr.sc.hint': 'Enter the amount and the start.', 'tr.sc.abroad': 'Provider abroad: check VAT under § 13b UStG (reverse charge) – this applies to small businesses too.',
+    'tr.subCreated': (n, k) => `Subscription “${n}” added · ${pl(k, 'payment', 'payments')} booked`, 'tr.subSaved': n => `Subscription “${n}” saved`, 'tr.subDelTitle': 'Delete subscription?',
+    'tr.subDelText': (n, k) => `“${n}” and its ${pl(k, 'booked payment', 'booked payments')} disappear from the expenses. If you cancelled it, better enter “Cancelled as of” – then the payments stay.`,
+    'tr.subDeleted': n => `Subscription “${n}” deleted`,
+    'tr.allKinds': 'All kinds', 'tr.grpTravel': 'Travel and business meals', 'tr.grpCost': 'Other expenses', 'tr.col.scope': 'What for · paid',
+    'tr.giftOver': a => `over 50 € per person (${a})`, 'tr.giftWho': a => `recipient missing (${a})`, 'tr.afa': a => `depreciation, one year (${a})`, 'tr.afaMore': a => `over years – in WISO (${a})`,
+    'tr.shareOf': (p, a) => `${p} % of ${a}`,
+    'tr.kpi.totalSub': a => `with meal allowance ${a}`, 'tr.kpi.project': 'Projects', 'tr.kpi.projectSub': n => pl(n, 'entry', 'entries'),
+    'tr.kpi.bd': 'Business development', 'tr.kpi.bdSub': 'acquisition, events, meals, advertising', 'tr.kpi.general': 'General', 'tr.kpi.generalSub': 'office, fees, training',
+    'tr.kpi.subs': 'Subscriptions a month', 'tr.kpi.subsSub': (n, y) => `${n} running · ${y} a year`,
+    'tr.mcol.project': 'Projects', 'tr.mcol.bd': 'Business development', 'tr.mcol.general': 'General',
+    'tr.subs': 'Subscriptions', 'tr.subsSub': 'The tool books every payment as an expense.', 'tr.subsRun': 'running', 'tr.subsMonth': 'a month', 'tr.subsYear': 'a year',
+    'tr.scol.name': 'Subscription', 'tr.scol.scope': 'What for · paid', 'tr.scol.amount': 'Amount', 'tr.scol.next': 'Next payment', 'tr.scol.cancel': 'Cancel',
+    'tr.endedAt': d => `cancelled as of ${d}`, 'tr.cancelBy': d => `by ${d}`, 'tr.termTo': (d, term) => `as of ${d} · term ${term}`, 'tr.perMonth': a => `${a} a month`,
+    'tr.sharePct': p => `${p} % business`, 'tr.abroadWarn': 'abroad – check reverse charge',
+    'tr.deadlines': 'Notice periods', 'tr.deadlinesSub': 'the next 60 days – contracts with a 12 or 24-month term',
+    'tr.deadlineRow': (by, n, term, len) => `<b>${by}</b> · ${n} – otherwise it renews on ${term} for ${len}`,
+    'empty.subs': 'No subscriptions yet', 'empty.subsText': 'Software, memberships, phone: enter them once – the tool books every payment and shows the notice periods.',
+    'tr.grp.cost': 'Other business expenses', 'tr.grp.costEmp': 'Other income-related expenses',
+    'tr.t.self.c-abo': 'Software and subscriptions', 'tr.w.self.c-abo': 'EÜR › Laufende EDV-Kosten',
+    'tr.t.self.c-ads': 'Advertising and marketing', 'tr.w.self.c-ads': 'EÜR › Werbekosten (z. B. Inserate, Werbespots, Plakate)',
+    'tr.t.self.c-fee': 'Memberships and fees', 'tr.w.self.c-fee': 'EÜR › Beiträge, Gebühren, Abgaben und Versicherungen',
+    'tr.t.self.c-phone': 'Phone and internet', 'tr.w.self.c-phone': 'EÜR › Aufwendungen für Telekommunikation',
+    'tr.t.self.c-office': 'Office supplies, postage, books', 'tr.w.self.c-office': 'EÜR › Arbeitsmittel (z. B. Bürobedarf, Porto, Fachliteratur)',
+    'tr.t.self.c-learn': 'Further training', 'tr.w.self.c-learn': 'EÜR › Fortbildungskosten (ohne Reisekosten)',
+    'tr.t.self.c-material': 'Material and services', 'tr.w.self.c-material': 'EÜR › Waren, Rohstoffe und Hilfsstoffe bzw. bezogene Fremdleistungen',
+    'tr.t.self.c-other': 'Other', 'tr.w.self.c-other': 'EÜR › Übrige unbeschränkt abziehbare Betriebsausgaben',
+    'tr.t.self.giftOk': 'Gifts – deductible', 'tr.w.self.giftOk': 'EÜR › Geschenke (abziehbar)',
+    'tr.t.self.giftOff': 'Gifts – not deductible', 'tr.w.self.giftOff': 'EÜR › Geschenke (nicht abziehbar) – over 50 € per person and year or without recipient',
+    'tr.t.self.gwg': 'Equipment up to 800 € net', 'tr.w.self.gwg': 'EÜR › Aufwendungen für geringwertige Wirtschaftsgüter',
+    'tr.t.self.afa': 'Computers and software over 800 € net', 'tr.w.self.afa': 'EÜR › AfA auf bewegliche Wirtschaftsgüter (useful life one year)',
+    'tr.t.self.afaMore': 'Purchases over 800 € net, over years', 'tr.w.self.afaMore': 'EÜR › AfA auf bewegliche Wirtschaftsgüter – in WISO in the list of fixed assets; not counted here',
+    'tr.t.emp.work': 'Equipment', 'tr.w.emp.work': 'Anlage N › Werbungskosten › Arbeitsmittel',
+    'tr.t.emp.other': 'Other expenses', 'tr.w.emp.other': 'Anlage N › Werbungskosten › Weitere Werbungskosten',
+    'tr.c.giftOk': n => `${pl(n, 'gift', 'gifts')} · at most 50 € per person and year`, 'tr.c.giftOff': n => pl(n, 'gift', 'gifts'),
+    'tr.ck.giftWho': 'recipient of the gift missing', 'tr.ck.giftOver': (n, s) => `gifts to ${n}: ${s} – over 50 €, not deductible`,
+    'tr.ck.afa': n => `${n} net – enter it in WISO as depreciation (useful life one year)`, 'tr.ck.afaMore': n => `${n} net – enter it in WISO's list of fixed assets (depreciated over years)`,
+    'tr.ck.abroad': () => 'subscription from abroad – check reverse charge',
+    'tr.privNote': (n, a) => `Paid privately: ${pl(n, 'entry', 'entries')}, ${a} – they count; see the column “Paid with” in the Excel list.`,
+    'tr.navTip': n => `${pl(n, 'subscription', 'subscriptions')} to cancel within 30 days – otherwise it renews`,
+    'err.trProject': 'Please choose a project', 'err.trSubEnd': 'Before the start', 'tr.sg.costs': 'Earlier expenses',
+    'tr.xl.share': 'Share %', 'tr.xl.perMonth': '€ a month', 'tr.xl.cancelBy': 'Cancel by', 'tr.xl.counts': 'Counts', 'tr.xl.notCounted': 'not counted', 'tr.xl.where': 'Where in WISO', 'tr.xl.net': '(net)',
+    'chg.k.subs': 'Subscription', 'chg.f.cat': 'Kind of expense', 'chg.f.scope': 'What for', 'chg.f.paidWith': 'Paid with', 'chg.f.life': 'Depreciation', 'chg.f.receiptFile': 'Receipt file', 'chg.f.provider': 'Provider',
+    'chg.f.abroad': 'Provider is in', 'chg.f.rhythm': 'Payment', 'chg.f.term': 'Term', 'chg.f.notice': 'Cancel', 'chg.f.share': 'Business share',
+    'dm.subs': 'Subscriptions', 'dm.subsL1': n => `${n} running`, 'dm.subsEnd': 'books payments',
     'inv.navTip': (n, o) => `${pl(n, 'open invoice', 'open invoices')}${o ? `, ${o} overdue` : ''}`,
     'inv.kpiYear': (y, n) => `revenue ${y} · ${pl(n, 'invoice', 'invoices')}`, 'inv.kpiPaid': 'of which paid',
     'inv.kpiOpen': n => `open · ${pl(n, 'invoice', 'invoices')}`, 'inv.kpiOver': n => `overdue · ${pl(n, 'invoice', 'invoices')}`,
@@ -1814,7 +1964,7 @@ const telHref = stored => 'tel:' + String(stored || '').replace(/[^\d+]/g, '');
                                             instead of a project an activity of her own as text, e.g. "Business Development")
    A customer is a contact with a customer number (customerNo, given by her, each number once) and customerSince.
 */
-const SCHEMA_VERSION = 24;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days)
+const SCHEMA_VERSION = 25;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days) · 25: Ausgaben (trips also other costs, "Wofür", "Bezahlt mit", receipt files; subs: subscriptions)
 const APP_ID = 'maison-verum-cockpit';
 const OLD_APP_IDS = ['maison-verum-kontakte'];   // files and exports from before version 1.5 (the tool was called "Kontakte")
 
@@ -1836,7 +1986,15 @@ const ENUM = {
   language: ['de', 'en'],
   invoiceStatus: ['open', 'paid', 'cancelled'],
   invoiceService: ['renovation', 'letting', 'management', 'consulting', 'international', 'other'],
-  tripKind: ['trip', 'hotel', 'event', 'meal'],   // Reisekosten: a trip, a hotel stay, the cost of an event, a business meal
+  tripKind: ['trip', 'hotel', 'event', 'meal', 'cost'],   // Ausgaben: a trip, a hotel stay, the cost of an event, a business meal, any other business cost
+  costCat: ['abo', 'ads', 'gift', 'fee', 'phone', 'office', 'learn', 'tools', 'material', 'other'],   // the kind of an other cost (one row of the Anlage EÜR each)
+  tripScope: ['project', 'bd', 'general'],   // "Wofür": a project · business development (acquisition, events, gifts) · general (office, fees)
+  paidWith: ['biz', 'card', 'private'],   // business account (directly) · business credit or debit card · paid privately (counts all the same)
+  costLife: ['one', 'more'],   // equipment over 800 € net: computer and software (one year) · anything else (depreciated over years in WISO)
+  subRhythm: ['month', 'quarter', 'year'],   // how often a subscription is paid
+  subTerm: [1, 12, 24],   // months a subscription runs (1: cancel any month)
+  subNotice: [0, 1, 3],   // months before the end of the term it must be cancelled (0: up to the last day)
+  subAbroad: ['de', 'eu', 'world'],   // where the provider sits (abroad: reverse charge to be checked)
   tripMode: ['car', 'rail', 'local', 'flight', 'rental', 'taxi'],   // car: her own car (km × rate); the others cost what the receipt says
   receipt: ['yes', 'no', 'none'],   // a receipt is there · missing · not needed (own car, small tickets)
   taxRole: ['self', 'emp'],   // self-employed (Anlage EÜR) · employed (Anlage N)
@@ -1852,7 +2010,7 @@ const TRADES = {
 const DEFAULT_OWNER = 'Irina';   // the person using the tool; greeted on the overview, editable in Einstellungen
 const emptyData = () => ({
   app: APP_ID, schema: SCHEMA_VERSION, updatedAt: nowStamp(), settings: { ownerName: DEFAULT_OWNER },
-  contacts: [], properties: [], links: [], history: [], actions: [], events: [], knows: [], invoices: [], projects: [], times: [], trips: [], journeys: [], changes: [], fromPhone: [],
+  contacts: [], properties: [], links: [], history: [], actions: [], events: [], knows: [], invoices: [], projects: [], times: [], trips: [], journeys: [], subs: [], changes: [], fromPhone: [],
 });
 
 const PHONE_KEYS = ['phone', 'mobile', 'mobilePrivate'];
@@ -1866,7 +2024,7 @@ function normalizeData(raw) {
   if (raw.app && raw.app !== APP_ID && !OLD_APP_IDS.includes(raw.app)) throw new Error('otherApp');
   if ((raw.schema || 1) > SCHEMA_VERSION) throw new Error('newerSchema');
   const d = { ...emptyData(), ...raw, app: APP_ID, schema: SCHEMA_VERSION };
-  for (const k of ['contacts', 'properties', 'links', 'history', 'actions', 'events', 'knows', 'invoices', 'projects', 'times', 'trips', 'journeys']) d[k] = Array.isArray(d[k]) ? d[k] : [];
+  for (const k of ['contacts', 'properties', 'links', 'history', 'actions', 'events', 'knows', 'invoices', 'projects', 'times', 'trips', 'journeys', 'subs']) d[k] = Array.isArray(d[k]) ? d[k] : [];
   d.settings = { ownerName: DEFAULT_OWNER, ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}) };
   /* 15: her own suggestion lists for "Fachgebiet" per category (missing: the built-in TRADES); texts, each once, other keys dropped */
   if (d.settings.trades && typeof d.settings.trades === 'object') d.settings.trades = Object.fromEntries(ENUM.category.map(c =>
@@ -1940,6 +2098,7 @@ function normalizeData(raw) {
     .filter(x => (x.projectId || x.activity) && x.date && x.minutes > 0);
   d.invoices.forEach(x => { for (const k of ['date', 'due', 'paidAt']) if (!ISO_DAY.test(x[k] || '')) x[k] = ''; if (x.status !== 'paid') x.paidAt = ''; });
   normTrips(d, cIds, pIds, prj);
+  normSubs(d, prj);
   /* 8: an end date only when it is a real date after the start; the organiser only when that contact exists */
   d.events.forEach(e => { if (!/^\d{4}-\d{2}-\d{2}$/.test(e.dateTo || '') || !(e.dateTo > e.date)) e.dateTo = ''; if (e.organizerId && !cIds.has(e.organizerId)) e.organizerId = ''; });
   d.contacts.forEach(c => { if (c.orgId && !cIds.has(c.orgId)) c.orgId = ''; if (c.referredBy && (!cIds.has(c.referredBy) || c.referredBy === c.id)) c.referredBy = ''; });
@@ -2235,7 +2394,29 @@ function normTrips(d, cIds, pIds, prj) {
     if (x.kind === 'hotel') Object.assign(r, { place: str(x.place), nights: Math.max(1, Math.round(Number(x.nights) || 1)), breakfast: x.breakfast === true });
     if (x.kind === 'event') Object.assign(r, { what: str(x.what), place: str(x.place) });
     if (x.kind === 'meal') Object.assign(r, { place: str(x.place), tip: money2(x.tip), guests: str(x.guests) });
+    /* 25: every entry says what it was for (a project, business development, general – before 25: a project if one was named, otherwise
+       business development) and how it was paid; a receipt may be a file in the data folder (its path below the folder, "Belege/…") */
+    r.scope = ENUM.tripScope.includes(x.scope) ? x.scope : r.projectId ? 'project' : 'bd';
+    r.paidWith = ENUM.paidWith.includes(x.paidWith) ? x.paidWith : 'biz';
+    r.receiptFile = receiptPath(x.receiptFile);
+    if (x.kind === 'cost') Object.assign(r, { cat: ENUM.costCat.includes(x.cat) ? x.cat : 'other', what: str(x.what), life: ENUM.costLife.includes(x.life) ? x.life : 'one' });
     return r;
+  });
+}
+/* a receipt file: a relative path in the data folder without "..", otherwise none */
+const receiptPath = v => { const s = String(v ?? '').trim().replace(/\\/g, '/'); return s && !s.startsWith('/') && !s.split('/').includes('..') ? s : ''; };
+/* 25: subscriptions. Each needs a name and a real start; amounts are numbers, the business share 1–100 %, rhythm, term and notice from
+   their lists (otherwise monthly, cancellable any month); an end before the start is no end; a project only one that exists (then "Wofür"
+   is the project); unknown fields stay. The tool books every payment itself (Q.subEntries) – they are not stored. */
+function normSubs(d, prj) {
+  const str = v => String(v ?? '').trim(), num = v => Number(v);
+  d.subs = d.subs.filter(s => s && s.id && ISO_DAY.test(s.start || '')).map(s => {
+    const share = Math.round(num(s.share)), term = ENUM.subTerm.includes(num(s.term)) ? num(s.term) : 1, projectId = prj.has(s.projectId) ? s.projectId : '';
+    return { ...s, name: str(s.name), provider: str(s.provider), cat: ENUM.costCat.includes(s.cat) ? s.cat : 'abo', abroad: ENUM.subAbroad.includes(s.abroad) ? s.abroad : 'de',
+      amount: money2(s.amount), vat: Math.min(30, Math.max(0, Math.round(num(s.vat) || 0))), share: share >= 1 && share <= 100 ? share : 100,
+      rhythm: ENUM.subRhythm.includes(s.rhythm) ? s.rhythm : 'month', term, notice: term > 1 && ENUM.subNotice.includes(num(s.notice)) ? num(s.notice) : 0,
+      end: ISO_DAY.test(s.end || '') && s.end >= s.start ? s.end : '', purpose: str(s.purpose), notes: String(s.notes ?? ''),
+      scope: projectId ? 'project' : ENUM.tripScope.includes(s.scope) && s.scope !== 'project' ? s.scope : 'general', projectId, paidWith: ENUM.paidWith.includes(s.paidWith) ? s.paidWith : 'card' };
   });
 }
 /* what an entry needs before it is saved: a date; a trip a destination and, by her own car, the km; the others an amount, a hotel its place */
@@ -2246,6 +2427,18 @@ function validateTrip(x) {
   if (x.kind === 'trip' && x.mode === 'car' && !(x.km > 0)) e.km = t('err.trKm');
   if (!(x.kind === 'trip' && x.mode === 'car') && !(x.cost > 0)) e.cost = t('err.amount');
   if ((x.kind === 'hotel' || x.kind === 'meal') && !x.place) e.place = t('err.required');
+  if (x.kind === 'cost' && !x.what) e.what = t('err.required');
+  if (x.scope === 'project' && !x.projectId) e.projectId = t('err.trProject');
+  return e;
+}
+/* a subscription: a name, an amount and its start; for a project the project */
+function validateSub(s) {
+  const e = {};
+  if (!s.name) e.name = t('err.required');
+  if (!(s.amount > 0)) e.amount = t('err.amount');
+  if (!s.start) e.start = t('err.required');
+  if (s.end && s.start && s.end < s.start) e.end = t('err.trSubEnd');
+  if (s.scope === 'project' && !s.projectId) e.projectId = t('err.trProject');
   return e;
 }
 function validateJourney(j) {
@@ -2489,7 +2682,9 @@ const Q = {
   tripKm: x => Q.tripCar(x) ? x.km * (x.round ? 2 : 1) : 0,
   /* what an entry costs (gross): her own car km × rate plus parking and tolls; a meal with its tip; all else the amount on the receipt */
   tripCost: x => Q.tripCar(x) ? Q.tripKm(x) * Q.TRIP.km + (x.extra || 0) : (x.cost || 0) + (x.kind === 'meal' ? x.tip || 0 : 0),
-  tripDed: x => x.kind === 'meal' ? Q.tripCost(x) * Q.TRIP.meal : Q.tripCost(x),
+  /* what counts for the tax: a business meal 70 %; a gift nothing once the gifts to that person pass 50 € in the year (or without a
+     recipient); equipment over 800 € net that is not a computer is depreciated over years in WISO – it is listed, but not counted here */
+  tripDed: (x, gt) => x.kind === 'meal' ? Q.tripCost(x) * Q.TRIP.meal : x.kind === 'cost' && x.cat === 'gift' && !Q.giftOk(x, gt) ? 0 : Q.costAfa(x) && x.life === 'more' ? 0 : Q.tripCost(x),
   tripNet: (gross, vat) => [7, 19].includes(vat) ? gross / (1 + vat / 100) : gross,
   tripHasVat: x => !Q.tripCar(x) && [7, 19].includes(x.vat),
   /* hours away on a day trip (from "unterwegs ab" to "zurück um") */
@@ -2498,6 +2693,7 @@ const Q = {
   tripWhat(x) {
     if (x.kind === 'trip') return `${t('tr.mode.' + x.mode)} ${x.round ? '⇄' : '→'} ${x.to || '?'}`;
     if (x.kind === 'event') return [x.what || t('tr.kind.event'), store.get('events', x.eventId)?.title].filter(Boolean).join(' · ');
+    if (x.kind === 'cost') return `${t('tr.cat.' + x.cat)} · ${x.what || '?'}`;
     return `${t('tr.kind.' + x.kind)} · ${x.place || '?'}`;
   },
   journey: id => id ? store.data.journeys.find(j => j.id === id) : null,
@@ -2527,7 +2723,7 @@ const Q = {
   },
   /* a year in figures: gross and net per group, the km, the meal allowance and what is deductible altogether */
   tripSums(y) {
-    const xs = store.data.trips.filter(x => x.date.startsWith(y)), of = f => xs.filter(f);
+    const xs = Q.expenses(y), of = f => xs.filter(f);
     const g = l => l.reduce((n, x) => n + Q.tripCost(x), 0), n = l => l.reduce((s, x) => s + Q.tripNet(Q.tripCost(x), x.vat), 0);
     const mode = (...m) => of(x => x.kind === 'trip' && m.includes(x.mode));
     const s = { xs, trips: of(x => x.kind === 'trip'), hotels: of(x => x.kind === 'hotel'), events: of(x => x.kind === 'event'), meals: of(x => x.kind === 'meal'),
@@ -2537,18 +2733,35 @@ const Q = {
       s[k] = g(l); s[k + 'Net'] = n(l); s[k + 'N'] = l.length;
     }
     s.travel = s.kmEur + s.extra + s.rail + s.flight + s.rental;
-    s.total = s.travel + s.hotel + s.allowance.eur + s.event + s.meal * Q.TRIP.meal;
+    /* the other costs: one group per kind; gifts split into deductible and not, equipment into low-value assets and depreciation */
+    const costs = of(x => x.kind === 'cost'), gt = Q.giftTotals(y), grp = l => ({ list: l, n: l.length, gross: g(l), net: n(l) });
+    s.costs = costs; s.gifts = gt; s.cost = {};
+    ENUM.costCat.filter(c => c !== 'gift' && c !== 'tools').forEach(c => { s.cost[c] = grp(costs.filter(x => x.cat === c)); });
+    const gift = costs.filter(x => x.cat === 'gift'), tools = costs.filter(x => x.cat === 'tools');
+    Object.assign(s.cost, { giftOk: grp(gift.filter(x => Q.giftOk(x, gt))), giftOff: grp(gift.filter(x => !Q.giftOk(x, gt))), gwg: grp(tools.filter(x => !Q.costAfa(x))),
+      afa: grp(tools.filter(x => Q.costAfa(x) && x.life !== 'more')), afaMore: grp(tools.filter(x => Q.costAfa(x) && x.life === 'more')) });
+    s.other = costs.reduce((a, x) => a + Q.tripDed(x, gt), 0);
+    s.total = s.travel + s.hotel + s.allowance.eur + s.event + s.meal * Q.TRIP.meal + s.other;
     return s;
   },
   /* the twelve months of a year: entries, km and what is deductible per kind (without the meal allowance) */
   tripMonths(y) {
-    return Array.from({ length: 12 }, (_, i) => { const m = `${y}-${pad2(i + 1)}`, xs = store.data.trips.filter(x => x.date.startsWith(m)), g = k => xs.filter(x => x.kind === k).reduce((n, x) => n + Q.tripDed(x), 0);
-      const r = { m, n: xs.length, km: xs.reduce((n, x) => n + Q.tripKm(x), 0), trip: g('trip'), hotel: g('hotel'), event: g('event'), meal: g('meal') }; r.sum = r.trip + r.hotel + r.event + r.meal; return r; });
+    const gt = Q.giftTotals(y), all = Q.expenses(y);
+    return Array.from({ length: 12 }, (_, i) => { const m = `${y}-${pad2(i + 1)}`, xs = all.filter(x => x.date.startsWith(m)), g = k => xs.filter(x => Q.scopeOf(x) === k).reduce((n, x) => n + Q.tripDed(x, gt), 0);
+      const r = { m, n: xs.length, km: xs.reduce((n, x) => n + Q.tripKm(x), 0), project: g('project'), bd: g('bd'), general: g('general') }; r.sum = r.project + r.bd + r.general; return r; });
+  },
+  /* what is deductible per "Wofür" in a year (without the meal allowance, which belongs to no entry) */
+  tripScopes(y) {
+    const gt = Q.giftTotals(y), out = { project: 0, bd: 0, general: 0 };
+    Q.expenses(y).forEach(x => { out[Q.scopeOf(x)] += Q.tripDed(x, gt); });
+    return out;
   },
   /* what is missing before the tax return, for a year: [{ x | j, code }] – code names the text (tr.ck.*) */
   tripChecks(y) {
-    const out = [], xs = store.data.trips.filter(x => x.date.startsWith(y)).sort((a, b) => a.date.localeCompare(b.date));
+    const out = [], xs = store.data.trips.filter(x => x.date.startsWith(y)).sort((a, b) => a.date.localeCompare(b.date)), gt = Q.giftTotals(y);
     xs.forEach(x => {
+      if (x.kind === 'cost' && x.cat === 'gift' && !x.contactIds[0]) out.push({ x, code: 'giftWho' });
+      if (Q.costAfa(x)) out.push({ x, code: x.life === 'more' ? 'afaMore' : 'afa', args: [fmtMoney(Q.costNet(x))] });
       if (!x.purpose) out.push({ x, code: 'purpose' });
       if (!Q.tripCar(x) && !x.cost) out.push({ x, code: 'cost' });
       if (Q.tripCar(x) && !x.km) out.push({ x, code: 'km' });
@@ -2556,10 +2769,15 @@ const Q = {
       if (x.kind === 'meal' && !x.contactIds.length && !x.guests) out.push({ x, code: 'guests' });
     });
     Q.tripMeals(y).missing.forEach(j => out.push({ j, code: 'rate' }));
+    /* gifts to one person over 50 € in the year (named once, at the latest gift); subscriptions from abroad paid in the year */
+    Object.entries(gt).filter(([, sum]) => sum > Q.COST.gift + 1e-9).forEach(([id, sum]) => {
+      const x = xs.filter(z => z.kind === 'cost' && z.cat === 'gift' && z.contactIds[0] === id).at(-1);
+      if (x) out.push({ x, code: 'giftOver', args: [contactName(Q.contact(id)), fmtMoney(sum)] }); });
+    store.data.subs.filter(s => s.abroad !== 'de' && Q.subPays(s).some(d => d.startsWith(y))).forEach(s => out.push({ s, code: 'abroad', args: [s.name] }));
     return out;
   },
   /* the years with entries or journeys, and this year – newest first */
-  tripYears: (today = isoDate()) => uniq([today.slice(0, 4), ...store.data.trips.map(x => x.date.slice(0, 4)), ...store.data.journeys.map(j => j.from.slice(0, 4))]).sort().reverse(),
+  tripYears: (today = isoDate()) => uniq([today.slice(0, 4), ...Q.expenses().map(x => x.date.slice(0, 4)), ...store.data.journeys.map(j => j.from.slice(0, 4))]).sort().reverse(),
   /* a place taken from a contact reads "Name, Straße, Ort": the address alone (for Google Maps and the km of earlier drives);
      the longest contact name in front wins, a place without one stays as it is */
   tripPlaceAddress(place = '') {
@@ -2576,7 +2794,69 @@ const Q = {
   /* the daily rates last entered for a country – offered for the next journey there */
   journeyRatesFor: (country, except = '') => store.data.journeys.filter(j => j.country === country && j.id !== except && j.rate8 && j.rate24).sort((a, b) => b.from.localeCompare(a.from))[0] || null,
   /* the entries about a contact, a property or an event, newest first */
-  tripsAbout: (field, id) => store.data.trips.filter(x => field === 'eventId' ? x.eventId === id : x[field].includes(id)).sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || '')),
+  tripsAbout: (field, id) => Q.expenses().filter(x => field === 'eventId' || field === 'projectId' ? x[field] === id : x[field].includes(id))
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || '')),
+
+  /* ---------------- Ausgaben beyond travel (1.13). Other costs have a kind (one row of the Anlage EÜR each). A gift to a business partner
+     counts only while the gifts to that person stay within 50 € in the year (gross for a Kleinunternehmerin, net with input VAT; the first
+     contact is the recipient). Equipment up to 800 € net is a low-value asset (deductible at once); above it is depreciated – a computer or
+     software in the same year (useful life one year), anything else over years (entered in WISO, not counted here). Subscriptions: the tool
+     books every payment itself up to today (not stored; id "<sub>@<day>"), with the business share of the amount. */
+  COST: { gift: 50, gwg: 800 },
+  /* "Wofür" of an entry (one saved before 1.13 without it: a project if one is named, otherwise business development) */
+  scopeOf: x => ENUM.tripScope.includes(x.scope) ? x.scope : x.projectId ? 'project' : 'bd',
+  SUB_MONTHS: { month: 1, quarter: 3, year: 12 },
+  /* with input VAT (self-employed and not a Kleinunternehmerin) */
+  taxVat: () => { const s = store.data.settings?.trips; return !!s && s.role !== 'emp' && s.vat === 'vat'; },
+  costNet: x => Q.tripNet(Q.tripCost(x), x.vat),
+  costAfa: x => x.kind === 'cost' && x.cat === 'tools' && Q.costNet(x) > Q.COST.gwg + 1e-9,
+  /* the gifts of a year per recipient, as counted against the limit */
+  giftTotals(y) {
+    const m = {};
+    Q.expenses(y).filter(x => x.kind === 'cost' && x.cat === 'gift' && x.contactIds[0]).forEach(x => { const id = x.contactIds[0]; m[id] = (m[id] || 0) + (Q.taxVat() ? Q.costNet(x) : Q.tripCost(x)); });
+    return m;
+  },
+  giftOk: (x, gt = Q.giftTotals(x.date.slice(0, 4))) => !!x.contactIds[0] && (gt[x.contactIds[0]] || 0) <= Q.COST.gift + 1e-9,
+  /* a day some months later (the 31st becomes the last day of a shorter month) */
+  addMonths(iso, m) {
+    const y = +iso.slice(0, 4), mo = +iso.slice(5, 7) - 1 + m, d = +iso.slice(8, 10), yy = y + Math.floor(mo / 12), mm = ((mo % 12) + 12) % 12;
+    return `${yy}-${pad2(mm + 1)}-${pad2(Math.min(d, new Date(yy, mm + 1, 0).getDate()))}`;
+  },
+  /* the payment days of a subscription up to a day: from its start every rhythm, none after its end */
+  subPays(s, until = isoDate()) {
+    const out = [], end = s.end && s.end < until ? s.end : until, step = Q.SUB_MONTHS[s.rhythm] || 1;
+    for (let i = 0; i < 1200; i++) { const d = Q.addMonths(s.start, i * step); if (d > end) break; out.push(d); }
+    return out;
+  },
+  subNext(s, today = isoDate()) {
+    const step = Q.SUB_MONTHS[s.rhythm] || 1;
+    for (let i = 0; i < 1200; i++) { const d = Q.addMonths(s.start, i * step); if (d > today) return s.end && d > s.end ? '' : d; }
+    return '';
+  },
+  subMonthly: s => s.amount * s.share / 100 / (Q.SUB_MONTHS[s.rhythm] || 1),
+  subRunning: (s, today = isoDate()) => !s.end || s.end > today,
+  /* a contract over 12 or 24 months without an end: when the running term ends and the last day to cancel for it (the day before the term
+     ends, less the notice period); once that day is past, the next term */
+  subDeadline(s, today = isoDate()) {
+    if (s.end || s.term < 12) return null;
+    let k = 1, term = Q.addMonths(s.start, s.term);
+    while (term <= today && k < 200) term = Q.addMonths(s.start, ++k * s.term);
+    const byOf = d => addDays(Q.addMonths(d, -s.notice), -1);
+    let by = byOf(term);
+    if (by < today) { term = Q.addMonths(s.start, ++k * s.term); by = byOf(term); }
+    return { term, by };
+  },
+  /* running subscriptions whose last day to cancel is within the next days (the number on the menu item "Ausgaben") */
+  subsDue: (days = 30, today = isoDate()) => store.data.subs.filter(s => Q.subRunning(s, today)).map(s => ({ s, d: Q.subDeadline(s, today) }))
+    .filter(o => o.d && daysBetween(today, o.d.by) <= days).sort((a, b) => a.d.by.localeCompare(b.d.by)),
+  subEntries(until = isoDate()) {
+    return store.data.subs.flatMap(s => Q.subPays(s, until).map(d => ({ id: `${s.id}@${d}`, subId: s.id, kind: 'cost', date: d, cat: s.cat, what: s.name,
+      cost: Math.round(s.amount * s.share) / 100, full: s.amount, share: s.share, vat: s.vat, purpose: s.purpose, scope: s.scope, projectId: s.projectId, paidWith: s.paidWith,
+      receipt: 'yes', receiptFile: '', life: 'one', contactIds: [], propertyIds: [], eventId: '', journeyId: '', notes: '', ...(s.test ? { test: true } : {}) })));
+  },
+  /* all entries of Ausgaben (of a year, a month or all): those entered and the payments of the subscriptions */
+  expenses: (y = '') => [...store.data.trips, ...Q.subEntries()].filter(x => x.date.startsWith(y)),
+  expense: id => store.get('trips', id) || (String(id).includes('@') ? Q.subEntries().find(x => x.id === id) : null),
 
   /* the menu in her order: "standard" are the keys of the tool (the first one, Übersicht, stays first), "saved" her stored order
      (settings.navOrder). Keys this version does not know are left out; a menu item that is not in her list (new in a later version)
@@ -2870,6 +3150,7 @@ const Q = {
       projects: d.projects.length, projectsRun: d.projects.filter(p => Q.projectState(p) === 'run').length, projectServices: d.projects.reduce((n, p) => n + Q.projectServices(p).length, 0),
       times: d.times.length, timesMinutes: d.times.reduce((n, x) => n + x.minutes, 0),
       trips: d.trips.length, tripsKm: Math.round(d.trips.reduce((n, x) => n + Q.tripKm(x), 0)), journeys: d.journeys.length,
+      subs: d.subs.length, subsRunning: d.subs.filter(s => Q.subRunning(s)).length,
       changes: (d.changes || []).filter(e => !e.gone).length,
       fromPhone: (d.fromPhone || []).length, fromPhoneTaken: (d.fromPhone || []).filter(x => x.state === 'taken').length,
     };
@@ -2880,7 +3161,7 @@ const Q = {
   changes({ kind = '', days = '', q = '' } = {}) {
     const since = days ? new Date(Date.now() - +days * 864e5).toISOString() : '', nq = norm(q.trim());
     const ofKind = e => !kind || (kind === 'groups' ? e.type === 'group' || e.type === 'start' : kind === 'delete' ? e.type === 'delete'
-      : kind === 'actions' ? e.kind === 'actions' || e.kind === 'history' : kind === 'trips' ? e.kind === 'trips' || e.kind === 'journeys' : e.kind === kind);
+      : kind === 'actions' ? e.kind === 'actions' || e.kind === 'history' : kind === 'trips' ? e.kind === 'trips' || e.kind === 'journeys' || e.kind === 'subs' : e.kind === kind);
     const hay = e => norm([e.name, e.sub, ...Object.values(e.args || {}).flat(), ...(e.items || []).map(i => i.n),
       ...Object.entries(e.fields || {}).flatMap(([k, v]) => [k, ...v.map(x => typeof x === 'string' ? x : JSON.stringify(x))]),
       ...(e.rec ? Object.values(e.rec).filter(v => typeof v === 'string') : [])].join(' '));
@@ -3271,7 +3552,7 @@ const Notes = (() => {
 /* ===== sample.js ===== */
 /* ---------------------------------------------------------------- sample data (fictional people and addresses, dates relative to today) */
 /* raise when the test data changes: test data loaded from an older version is then replaced at start (store.refreshTestData) */
-const SAMPLE_VERSION = 18;
+const SAMPLE_VERSION = 19;
 function makeSampleData(today = isoDate(), { extended = true } = {}) {
   const d = emptyData();
   const D = n => addDays(today, n);
@@ -3538,9 +3819,30 @@ function makeSampleData(today = isoDate(), { extended = true } = {}) {
   ride(-38, 'rail', 'Frankfurt Hbf', 'Paris Est', 179.8, 0, { round: true, purpose: 'Besichtigung und Angebot', journeyId: 'paris', projectId: 'marais', propertyIds: ['marais'], contactIds: ['laurent'] });
   tr(-38, 'hotel', { place: 'Hôtel du Petit Moulin, Paris', nights: 1, breakfast: true, cost: 168, vat: 10, purpose: 'Besichtigung und Angebot', journeyId: 'paris', propertyIds: ['marais'] });
   tr(-38, 'meal', { place: 'Bistrot du Marais, Paris', cost: 72, tip: 0, vat: 10, guests: '', purpose: 'Essen mit der Eigentümerin', contactIds: ['laurent'], journeyId: 'paris', projectId: 'marais' });
+  /* Ausgaben beyond travel (1.13): fees, advertising, gifts (one person over 50 € in the year, one gift without a recipient), a seminar,
+     equipment (a laptop over 800 € net, paid privately), project material; subscriptions – one abroad, one with a 12-month term, one cancelled */
+  const cost = (n, cat, what, amount, vat, o = {}) => tr(n, 'cost', { cat, what, cost: amount, vat, scope: 'general', paidWith: 'biz', receiptFile: '', life: 'one', ...o });
+  cost(-300, 'fee', 'IHK-Beitrag', 150, 0, { purpose: 'Pflichtbeitrag Gewerbe' });
+  cost(-120, 'ads', 'Visitenkarten, 500 Stück', 64.9, 19, { scope: 'bd', paidWith: 'card', purpose: 'Akquise' });
+  cost(-75, 'ads', 'Flyer Vermietung, Druck', 189, 19, { scope: 'bd', purpose: 'Akquise Vermietung', receipt: 'no' });
+  cost(-11, 'gift', 'Weinpräsent', 45, 19, { scope: 'bd', contactIds: ['brandt'], purpose: 'Dank für die Empfehlung' });
+  cost(-10, 'gift', 'Blumen zur Büroeröffnung', 19.5, 7, { scope: 'bd', contactIds: ['brandt'], purpose: 'Eröffnung' });
+  cost(-4, 'gift', 'Pralinen', 22, 7, { scope: 'bd', paidWith: 'private', purpose: 'Kundenpflege' });
+  cost(-140, 'learn', 'Seminar Home Staging', 390, 19, { scope: 'bd', purpose: 'Neues Angebot für Vermieter' });
+  cost(-180, 'tools', 'MacBook Air', 1299, 19, { purpose: 'Büro', paidWith: 'private' });
+  cost(-178, 'tools', 'Monitor', 249, 19, { purpose: 'Büro' });
+  cost(-60, 'office', 'Druckerpapier, Ordner, Porto', 42.3, 19, { paidWith: 'card', purpose: 'Büro' });
+  cost(-48, 'material', 'Plotten Grundrisse A1', 34, 19, { scope: 'project', projectId: 'faro', purpose: 'Lichtplanung' });
+  const sub = (key, o) => d.subs.push({ id: id('S'), name: '', provider: '', cat: 'abo', abroad: 'de', amount: 0, vat: 19, share: 100, rhythm: 'month', term: 1, notice: 0,
+    start: D(-400), end: '', purpose: '', notes: '', scope: 'general', projectId: '', paidWith: 'card', createdAt: stamp(-400), updatedAt: stamp(-400), ...o });
+  sub('canva', { name: 'Canva Pro', provider: 'Canva Pty Ltd, Australien', amount: 109.99, vat: 0, rhythm: 'year', term: 12, start: D(-340), abroad: 'world', scope: 'bd', purpose: 'Exposés, Social Media' });
+  sub('m365', { name: 'Microsoft 365 Business', provider: 'Microsoft Ireland', amount: 12.5, start: D(-460), abroad: 'eu', purpose: 'Mail, Office' });
+  sub('web', { name: 'Website und Domain', provider: 'Strato AG, Berlin', cat: 'ads', amount: 8, term: 12, notice: 3, start: D(-700), paidWith: 'biz', scope: 'bd', purpose: 'Eigene Website' });
+  sub('phone', { name: 'Mobilfunk', provider: 'Telekom Deutschland', cat: 'phone', amount: 39.95, share: 50, start: D(-500), paidWith: 'biz', purpose: 'Handy, zur Hälfte geschäftlich' });
+  sub('houzz', { name: 'Houzz Pro', provider: 'Houzz Inc., USA', cat: 'ads', amount: 65, vat: 0, start: D(-230), end: D(-50), abroad: 'world', scope: 'bd', purpose: 'Portfolio' });
   if (extended) addGeneratedTestData({ D, contact, property, link, hist, action, event, know });
   /* every record is marked, so "Testdaten entfernen" removes exactly these and nothing she entered herself */
-  for (const k of ['contacts', 'properties', 'links', 'history', 'actions', 'events', 'knows', 'invoices', 'projects', 'times', 'trips', 'journeys']) d[k].forEach(r => { r.test = true; });
+  for (const k of ['contacts', 'properties', 'links', 'history', 'actions', 'events', 'knows', 'invoices', 'projects', 'times', 'trips', 'journeys', 'subs']) d[k].forEach(r => { r.test = true; });
   return d;
 }
 
@@ -3696,6 +3998,12 @@ const ICONS = {
   route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   invoice: '<path d="M16.5 7.8a5.6 5.6 0 1 0 0 8.4"/><path d="M5.5 10.6h7.5M5.5 13.4h7.5"/>',   /* a small euro sign */
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9.6h19M6 15h4.5"/>',   /* Ausgaben: a credit card */
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  clip: '<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
   brief: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -3732,7 +4040,7 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.3.2';
+const MOBILE_VERSION = '1.3.3';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
