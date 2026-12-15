@@ -617,7 +617,7 @@ const TEXT = {
     hello: 'Guten Tag', 'hello.morning': 'Guten Morgen', 'hello.evening': 'Guten Abend', 'look.name': 'Dein Name', 'look.namePh': 'z. B. Irina', 'look.nameHelp': 'Für die Begrüßung auf der Übersicht. Wird mit den Daten gespeichert.', days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
     wk: 'KW', recent: 'Letzte Aktivitäten',
     'nav.overview': 'Übersicht', 'nav.contacts': 'Kontakte', 'nav.properties': 'Immobilien', 'nav.events': 'Events', 'nav.actions': 'Aktionen', 'nav.settings': 'Einstellungen', 'nav.backTip': 'Zurück zur vorigen Seite (⌘[ · vor: ⌘])',
-    'search.ph': 'Kontakte, Immobilien, Events, Notizen durchsuchen …', 'search.none': 'Keine Treffer',
+    'search.ph': 'Alles durchsuchen: Kontakte, Projekte, Ausgaben …', 'search.none': 'Keine Treffer',
     'kind.person': 'Person', 'kind.org': 'Firma / Organisation', 'sal.f': 'Frau', 'sal.m': 'Herr',
     'cat.owner': 'Eigentümer', 'cat.tenant': 'Mieter', 'cat.trade': 'Handwerker', 'cat.service': 'Dienstleister', 'cat.partner': 'Partner & Verbände',
     'cstatus.prospect': 'Interessent', 'cstatus.active': 'Aktuell', 'cstatus.former': 'Ehemalig',
@@ -877,7 +877,7 @@ const TEXT = {
     'tr.kinds.trip': 'Fahrten', 'tr.kinds.hotel': 'Übernachtungen', 'tr.kinds.event': 'Eventkosten', 'tr.kinds.meal': 'Bewirtungen',
     'tr.add.trip': 'Fahrt erfassen', 'tr.add.hotel': 'Übernachtung erfassen', 'tr.add.event': 'Eventkosten erfassen', 'tr.add.meal': 'Bewirtung erfassen', 'tr.add.journey': 'Reise anlegen',
     'tr.edit.trip': 'Fahrt bearbeiten', 'tr.edit.hotel': 'Übernachtung bearbeiten', 'tr.edit.event': 'Eventkosten bearbeiten', 'tr.edit.meal': 'Bewirtung bearbeiten', 'tr.edit.journey': 'Reise bearbeiten',
-    'tr.mode.car': 'Eigener PKW', 'tr.mode.rail': 'Bahn', 'tr.mode.local': 'Nahverkehr', 'tr.mode.flight': 'Flug', 'tr.mode.rental': 'Mietwagen', 'tr.mode.taxi': 'Taxi',
+    'tr.mode.car': 'Eigener PKW', 'tr.mode.rail': 'Bahn', 'tr.mode.local': 'Nahverkehr', 'tr.mode.flight': 'Flug', 'tr.mode.rental': 'Mietwagen', 'tr.mode.taxi': 'Taxi, Uber',
     'tr.receipt.yes': 'Vorhanden', 'tr.receipt.no': 'Fehlt', 'tr.receipt.none': 'Nicht nötig', 'tr.rc.yes': '✓ Beleg', 'tr.rc.no': 'fehlt', 'tr.rc.none': 'nicht nötig',
     'tr.sub': (y, a, b, c) => `${y}: ${a} Reisekosten · ${pl(b, 'weitere Ausgabe', 'weitere Ausgaben')} · ${pl(c, 'laufendes Abo', 'laufende Abos')}`,
     'tr.kpi.total': 'Absetzbar gesamt',
@@ -897,14 +897,14 @@ const TEXT = {
     'tr.t.self.car': 'Fahrten mit dem eigenen PKW', 'tr.w.self.car': 'EÜR › Fahrtkosten für nicht zum Betriebsvermögen gehörende Fahrzeuge (Nutzungseinlage)',
     'tr.t.self.extra': 'Parken, Maut', 'tr.w.self.extra': 'EÜR › Reisekosten › Reisenebenkosten',
     'tr.t.self.rail': 'Bahn und Nahverkehr', 'tr.w.self.rail': 'EÜR › Reisekosten › Fahrtkosten', 'tr.t.self.flight': 'Flüge', 'tr.w.self.flight': 'EÜR › Reisekosten › Fahrtkosten',
-    'tr.t.self.rental': 'Mietwagen, Taxi', 'tr.w.self.rental': 'EÜR › Reisekosten › Fahrtkosten',
+    'tr.t.self.rental': 'Mietwagen, Taxi, Uber', 'tr.w.self.rental': 'EÜR › Reisekosten › Fahrtkosten',
     'tr.t.self.hotel': 'Übernachtung', 'tr.w.self.hotel': 'EÜR › Übernachtungs- und Reisenebenkosten bei Geschäftsreisen',
     'tr.t.self.allow': 'Verpflegungsmehraufwand', 'tr.w.self.allow': 'EÜR › Verpflegungsmehraufwendungen',
     'tr.t.self.event': 'Eventkosten', 'tr.w.self.event': 'EÜR › übrige Betriebsausgaben (Fortbildung, Werbung)',
     'tr.t.self.mealDed': 'Bewirtung – abziehbar (70 %)', 'tr.w.self.mealDed': 'EÜR › Bewirtungsaufwendungen, abziehbar',
     'tr.t.self.mealOff': 'Bewirtung – nicht abziehbar (30 %)', 'tr.w.self.mealOff': 'EÜR › Bewirtungsaufwendungen, nicht abziehbar',
     'tr.t.emp.car': 'Fahrtkosten eigener PKW', 'tr.w.emp.car': 'Anlage N › Reisekosten für Auswärtstätigkeiten › Fahrtkosten',
-    'tr.t.emp.public': 'Bahn, Nahverkehr, Flug, Mietwagen, Taxi', 'tr.w.emp.public': 'Anlage N › Reisekosten › Fahrtkosten (tatsächliche Kosten)',
+    'tr.t.emp.public': 'Bahn, Nahverkehr, Flug, Mietwagen, Taxi, Uber', 'tr.w.emp.public': 'Anlage N › Reisekosten › Fahrtkosten (tatsächliche Kosten)',
     'tr.t.emp.extra': 'Reisenebenkosten (Parken, Maut)', 'tr.w.emp.extra': 'Anlage N › Reisekosten › Reisenebenkosten',
     'tr.t.emp.hotel': 'Übernachtungskosten', 'tr.w.emp.hotel': 'Anlage N › Reisekosten › Übernachtungskosten',
     'tr.t.emp.allow': 'Verpflegungsmehraufwand', 'tr.w.emp.allow': 'Anlage N › Reisekosten › Verpflegungsmehraufwendungen',
@@ -1014,7 +1014,29 @@ const TEXT = {
     'tr.kpi.subs': 'Abos im Monat', 'tr.kpi.subsSub': (n, y) => `${n} laufend · ${y} im Jahr`,
     'tr.mcol.project': 'Projekte', 'tr.mcol.bd': 'Business Development', 'tr.mcol.general': 'Allgemein',
     'tr.subs': 'Abos', 'tr.subsSub': 'Das Tool bucht jede Zahlung selbst als Ausgabe.', 'tr.subsRun': 'laufend', 'tr.subsMonth': 'im Monat', 'tr.subsYear': 'im Jahr',
-    'tr.scol.name': 'Abo', 'tr.scol.scope': 'Wofür', 'tr.scol.paid': 'Bezahlt', 'tr.scol.amount': 'Betrag', 'tr.scol.next': 'Nächste Zahlung', 'tr.scol.cancel': 'Kündigen',
+    'tr.scol.name': 'Abo', 'tr.scol.scope': 'Wofür', 'tr.scol.paid': 'Bezahlt',
+    'tr.eb.sec': 'Dazu gehört', 'tr.eb.secSub': 'Anlass, Wofür, Projekt und Bezahlt mit gelten für alle Teile.',
+    'tr.eb.part.event': 'Eventkosten', 'tr.eb.part.go': 'Anreise und Rückreise', 'tr.eb.part.hotel': 'Übernachtung', 'tr.eb.part.local': 'Vor Ort', 'tr.eb.part.meal': 'Bewirtung', 'tr.eb.part.other': 'Weitere',
+    'tr.eb.add': '+ hinzufügen', 'tr.eb.remove': 'entfernen', 'tr.eb.change': 'ändern', 'tr.eb.fold': 'zuklappen', 'tr.eb.ticket': 'Ticket, Miete (€, brutto)', 'tr.eb.localKm': 'km zusammen', 'tr.eb.localCost': 'Betrag, alle Fahrten (€)',
+    'tr.eb.nights': n => `${n} ${n === 1 ? 'Nacht' : 'Nächte'}`, 'tr.eb.nightsFrom': (n, d) => `${n} ${n === 1 ? 'Nacht' : 'Nächte'} ab ${d}`,
+    'tr.eb.goCar': 'km für die einfache Strecke – „Hin und zurück“ verdoppelt sie.', 'tr.eb.goTwo': (a, b) => `Gespeichert als Hinfahrt am ${a} und Rückfahrt am ${b}.`,
+    'tr.eb.goTicket': 'Hin- und Rückfahrt als ein Betrag – ein Beleg für beide.', 'tr.eb.costThere': 'Hinfahrt (€, brutto)', 'tr.eb.costBack': 'Rückfahrt (€, brutto)',
+    'tr.eb.goSplit': (a, b) => `Gespeichert als zwei Fahrten mit je eigenem Betrag: hin am ${a}, zurück am ${b}.`,
+    'tr.eb.jOn': 'Reise mit anlegen', 'tr.eb.jTitle': (a, b) => `Reise: ${a} · ${b}`, 'tr.eb.jNone': 'Keine Reise',
+    'tr.eb.jSub': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'} · ${c} – damit zählt die Verpflegungspauschale; alle Teile gehören zur Reise.`,
+    'tr.eb.jAbroad': 'Die Tagessätze fürs Ausland stehen in der Liste des BMF; von der letzten Reise ins selbe Land werden sie übernommen.',
+    'tr.eb.jNoSub': 'Ohne Reise: Warst du mehr als 8 Stunden unterwegs, bringen die Zeiten bei „Anreise“ die Pauschale für den Tag.',
+    'tr.eb.mealLine': 'Bewirtung (70 % absetzbar)', 'tr.eb.allowLine': (n, bf) => `Verpflegungspauschale, ${n} ${n === 1 ? 'Tag' : 'Tage'}${bf ? `, ${bf} × Frühstück abgezogen` : ''}`,
+    'tr.eb.total': 'Absetzbar zusammen', 'tr.eb.hint': 'Trag ein, was das Event gekostet hat, und füge darunter hinzu, was dazugehört.',
+    'tr.eb.note': (n, j) => `Wird als ${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert, alle mit dem Event verknüpft – in Liste und Steuer-Ansicht stehen sie einzeln, weil WISO sie in verschiedenen Zeilen abfragt.`,
+    'tr.eb.already': (n, eur, kinds) => `Zu diesem Event gibt es schon ${n} ${n === 1 ? 'Eintrag' : 'Einträge'} (${eur} absetzbar): ${kinds}. Trag hier nur ein, was noch fehlt.`,
+    'tr.eb.loaded': 'Was zu diesem Event schon gespeichert ist, steht in den Teilen – zum Ändern aufklappen; zugeklappt bleibt es, wie es ist.',
+    'tr.eb.others': (n, kinds) => `Dazu ${n} ${n === 1 ? 'weiterer Eintrag' : 'weitere Einträge'} (${kinds}) – die öffnest du in der Box auf der Event-Seite.`,
+    'tr.eb.updated': (n, j, eur) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert · ${eur} absetzbar`,
+    'tr.eb.nothing': 'Trag einen Betrag ein oder füge unten einen Teil hinzu.',
+    'tr.eb.saved': (n, j, eur) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert · ${eur} absetzbar`,
+    'tr.eb.allow': 'Verpflegungspauschale', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'}, ${c}`, 'tr.eb.rateMissing': 'Tagessatz fehlt',
+    'tr.eb.boxNone': 'Noch nichts erfasst. „Eventkosten erfassen“ trägt ein, was das Event gekostet hat – mit Anreise, Übernachtung, Fahrten vor Ort und Bewirtung.', 'tr.scol.amount': 'Betrag', 'tr.scol.next': 'Nächste Zahlung', 'tr.scol.cancel': 'Kündigen',
     'tr.endedAt': d => `gekündigt zum ${d}`, 'tr.cancelBy': d => `bis ${d}`, 'tr.termTo': (d, term) => `zum ${d} · Laufzeit ${term}`, 'tr.perMonth': a => `${a} im Monat`,
     'tr.sharePct': p => `${p} % geschäftlich`, 'tr.abroadWarn': 'Ausland – Reverse Charge prüfen',
     'tr.deadlines': 'Kündigungsfristen', 'tr.deadlinesSub': 'die nächsten 60 Tage – Verträge mit 12 oder 24 Monaten Laufzeit',
@@ -1268,7 +1290,7 @@ const TEXT = {
     hello: 'Good afternoon', 'hello.morning': 'Good morning', 'hello.evening': 'Good evening', 'look.name': 'Your name', 'look.namePh': 'e.g. Irina', 'look.nameHelp': 'Used for the greeting on the overview. Saved with the data.', days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     wk: 'Wk', recent: 'Recent activity',
     'nav.overview': 'Overview', 'nav.contacts': 'Contacts', 'nav.properties': 'Properties', 'nav.events': 'Events', 'nav.actions': 'Actions', 'nav.settings': 'Settings', 'nav.backTip': 'Back to the previous page (⌘[ · forward: ⌘])',
-    'search.ph': 'Search contacts, properties, events, notes …', 'search.none': 'No results',
+    'search.ph': 'Search everything: contacts, projects, expenses …', 'search.none': 'No results',
     'kind.person': 'Person', 'kind.org': 'Company / organisation', 'sal.f': 'Ms', 'sal.m': 'Mr',
     'cat.owner': 'Owners', 'cat.tenant': 'Tenants', 'cat.trade': 'Tradespeople', 'cat.service': 'Service providers', 'cat.partner': 'Partners & associations',
     'cstatus.prospect': 'Prospect', 'cstatus.active': 'Current', 'cstatus.former': 'Former',
@@ -1528,7 +1550,7 @@ const TEXT = {
     'tr.kinds.trip': 'Trips', 'tr.kinds.hotel': 'Hotel stays', 'tr.kinds.event': 'Event costs', 'tr.kinds.meal': 'Business meals',
     'tr.add.trip': 'Add trip', 'tr.add.hotel': 'Add hotel stay', 'tr.add.event': 'Add event costs', 'tr.add.meal': 'Add business meal', 'tr.add.journey': 'New journey',
     'tr.edit.trip': 'Edit trip', 'tr.edit.hotel': 'Edit hotel stay', 'tr.edit.event': 'Edit event costs', 'tr.edit.meal': 'Edit business meal', 'tr.edit.journey': 'Edit journey',
-    'tr.mode.car': 'Own car', 'tr.mode.rail': 'Train', 'tr.mode.local': 'Local transport', 'tr.mode.flight': 'Flight', 'tr.mode.rental': 'Rental car', 'tr.mode.taxi': 'Taxi',
+    'tr.mode.car': 'Own car', 'tr.mode.rail': 'Train', 'tr.mode.local': 'Local transport', 'tr.mode.flight': 'Flight', 'tr.mode.rental': 'Rental car', 'tr.mode.taxi': 'Taxi, Uber',
     'tr.receipt.yes': 'Available', 'tr.receipt.no': 'Missing', 'tr.receipt.none': 'Not needed', 'tr.rc.yes': '✓ Receipt', 'tr.rc.no': 'missing', 'tr.rc.none': 'not needed',
     'tr.sub': (y, a, b, c) => `${y}: ${pl(a, 'travel entry', 'travel entries')} · ${pl(b, 'other expense', 'other expenses')} · ${pl(c, 'running subscription', 'running subscriptions')}`,
     'tr.kpi.total': 'Deductible in total',
@@ -1548,14 +1570,14 @@ const TEXT = {
     'tr.t.self.car': 'Trips with your own car', 'tr.w.self.car': 'EÜR › Fahrtkosten für nicht zum Betriebsvermögen gehörende Fahrzeuge (Nutzungseinlage)',
     'tr.t.self.extra': 'Parking, tolls', 'tr.w.self.extra': 'EÜR › Reisekosten › Reisenebenkosten',
     'tr.t.self.rail': 'Train and local transport', 'tr.w.self.rail': 'EÜR › Reisekosten › Fahrtkosten', 'tr.t.self.flight': 'Flights', 'tr.w.self.flight': 'EÜR › Reisekosten › Fahrtkosten',
-    'tr.t.self.rental': 'Rental car, taxi', 'tr.w.self.rental': 'EÜR › Reisekosten › Fahrtkosten',
+    'tr.t.self.rental': 'Rental car, taxi, Uber', 'tr.w.self.rental': 'EÜR › Reisekosten › Fahrtkosten',
     'tr.t.self.hotel': 'Hotel stays', 'tr.w.self.hotel': 'EÜR › Übernachtungs- und Reisenebenkosten bei Geschäftsreisen',
     'tr.t.self.allow': 'Meal allowance', 'tr.w.self.allow': 'EÜR › Verpflegungsmehraufwendungen',
     'tr.t.self.event': 'Event costs', 'tr.w.self.event': 'EÜR › übrige Betriebsausgaben (Fortbildung, Werbung)',
     'tr.t.self.mealDed': 'Business meals – deductible (70 %)', 'tr.w.self.mealDed': 'EÜR › Bewirtungsaufwendungen, abziehbar',
     'tr.t.self.mealOff': 'Business meals – not deductible (30 %)', 'tr.w.self.mealOff': 'EÜR › Bewirtungsaufwendungen, nicht abziehbar',
     'tr.t.emp.car': 'Own car', 'tr.w.emp.car': 'Anlage N › Reisekosten für Auswärtstätigkeiten › Fahrtkosten',
-    'tr.t.emp.public': 'Train, local transport, flight, rental car, taxi', 'tr.w.emp.public': 'Anlage N › Reisekosten › Fahrtkosten (tatsächliche Kosten)',
+    'tr.t.emp.public': 'Train, local transport, flight, rental car, taxi, Uber', 'tr.w.emp.public': 'Anlage N › Reisekosten › Fahrtkosten (tatsächliche Kosten)',
     'tr.t.emp.extra': 'Incidental costs (parking, tolls)', 'tr.w.emp.extra': 'Anlage N › Reisekosten › Reisenebenkosten',
     'tr.t.emp.hotel': 'Hotel costs', 'tr.w.emp.hotel': 'Anlage N › Reisekosten › Übernachtungskosten',
     'tr.t.emp.allow': 'Meal allowance', 'tr.w.emp.allow': 'Anlage N › Reisekosten › Verpflegungsmehraufwendungen',
@@ -1665,7 +1687,29 @@ const TEXT = {
     'tr.kpi.subs': 'Subscriptions a month', 'tr.kpi.subsSub': (n, y) => `${n} running · ${y} a year`,
     'tr.mcol.project': 'Projects', 'tr.mcol.bd': 'Business development', 'tr.mcol.general': 'General',
     'tr.subs': 'Subscriptions', 'tr.subsSub': 'The tool books every payment as an expense.', 'tr.subsRun': 'running', 'tr.subsMonth': 'a month', 'tr.subsYear': 'a year',
-    'tr.scol.name': 'Subscription', 'tr.scol.scope': 'What for', 'tr.scol.paid': 'Paid', 'tr.scol.amount': 'Amount', 'tr.scol.next': 'Next payment', 'tr.scol.cancel': 'Cancel',
+    'tr.scol.name': 'Subscription', 'tr.scol.scope': 'What for', 'tr.scol.paid': 'Paid',
+    'tr.eb.sec': 'Belongs to it', 'tr.eb.secSub': 'Purpose, what for, project and paid with count for all parts.',
+    'tr.eb.part.event': 'Event costs', 'tr.eb.part.go': 'Getting there and back', 'tr.eb.part.hotel': 'Hotel stay', 'tr.eb.part.local': 'On site', 'tr.eb.part.meal': 'Business meal', 'tr.eb.part.other': 'Other',
+    'tr.eb.add': '+ add', 'tr.eb.remove': 'remove', 'tr.eb.change': 'change', 'tr.eb.fold': 'fold', 'tr.eb.ticket': 'Ticket, rental (€, gross)', 'tr.eb.localKm': 'km in total', 'tr.eb.localCost': 'Amount, all rides (€)',
+    'tr.eb.nights': n => `${n} ${n === 1 ? 'night' : 'nights'}`, 'tr.eb.nightsFrom': (n, d) => `${n} ${n === 1 ? 'night' : 'nights'} from ${d}`,
+    'tr.eb.goCar': 'km one way – “there and back” doubles them.', 'tr.eb.goTwo': (a, b) => `Saved as the way there on ${a} and the way back on ${b}.`,
+    'tr.eb.goTicket': 'There and back as one amount – one receipt for both.', 'tr.eb.costThere': 'Way there (€, gross)', 'tr.eb.costBack': 'Way back (€, gross)',
+    'tr.eb.goSplit': (a, b) => `Saved as two rides, each with its own amount: there on ${a}, back on ${b}.`,
+    'tr.eb.jOn': 'Create the journey too', 'tr.eb.jTitle': (a, b) => `Journey: ${a} · ${b}`, 'tr.eb.jNone': 'No journey',
+    'tr.eb.jSub': (n, c) => `${n} ${n === 1 ? 'day' : 'days'} · ${c} – so the meal allowance counts; all parts belong to the journey.`,
+    'tr.eb.jAbroad': 'The daily rates abroad are in the list of the BMF; those of the last journey to the same country are taken over.',
+    'tr.eb.jNoSub': 'Without a journey: if you were away for more than 8 hours, the times under “Getting there” bring the allowance for the day.',
+    'tr.eb.mealLine': 'Business meal (70 % deductible)', 'tr.eb.allowLine': (n, bf) => `Meal allowance, ${n} ${n === 1 ? 'day' : 'days'}${bf ? `, ${bf} × breakfast deducted` : ''}`,
+    'tr.eb.total': 'Deductible in total', 'tr.eb.hint': 'Enter what the event cost and add below what belongs to it.',
+    'tr.eb.note': (n, j) => `Saved as ${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''}, all linked to the event – the list and the tax view show them one by one, because WISO asks for them in different rows.`,
+    'tr.eb.already': (n, eur, kinds) => `This event already has ${n} ${n === 1 ? 'entry' : 'entries'} (${eur} deductible): ${kinds}. Only enter what is still missing.`,
+    'tr.eb.loaded': 'What is already saved for this event is in the parts – unfold one to change it; folded it stays as it is.',
+    'tr.eb.others': (n, kinds) => `Plus ${n} more ${n === 1 ? 'entry' : 'entries'} (${kinds}) – open them in the box on the event page.`,
+    'tr.eb.updated': (n, j, eur) => `${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''} saved · ${eur} deductible`,
+    'tr.eb.nothing': 'Enter an amount or add a part below.',
+    'tr.eb.saved': (n, j, eur) => `${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''} saved · ${eur} deductible`,
+    'tr.eb.allow': 'Meal allowance', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'day' : 'days'}, ${c}`, 'tr.eb.rateMissing': 'daily rate missing',
+    'tr.eb.boxNone': 'Nothing yet. “Add event costs” enters what the event cost – with getting there, the hotel, rides on site and business meals.', 'tr.scol.amount': 'Amount', 'tr.scol.next': 'Next payment', 'tr.scol.cancel': 'Cancel',
     'tr.endedAt': d => `cancelled as of ${d}`, 'tr.cancelBy': d => `by ${d}`, 'tr.termTo': (d, term) => `as of ${d} · term ${term}`, 'tr.perMonth': a => `${a} a month`,
     'tr.sharePct': p => `${p} % business`, 'tr.abroadWarn': 'abroad – check reverse charge',
     'tr.deadlines': 'Notice periods', 'tr.deadlinesSub': 'the next 60 days – contracts with a 12 or 24-month term',
@@ -2705,8 +2749,8 @@ const Q = {
   journeyRates: j => j.country === HOME_COUNTRY ? { r8: Q.TRIP.day8, r24: Q.TRIP.day24 } : { r8: j.rate8, r24: j.rate24 },
   /* the meal allowance of a journey: one day → one day at the 8-hour rate; more → arrival and departure day at the 8-hour rate and the days
      in between at the full rate, less 20 % of the full rate per breakfast (never below 0) */
-  journeyMeals(j) {
-    const n = Q.journeyDays(j), { r8, r24 } = Q.journeyRates(j), d8 = n >= 2 ? 2 : 1, d24 = Math.max(0, n - 2), bf = Q.tripBreakfasts(j);
+  journeyMeals(j, moreBreakfasts = 0) {   // moreBreakfasts: those of hotel stays not saved yet (the dialog "Eventkosten")
+    const n = Q.journeyDays(j), { r8, r24 } = Q.journeyRates(j), d8 = n >= 2 ? 2 : 1, d24 = Math.max(0, n - 2), bf = (j.id ? Q.tripBreakfasts(j) : 0) + moreBreakfasts;
     if (!r8 || !r24) return { d8, d24, bf, cut: 0, eur: 0, missing: true };
     const full = d8 * r8 + d24 * r24, cut = Math.min(full, bf * Q.TRIP.breakfast * r24);
     return { d8, d24, bf, cut, eur: full - cut, missing: false };
@@ -2794,6 +2838,18 @@ const Q = {
   /* the daily rates last entered for a country – offered for the next journey there */
   journeyRatesFor: (country, except = '') => store.data.journeys.filter(j => j.country === country && j.id !== except && j.rate8 && j.rate24).sort((a, b) => b.from.localeCompare(a.from))[0] || null,
   /* the entries about a contact, a property or an event, newest first */
+  /* the costs of an event by part: the event itself, getting there and back, the hotel, on site (a trip without a start), business meals,
+     other entries; the meal allowance of the journeys its entries belong to; km by her own car; together what is deductible */
+  EVENT_PARTS: ['event', 'go', 'hotel', 'local', 'meal', 'other'],
+  eventPart: x => x.kind === 'event' ? 'event' : x.kind === 'hotel' ? 'hotel' : x.kind === 'meal' ? 'meal' : x.kind === 'trip' ? (x.from ? 'go' : 'local') : 'other',
+  eventPartText: x => x.kind === 'event' ? x.what || t('tr.kind.event') : x.kind === 'trip' ? [t('tr.mode.' + x.mode), x.from ? `${x.from.split(',')[0]} → ${x.to.split(',')[0]}` : ''].filter(Boolean).join(' · ')
+    : x.kind === 'hotel' ? [x.place, t('tr.eb.nights', x.nights)].join(' · ') : x.kind === 'cost' ? x.what : x.place || x.purpose || '',
+  eventCosts(id) {
+    const xs = Q.tripsAbout('eventId', id).slice().sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || '').localeCompare(b.createdAt || '')), parts = {};
+    xs.forEach(x => (parts[Q.eventPart(x)] ||= []).push(x));
+    const js = [...new Set(xs.map(x => x.journeyId).filter(Boolean))].map(Q.journey).filter(Boolean), meals = js.reduce((n, j) => n + Q.journeyMeals(j).eur, 0);
+    return { xs, parts, js, meals, km: xs.reduce((n, x) => n + Q.tripKm(x), 0), total: xs.reduce((n, x) => n + Q.tripDed(x), 0) + meals };
+  },
   tripsAbout: (field, id) => Q.expenses().filter(x => field === 'eventId' || field === 'projectId' ? x[field] === id : x[field].includes(id))
     .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || '')),
 
@@ -3192,8 +3248,21 @@ const Q = {
     d.properties.forEach(p => { if (matches(q, p.name, p.street, p.street2, p.zip, p.city, p.region, countryName(p.country), p.district, Notes.plain(p.notes))) r.push({ kind: 'properties', id: p.id, label: propertyName(p), sub: placeLine(p) }); });
     d.events.forEach(e => { if (matches(q, e.title, e.location, Q.organizerName(e), Notes.plain(e.notes))) r.push({ kind: 'events', id: e.id, label: e.title, sub: fmtRange(e.date, e.dateTo) }); });
     d.actions.forEach(a => { if (matches(q, actionTitle(a), a.area, a.location, Notes.plain(a.notes))) r.push({ kind: 'actions', id: a.id, label: actionTitle(a), sub: `${t('actionType.' + a.type)} · ${fmtDate(a.date)}` }); });
+    /* times, expenses (stored entries), subscriptions and journeys; notes on a link (person – property) and on "kennt" open the contact */
+    d.times.forEach(x => { if (matches(q, Q.timeLabel(x), x.tag, x.note)) r.push({ kind: 'times', id: x.id, label: Q.timeLabel(x), sub: [t('nav.times'), fmtDate(x.date), fmtHM(x.minutes) + ' h', x.tag].filter(Boolean).join(' · ') }); });
+    d.trips.forEach(x => { if (matches(q, x.what, x.purpose, x.place, x.from, x.to, x.guests, x.notes, trKindLabel(x))) r.push({ kind: 'trips', id: x.id, icon: trIcon(x),
+      label: (x.kind === 'cost' ? x.what : x.kind === 'trip' ? x.purpose || x.to : x.place || x.what || x.purpose) || trKindLabel(x), sub: [trKindLabel(x), fmtDate(x.date), trEur(Q.tripDed(x))].join(' · ') }); });
+    d.subs.forEach(s => { if (matches(q, s.name, s.provider, s.notes, t('tr.cat.' + s.cat))) r.push({ kind: 'subs', id: s.id, label: s.name, sub: [t('tr.sub1'), s.provider, `${trEur(s.amount)} ${t('tr.rhythm.' + s.rhythm)}`].filter(Boolean).join(' · ') }); });
+    d.journeys.forEach(j => { if (matches(q, j.title, countryName(j.country))) r.push({ kind: 'journeys', id: j.id, label: j.title, sub: `${t('tr.journey')} · ${fmtRange(j.from, j.to)}` }); });
+    d.links.forEach(l => { if (matches(q, l.note)) r.push({ kind: 'contacts', id: l.contactId, label: `${contactName(Q.contact(l.contactId))} – ${propertyName(Q.property(l.propertyId))}`, sub: `${t('role.' + l.role)}: ${l.note}` }); });
+    d.knows.forEach(k => { if (matches(q, k.note)) r.push({ kind: 'contacts', id: k.contactA, label: `${contactName(Q.contact(k.contactA))} – ${contactName(Q.contact(k.contactB))}`, sub: `${t('f.knowsOther')}: ${k.note}` }); });
     d.history.forEach(h => { if (matches(q, h.text)) { const c = Q.contact(h.contactId), p = Q.property(h.propertyId); r.push({ kind: c ? 'contacts' : 'properties', id: (c || p)?.id, label: h.text.slice(0, 60), sub: `${t('htype.' + h.type)} · ${fmtDate(h.date)}${c ? ' · ' + contactName(c) : ''}` }); } });
-    return r.filter(x => x.id).slice(0, 12);
+    /* at most 12 hits; when there are more, the places go round the kinds one by one (so a common word does not show contacts only),
+       shown in the order above */
+    const all = r.filter(x => x.id); if (all.length <= 12) return all;
+    const groups = Object.values(all.reduce((g, x) => ((g[x.kind] ||= []).push(x), g), {})), keep = new Set();
+    for (let i = 0; keep.size < 12; i++) groups.forEach(g => { if (g[i] && keep.size < 12) keep.add(g[i]); });
+    return all.filter(x => keep.has(x));
   },
 };
 
