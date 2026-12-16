@@ -973,9 +973,9 @@ const TEXT = {
     'tr.sub1': 'Abo', 'tr.add.sub': 'Abo erfassen', 'tr.edit.sub': n => `Abo: ${n}`, 'tr.gift': 'Geschenk', 'tr.view.subs': 'Abos',
     'tr.cat.abo': 'Abos und Software', 'tr.cat.ads': 'Werbung und Marketing', 'tr.cat.gift': 'Geschenke an Geschäftspartner', 'tr.cat.fee': 'Mitgliedschaften und Beiträge',
     'tr.cat.phone': 'Telefon und Internet', 'tr.cat.office': 'Bürobedarf, Porto, Fachliteratur', 'tr.cat.learn': 'Fortbildung (Seminare, Kurse)', 'tr.cat.tools': 'Arbeitsmittel (Laptop, Möbel …)',
-    'tr.cat.material': 'Material und Fremdleistung (Projekt)', 'tr.cat.other': 'Sonstiges',
+    'tr.cat.material': 'Material und Fremdleistung (Projekt)', 'tr.cat.donation': 'Spende (Sonderausgabe)', 'tr.cat.other': 'Sonstiges',
     'tr.catShort.abo': 'Abo, Software', 'tr.catShort.ads': 'Werbung', 'tr.catShort.gift': 'Geschenk', 'tr.catShort.fee': 'Beitrag', 'tr.catShort.phone': 'Telefon, Internet',
-    'tr.catShort.office': 'Büro, Porto', 'tr.catShort.learn': 'Fortbildung', 'tr.catShort.tools': 'Arbeitsmittel', 'tr.catShort.material': 'Material', 'tr.catShort.other': 'Sonstiges',
+    'tr.catShort.office': 'Büro, Porto', 'tr.catShort.learn': 'Fortbildung', 'tr.catShort.tools': 'Arbeitsmittel', 'tr.catShort.material': 'Material', 'tr.catShort.donation': 'Spende', 'tr.catShort.other': 'Sonstiges',
     'tr.scope.project': 'Projekt', 'tr.scope.bd': 'Business Development', 'tr.scope.general': 'Allgemein',
     'tr.paid.biz': 'Geschäftskonto', 'tr.paid.card': 'Geschäftskarte', 'tr.paid.private': 'Privat', 'tr.paidShort.biz': 'Konto', 'tr.paidShort.card': 'Karte', 'tr.paidShort.private': 'Privat',
     'tr.life.one': 'Computer oder Software – im selben Jahr', 'tr.life.more': 'Anderes – über mehrere Jahre',
@@ -1015,34 +1015,47 @@ const TEXT = {
     'tr.mcol.project': 'Projekte', 'tr.mcol.bd': 'Business Development', 'tr.mcol.general': 'Allgemein',
     'tr.subs': 'Abos', 'tr.subsSub': 'Das Tool bucht jede Zahlung selbst als Ausgabe.', 'tr.subsRun': 'laufend', 'tr.subsMonth': 'im Monat', 'tr.subsYear': 'im Jahr',
     'tr.scol.name': 'Abo', 'tr.scol.scope': 'Wofür', 'tr.scol.paid': 'Bezahlt',
-    'tr.eb.sec': 'Dazu gehört', 'tr.eb.secSub': 'Anlass, Wofür, Projekt und Bezahlt mit gelten für alle Teile.',
-    'tr.eb.part.event': 'Eventkosten', 'tr.eb.part.go': 'Anreise und Rückreise', 'tr.eb.part.hotel': 'Übernachtung', 'tr.eb.part.local': 'Vor Ort', 'tr.eb.part.meal': 'Bewirtung', 'tr.eb.part.other': 'Weitere',
-    'tr.eb.add': '+ hinzufügen', 'tr.eb.remove': 'entfernen', 'tr.eb.change': 'ändern', 'tr.eb.fold': 'zuklappen', 'tr.eb.ticket': 'Ticket, Miete (€, brutto)', 'tr.eb.localKm': 'km zusammen', 'tr.eb.localCost': 'Betrag, alle Fahrten (€)',
-    'tr.eb.nights': n => `${n} ${n === 1 ? 'Nacht' : 'Nächte'}`, 'tr.eb.nightsFrom': (n, d) => `${n} ${n === 1 ? 'Nacht' : 'Nächte'} ab ${d}`,
-    'tr.eb.goCar': 'km für die einfache Strecke – „Hin und zurück“ verdoppelt sie.', 'tr.eb.goTwo': (a, b) => `Gespeichert als Hinfahrt am ${a} und Rückfahrt am ${b}.`,
+    'tr.eb.part.event': 'Eventkosten', 'tr.eb.part.go': 'Anreise und Rückreise', 'tr.eb.part.hotel': 'Übernachtung', 'tr.eb.part.local': 'Vor Ort', 'tr.eb.part.meal': 'Bewirtung', 'tr.eb.part.donation': 'Spende', 'tr.eb.part.other': 'Weitere',
+    'tr.eb.add': '+ hinzufügen', 'tr.eb.change': 'ändern', 'tr.eb.newEvent': 'Neues Event', 'tr.eb.newEventTip': 'Event anlegen, das es noch nicht gibt – danach ist es hier gewählt',
+    'tr.eb.newEventNamed': s => `„${s}“ als Event anlegen`, 'tr.eb.eventCreated': s => `Event angelegt und gewählt: ${s}`, 'tr.eb.ticket': 'Ticket, Miete (€, brutto)', 'tr.eb.localKm': 'km zusammen', 'tr.eb.localCost': 'Betrag, alle Fahrten (€)',
+    'tr.eb.nights': n => `${n} ${n === 1 ? 'Nacht' : 'Nächte'}`, 'tr.eb.goCar': 'km für die einfache Strecke – „Hin und zurück“ verdoppelt sie.', 'tr.eb.goTwo': (a, b) => `Gespeichert als Hinfahrt am ${a} und Rückfahrt am ${b}.`,
     'tr.eb.goTicket': 'Hin- und Rückfahrt als ein Betrag – ein Beleg für beide.', 'tr.eb.costThere': 'Hinfahrt (€, brutto)', 'tr.eb.costBack': 'Rückfahrt (€, brutto)',
     'tr.eb.goSplit': (a, b) => `Gespeichert als zwei Fahrten mit je eigenem Betrag: hin am ${a}, zurück am ${b}.`,
-    'tr.eb.jOn': 'Reise mit anlegen', 'tr.eb.jTitle': (a, b) => `Reise: ${a} · ${b}`, 'tr.eb.jNone': 'Keine Reise',
-    'tr.eb.jSub': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'} · ${c} – damit zählt die Verpflegungspauschale; alle Teile gehören zur Reise.`,
-    'tr.eb.jAbroad': 'Die Tagessätze fürs Ausland stehen in der Liste des BMF; von der letzten Reise ins selbe Land werden sie übernommen.',
-    'tr.eb.jNoSub': 'Ohne Reise: Warst du mehr als 8 Stunden unterwegs, bringen die Zeiten bei „Anreise“ die Pauschale für den Tag.',
-    'tr.eb.mealLine': 'Bewirtung (70 % absetzbar)', 'tr.eb.allowLine': (n, bf) => `Verpflegungspauschale, ${n} ${n === 1 ? 'Tag' : 'Tage'}${bf ? `, ${bf} × Frühstück abgezogen` : ''}`,
-    'tr.eb.total': 'Absetzbar zusammen', 'tr.eb.hint': 'Trag ein, was das Event gekostet hat, und füge darunter hinzu, was dazugehört.',
-    'tr.eb.note': (n, j) => `Wird als ${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert, alle mit dem Event verknüpft – in Liste und Steuer-Ansicht stehen sie einzeln, weil WISO sie in verschiedenen Zeilen abfragt.`,
-    'tr.eb.already': (n, eur, kinds) => `Zu diesem Event gibt es schon ${n} ${n === 1 ? 'Eintrag' : 'Einträge'} (${eur} absetzbar): ${kinds}. Trag hier nur ein, was noch fehlt.`,
-    'tr.eb.loaded': 'Was zu diesem Event schon gespeichert ist, steht in den Teilen – zum Ändern aufklappen; zugeklappt bleibt es, wie es ist.',
-    'tr.eb.others': (n, kinds) => `Dazu ${n} ${n === 1 ? 'weiterer Eintrag' : 'weitere Einträge'} (${kinds}) – die öffnest du in der Box auf der Event-Seite.`,
-    'tr.eb.updated': (n, j, eur) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert · ${eur} absetzbar`,
-    'tr.eb.nothing': 'Trag einen Betrag ein oder füge unten einen Teil hinzu.',
-    'tr.eb.saved': (n, j, eur) => `${n} ${n === 1 ? 'Eintrag' : 'Einträge'}${j ? ' und eine Reise' : ''} gespeichert · ${eur} absetzbar`,
-    'tr.eb.allow': 'Verpflegungspauschale', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'}, ${c}`, 'tr.eb.rateMissing': 'Tagessatz fehlt',
+    'tr.eb.jOn': 'Reise mit anlegen',
+    'tr.eb.total': 'Absetzbar zusammen', 'tr.eb.allow': 'Verpflegungspauschale', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'}, ${c}`, 'tr.eb.rateMissing': 'Tagessatz fehlt',
     'tr.eb.boxNone': 'Noch nichts erfasst. „Eventkosten erfassen“ trägt ein, was das Event gekostet hat – mit Anreise, Übernachtung, Fahrten vor Ort und Bewirtung.', 'tr.scol.amount': 'Betrag', 'tr.scol.next': 'Nächste Zahlung', 'tr.scol.cancel': 'Kündigen',
     'tr.endedAt': d => `gekündigt zum ${d}`, 'tr.cancelBy': d => `bis ${d}`, 'tr.termTo': (d, term) => `zum ${d} · Laufzeit ${term}`, 'tr.perMonth': a => `${a} im Monat`,
     'tr.sharePct': p => `${p} % geschäftlich`, 'tr.abroadWarn': 'Ausland – Reverse Charge prüfen',
     'tr.deadlines': 'Kündigungsfristen', 'tr.deadlinesSub': 'die nächsten 60 Tage – Verträge mit 12 oder 24 Monaten Laufzeit',
     'tr.deadlineRow': (by, n, term, len) => `<b>${by}</b> · ${n} – sonst verlängert es sich ab ${term} um ${len}`,
     'empty.subs': 'Noch keine Abos', 'empty.subsText': 'Software, Mitgliedschaften, Telefon: einmal erfassen – das Tool bucht jede Zahlung selbst und zeigt die Kündigungsfristen.',
-    'tr.grp.cost': 'Weitere Betriebsausgaben', 'tr.grp.costEmp': 'Weitere Werbungskosten',
+    'tr.grp.cost': 'Weitere Betriebsausgaben', 'tr.grp.costEmp': 'Weitere Werbungskosten', 'tr.grp.donate': 'Nicht in der EÜR: Sonderausgaben',
+    'tr.t.self.donation': 'Spenden', 'tr.w.self.donation': 'Einkommensteuer › Sonderausgaben › Spenden und Mitgliedsbeiträge – nicht in der Anlage EÜR; mit Zuwendungsbestätigung (bis 300 € reicht der Kontoauszug)',
+    'tr.t.emp.donation': 'Spenden', 'tr.w.emp.donation': 'Einkommensteuer › Sonderausgaben › Spenden und Mitgliedsbeiträge – nicht bei den Werbungskosten; mit Zuwendungsbestätigung (bis 300 € reicht der Kontoauszug)',
+    'tr.donationOff': eur => `Spende ${eur} – Sonderausgabe, nicht in der EÜR`, 'tr.calc.donation': 'Eine Spende ist keine Betriebsausgabe: Sie zählt in der Einkommensteuer als Sonderausgabe und nicht in der EÜR. Zuwendungsbestätigung aufheben (bis 300 € reicht der Kontoauszug).',
+    'tr.eb.dTo': 'An wen (Verein, Stiftung)', 'tr.eb.dToPh': 'z. B. Kinderhilfe Frankfurt e. V.', 'tr.eb.dCost': 'Betrag (€)',
+    'tr.eb.dLine': 'Spende – Sonderausgabe, nicht in der EÜR',
+    'tr.notDed': 'Nicht absetzbar – erfasst, zählt aber nirgends', 'tr.notDedOf': eur => `nicht absetzbar: ${eur}`, 'tr.eb.offLine': 'Erfasst, aber nicht absetzbar',
+    'tr.grp.notDed': 'Erfasst, aber nicht absetzbar', 'tr.t.self.notDed': 'Auf „nicht absetzbar“ gestellt', 'tr.w.self.notDed': 'Nirgends eintragen – z. B. eine Spende ohne Quittung. Steht hier nur, damit nichts verloren geht.',
+    'tr.t.emp.notDed': 'Auf „nicht absetzbar“ gestellt', 'tr.w.emp.notDed': 'Nirgends eintragen – z. B. eine Spende ohne Quittung. Steht hier nur, damit nichts verloren geht.',
+    'tr.eb.ded': 'Steuerlich', 'tr.eb.dedYes': 'absetzbar', 'tr.eb.dedNo': 'nicht absetzbar', 'tr.eb.dedDon': 'Als Sonderausgabe angeben', 'tr.eb.dedDonYes': 'ja – mit Quittung', 'tr.eb.dedDonNo': 'nein – ohne Quittung',
+    'tr.eb.hint.event': 'Was das Event selbst gekostet hat: Eintritt, Teilnahme, Catering.', 'tr.eb.hint.go': 'Start ist dein Büro, Ziel der Ort des Events.',
+    'tr.eb.hint.hotel': 'Die Nächte kommen aus den Tagen des Events.', 'tr.eb.hint.local': 'Fahrten vor Ort, ohne Anreise.', 'tr.eb.hint.meal': 'Essen mit Geschäftspartnern – 70 % zählen.',
+    'tr.eb.hint.donation': 'Keine Betriebsausgabe: Eine Spende zählt in der Einkommensteuer als Sonderausgabe – nicht in der EÜR und nicht in „Absetzbar“. Zuwendungsbestätigung aufheben (bis 300 € reicht der Kontoauszug).',
+    'tr.eb.hint.journey': 'Ab 8 Stunden unterwegs oder über Nacht: die Verpflegungspauschale je Tag. Alle Teile des Events gehören zur Reise.',
+    'tr.eb.jWin': 'Reise und Verpflegungspauschale', 'tr.eb.jRow': 'Reise', 'tr.eb.jRowText': (n, c) => `${n} ${n === 1 ? 'Tag' : 'Tage'} · ${c} · Verpflegungspauschale`,
+    'tr.eb.jRowNone': 'keine – unter 8 Stunden unterwegs', 'tr.eb.jCreated': (n, c) => `Gespeichert – mit der Reise (${n} ${n === 1 ? 'Tag' : 'Tage'}, ${c}), damit die Verpflegungspauschale zählt`, 'tr.eb.jAdd': '+ anlegen', 'tr.eb.take': 'Übernehmen', 'tr.eb.addPart': 'Hinzufügen', 'tr.eb.removePart': 'Entfernen',
+    'tr.eb.partSaved': s => `${s} gespeichert`, 'tr.eb.partRemoved': s => `${s} entfernt`,
+    'tr.eb.pick': 'Wähle zuerst das Event – oder leg es mit „+ Neues Event“ an. Dann trägst du hier Teil für Teil ein, was es gekostet hat.',
+    'tr.eb.tabTitle': 'Was das Event gekostet hat', 'tr.eb.tabSub': 'Ein Klick auf eine Zeile öffnet den Teil in einem eigenen Fenster · Anlass, Wofür und Bezahlt mit von oben gelten für alle Teile',
+    'tr.eb.col.part': 'Teil', 'tr.eb.col.what': 'Was', 'tr.eb.col.amount': 'Betrag', 'tr.eb.col.ded': 'Absetzbar',
+    'tr.eb.empty.event': 'Eintritt, Teilnahme, Catering', 'tr.eb.empty.go': '–', 'tr.eb.empty.hotel': '–', 'tr.eb.empty.local': 'Taxi, Uber, Nahverkehr', 'tr.eb.empty.meal': '–', 'tr.eb.empty.donation': '–',
+    'tr.eb.rt': 'hin und zurück', 'tr.eb.mealOf': eur => `70 % von ${eur}`, 'tr.eb.dSmall': 'Sonderausgabe',
+    'tr.eb.dedOff': s => `${s}: nicht absetzbar – bleibt erfasst, zählt aber nirgends`, 'tr.eb.dedOn': s => `${s}: wieder absetzbar`,
+    'tr.eb.done': 'Fertig', 'tr.eb.shared': n => `Anlass, Wofür und Bezahlt mit für ${n} ${n === 1 ? 'Eintrag' : 'Einträge'} übernommen`,
+    'tr.lg.fold': 'Einträge zuklappen', 'tr.lg.unfold': 'Einträge aufklappen', 'tr.lg.from': d => `von ${d}`, 'tr.lg.to': d => `bis ${d}`, 'tr.lg.kind': 'Event',
+    'tr.lg.n': n => `${n} Einträge`, 'tr.lg.togTip': 'Einträge auf- und zuklappen', 'tr.lg.openTip': 'Klick: Event-Dialog mit allen Teilen', 'tr.lg.mixed': 'gemischt',
+    'tr.lg.don': eur => `+ Spende ${eur} (Sonderausgabe)`, 'tr.lg.missing': n => `${n} ${n === 1 ? 'fehlt' : 'fehlen'}`, 'tr.lg.complete': '✓ alle', 'tr.lg.completeTip': 'Alle Belege des Events sind da',
     'tr.t.self.c-abo': 'Software und Abos', 'tr.w.self.c-abo': 'EÜR › Laufende EDV-Kosten',
     'tr.t.self.c-ads': 'Werbung und Marketing', 'tr.w.self.c-ads': 'EÜR › Werbekosten (z. B. Inserate, Werbespots, Plakate)',
     'tr.t.self.c-fee': 'Mitgliedschaften und Beiträge', 'tr.w.self.c-fee': 'EÜR › Beiträge, Gebühren, Abgaben und Versicherungen',
@@ -1646,9 +1659,9 @@ const TEXT = {
     'tr.sub1': 'Subscription', 'tr.add.sub': 'Add subscription', 'tr.edit.sub': n => `Subscription: ${n}`, 'tr.gift': 'Gift', 'tr.view.subs': 'Subscriptions',
     'tr.cat.abo': 'Subscriptions and software', 'tr.cat.ads': 'Advertising and marketing', 'tr.cat.gift': 'Gifts to business partners', 'tr.cat.fee': 'Memberships and fees',
     'tr.cat.phone': 'Phone and internet', 'tr.cat.office': 'Office supplies, postage, books', 'tr.cat.learn': 'Further training (seminars, courses)', 'tr.cat.tools': 'Equipment (laptop, furniture …)',
-    'tr.cat.material': 'Material and services (project)', 'tr.cat.other': 'Other',
+    'tr.cat.material': 'Material and services (project)', 'tr.cat.donation': 'Donation (special expense)', 'tr.cat.other': 'Other',
     'tr.catShort.abo': 'Subscription', 'tr.catShort.ads': 'Advertising', 'tr.catShort.gift': 'Gift', 'tr.catShort.fee': 'Fee', 'tr.catShort.phone': 'Phone, internet',
-    'tr.catShort.office': 'Office, postage', 'tr.catShort.learn': 'Training', 'tr.catShort.tools': 'Equipment', 'tr.catShort.material': 'Material', 'tr.catShort.other': 'Other',
+    'tr.catShort.office': 'Office, postage', 'tr.catShort.learn': 'Training', 'tr.catShort.tools': 'Equipment', 'tr.catShort.material': 'Material', 'tr.catShort.donation': 'Donation', 'tr.catShort.other': 'Other',
     'tr.scope.project': 'Project', 'tr.scope.bd': 'Business development', 'tr.scope.general': 'General',
     'tr.paid.biz': 'Business account', 'tr.paid.card': 'Business card', 'tr.paid.private': 'Private', 'tr.paidShort.biz': 'Account', 'tr.paidShort.card': 'Card', 'tr.paidShort.private': 'Private',
     'tr.life.one': 'Computer or software – in the same year', 'tr.life.more': 'Something else – over several years',
@@ -1688,34 +1701,47 @@ const TEXT = {
     'tr.mcol.project': 'Projects', 'tr.mcol.bd': 'Business development', 'tr.mcol.general': 'General',
     'tr.subs': 'Subscriptions', 'tr.subsSub': 'The tool books every payment as an expense.', 'tr.subsRun': 'running', 'tr.subsMonth': 'a month', 'tr.subsYear': 'a year',
     'tr.scol.name': 'Subscription', 'tr.scol.scope': 'What for', 'tr.scol.paid': 'Paid',
-    'tr.eb.sec': 'Belongs to it', 'tr.eb.secSub': 'Purpose, what for, project and paid with count for all parts.',
-    'tr.eb.part.event': 'Event costs', 'tr.eb.part.go': 'Getting there and back', 'tr.eb.part.hotel': 'Hotel stay', 'tr.eb.part.local': 'On site', 'tr.eb.part.meal': 'Business meal', 'tr.eb.part.other': 'Other',
-    'tr.eb.add': '+ add', 'tr.eb.remove': 'remove', 'tr.eb.change': 'change', 'tr.eb.fold': 'fold', 'tr.eb.ticket': 'Ticket, rental (€, gross)', 'tr.eb.localKm': 'km in total', 'tr.eb.localCost': 'Amount, all rides (€)',
-    'tr.eb.nights': n => `${n} ${n === 1 ? 'night' : 'nights'}`, 'tr.eb.nightsFrom': (n, d) => `${n} ${n === 1 ? 'night' : 'nights'} from ${d}`,
-    'tr.eb.goCar': 'km one way – “there and back” doubles them.', 'tr.eb.goTwo': (a, b) => `Saved as the way there on ${a} and the way back on ${b}.`,
+    'tr.eb.part.event': 'Event costs', 'tr.eb.part.go': 'Getting there and back', 'tr.eb.part.hotel': 'Hotel stay', 'tr.eb.part.local': 'On site', 'tr.eb.part.meal': 'Business meal', 'tr.eb.part.donation': 'Donation', 'tr.eb.part.other': 'Other',
+    'tr.eb.add': '+ add', 'tr.eb.change': 'change', 'tr.eb.newEvent': 'New event', 'tr.eb.newEventTip': 'Create an event that does not exist yet – it is chosen here afterwards',
+    'tr.eb.newEventNamed': s => `Create „${s}“ as an event`, 'tr.eb.eventCreated': s => `Event created and chosen: ${s}`, 'tr.eb.ticket': 'Ticket, rental (€, gross)', 'tr.eb.localKm': 'km in total', 'tr.eb.localCost': 'Amount, all rides (€)',
+    'tr.eb.nights': n => `${n} ${n === 1 ? 'night' : 'nights'}`, 'tr.eb.goCar': 'km one way – “there and back” doubles them.', 'tr.eb.goTwo': (a, b) => `Saved as the way there on ${a} and the way back on ${b}.`,
     'tr.eb.goTicket': 'There and back as one amount – one receipt for both.', 'tr.eb.costThere': 'Way there (€, gross)', 'tr.eb.costBack': 'Way back (€, gross)',
     'tr.eb.goSplit': (a, b) => `Saved as two rides, each with its own amount: there on ${a}, back on ${b}.`,
-    'tr.eb.jOn': 'Create the journey too', 'tr.eb.jTitle': (a, b) => `Journey: ${a} · ${b}`, 'tr.eb.jNone': 'No journey',
-    'tr.eb.jSub': (n, c) => `${n} ${n === 1 ? 'day' : 'days'} · ${c} – so the meal allowance counts; all parts belong to the journey.`,
-    'tr.eb.jAbroad': 'The daily rates abroad are in the list of the BMF; those of the last journey to the same country are taken over.',
-    'tr.eb.jNoSub': 'Without a journey: if you were away for more than 8 hours, the times under “Getting there” bring the allowance for the day.',
-    'tr.eb.mealLine': 'Business meal (70 % deductible)', 'tr.eb.allowLine': (n, bf) => `Meal allowance, ${n} ${n === 1 ? 'day' : 'days'}${bf ? `, ${bf} × breakfast deducted` : ''}`,
-    'tr.eb.total': 'Deductible in total', 'tr.eb.hint': 'Enter what the event cost and add below what belongs to it.',
-    'tr.eb.note': (n, j) => `Saved as ${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''}, all linked to the event – the list and the tax view show them one by one, because WISO asks for them in different rows.`,
-    'tr.eb.already': (n, eur, kinds) => `This event already has ${n} ${n === 1 ? 'entry' : 'entries'} (${eur} deductible): ${kinds}. Only enter what is still missing.`,
-    'tr.eb.loaded': 'What is already saved for this event is in the parts – unfold one to change it; folded it stays as it is.',
-    'tr.eb.others': (n, kinds) => `Plus ${n} more ${n === 1 ? 'entry' : 'entries'} (${kinds}) – open them in the box on the event page.`,
-    'tr.eb.updated': (n, j, eur) => `${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''} saved · ${eur} deductible`,
-    'tr.eb.nothing': 'Enter an amount or add a part below.',
-    'tr.eb.saved': (n, j, eur) => `${n} ${n === 1 ? 'entry' : 'entries'}${j ? ' and a journey' : ''} saved · ${eur} deductible`,
-    'tr.eb.allow': 'Meal allowance', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'day' : 'days'}, ${c}`, 'tr.eb.rateMissing': 'daily rate missing',
+    'tr.eb.jOn': 'Create the journey too',
+    'tr.eb.total': 'Deductible in total', 'tr.eb.allow': 'Meal allowance', 'tr.eb.boxDays': (n, c) => `${n} ${n === 1 ? 'day' : 'days'}, ${c}`, 'tr.eb.rateMissing': 'daily rate missing',
     'tr.eb.boxNone': 'Nothing yet. “Add event costs” enters what the event cost – with getting there, the hotel, rides on site and business meals.', 'tr.scol.amount': 'Amount', 'tr.scol.next': 'Next payment', 'tr.scol.cancel': 'Cancel',
     'tr.endedAt': d => `cancelled as of ${d}`, 'tr.cancelBy': d => `by ${d}`, 'tr.termTo': (d, term) => `as of ${d} · term ${term}`, 'tr.perMonth': a => `${a} a month`,
     'tr.sharePct': p => `${p} % business`, 'tr.abroadWarn': 'abroad – check reverse charge',
     'tr.deadlines': 'Notice periods', 'tr.deadlinesSub': 'the next 60 days – contracts with a 12 or 24-month term',
     'tr.deadlineRow': (by, n, term, len) => `<b>${by}</b> · ${n} – otherwise it renews on ${term} for ${len}`,
     'empty.subs': 'No subscriptions yet', 'empty.subsText': 'Software, memberships, phone: enter them once – the tool books every payment and shows the notice periods.',
-    'tr.grp.cost': 'Other business expenses', 'tr.grp.costEmp': 'Other income-related expenses',
+    'tr.grp.cost': 'Other business expenses', 'tr.grp.costEmp': 'Other income-related expenses', 'tr.grp.donate': 'Not in the EÜR: special expenses',
+    'tr.t.self.donation': 'Donations', 'tr.w.self.donation': 'Einkommensteuer › Sonderausgaben › Spenden und Mitgliedsbeiträge – not in the Anlage EÜR; with a donation receipt (up to 300 € the bank statement is enough)',
+    'tr.t.emp.donation': 'Donations', 'tr.w.emp.donation': 'Einkommensteuer › Sonderausgaben › Spenden und Mitgliedsbeiträge – not with the Werbungskosten; with a donation receipt (up to 300 € the bank statement is enough)',
+    'tr.donationOff': eur => `Donation ${eur} – special expense, not in the EÜR`, 'tr.calc.donation': 'A donation is no business expense: it counts in the income tax return as a special expense (Sonderausgabe), not in the EÜR. Keep the donation receipt (up to 300 € the bank statement is enough).',
+    'tr.eb.dTo': 'To whom (charity, foundation)', 'tr.eb.dToPh': 'e.g. Kinderhilfe Frankfurt e. V.', 'tr.eb.dCost': 'Amount (€)',
+    'tr.eb.dLine': 'Donation – special expense, not in the EÜR',
+    'tr.notDed': 'Not deductible – recorded, but counts nowhere', 'tr.notDedOf': eur => `not deductible: ${eur}`, 'tr.eb.offLine': 'Recorded, but not deductible',
+    'tr.grp.notDed': 'Recorded, but not deductible', 'tr.t.self.notDed': 'Set to “not deductible”', 'tr.w.self.notDed': 'Enter nowhere – e.g. a donation without a receipt. Listed here only so nothing gets lost.',
+    'tr.t.emp.notDed': 'Set to “not deductible”', 'tr.w.emp.notDed': 'Enter nowhere – e.g. a donation without a receipt. Listed here only so nothing gets lost.',
+    'tr.eb.ded': 'For the tax', 'tr.eb.dedYes': 'deductible', 'tr.eb.dedNo': 'not deductible', 'tr.eb.dedDon': 'State as a special expense', 'tr.eb.dedDonYes': 'yes – with a receipt', 'tr.eb.dedDonNo': 'no – without a receipt',
+    'tr.eb.hint.event': 'What the event itself cost: admission, fee, catering.', 'tr.eb.hint.go': 'The start is your office, the destination the place of the event.',
+    'tr.eb.hint.hotel': 'The nights come from the days of the event.', 'tr.eb.hint.local': 'Rides on site, without getting there.', 'tr.eb.hint.meal': 'A meal with business partners – 70 % count.',
+    'tr.eb.hint.donation': 'No business expense: a donation counts in the income tax return as a special expense – not in the EÜR and not in „Deductible“. Keep the donation receipt (up to 300 € the bank statement is enough).',
+    'tr.eb.hint.journey': 'Away for 8 hours or more, or overnight: the meal allowance per day. All parts of the event belong to the journey.',
+    'tr.eb.jWin': 'Journey and meal allowance', 'tr.eb.jRow': 'Journey', 'tr.eb.jRowText': (n, c) => `${n} ${n === 1 ? 'day' : 'days'} · ${c} · meal allowance`,
+    'tr.eb.jRowNone': 'none – away for less than 8 hours', 'tr.eb.jCreated': (n, c) => `Saved – with the journey (${n} ${n === 1 ? 'day' : 'days'}, ${c}), so the meal allowance counts`, 'tr.eb.jAdd': '+ create', 'tr.eb.take': 'Apply', 'tr.eb.addPart': 'Add', 'tr.eb.removePart': 'Remove',
+    'tr.eb.partSaved': s => `${s} saved`, 'tr.eb.partRemoved': s => `${s} removed`,
+    'tr.eb.pick': 'Choose the event first – or create it with „+ New event“. Then enter here, part by part, what it cost.',
+    'tr.eb.tabTitle': 'What the event cost', 'tr.eb.tabSub': 'A click on a row opens the part in a window of its own · purpose, what for and paid with from above count for all parts',
+    'tr.eb.col.part': 'Part', 'tr.eb.col.what': 'What', 'tr.eb.col.amount': 'Amount', 'tr.eb.col.ded': 'Deductible',
+    'tr.eb.empty.event': 'Admission, fee, catering', 'tr.eb.empty.go': '–', 'tr.eb.empty.hotel': '–', 'tr.eb.empty.local': 'Taxi, Uber, local transport', 'tr.eb.empty.meal': '–', 'tr.eb.empty.donation': '–',
+    'tr.eb.rt': 'there and back', 'tr.eb.mealOf': eur => `70 % of ${eur}`, 'tr.eb.dSmall': 'special expense',
+    'tr.eb.dedOff': s => `${s}: not deductible – stays recorded, but counts nowhere`, 'tr.eb.dedOn': s => `${s}: deductible again`,
+    'tr.eb.done': 'Done', 'tr.eb.shared': n => `Purpose, what for and paid with applied to ${n} ${n === 1 ? 'entry' : 'entries'}`,
+    'tr.lg.fold': 'Fold the entries', 'tr.lg.unfold': 'Unfold the entries', 'tr.lg.from': d => `from ${d}`, 'tr.lg.to': d => `to ${d}`, 'tr.lg.kind': 'Event',
+    'tr.lg.n': n => `${n} entries`, 'tr.lg.togTip': 'Unfold or fold the entries', 'tr.lg.openTip': 'Click: event dialog with all parts', 'tr.lg.mixed': 'mixed',
+    'tr.lg.don': eur => `+ donation ${eur} (special expense)`, 'tr.lg.missing': n => `${n} missing`, 'tr.lg.complete': '✓ all', 'tr.lg.completeTip': 'All receipts of the event are there',
     'tr.t.self.c-abo': 'Software and subscriptions', 'tr.w.self.c-abo': 'EÜR › Laufende EDV-Kosten',
     'tr.t.self.c-ads': 'Advertising and marketing', 'tr.w.self.c-ads': 'EÜR › Werbekosten (z. B. Inserate, Werbespots, Plakate)',
     'tr.t.self.c-fee': 'Memberships and fees', 'tr.w.self.c-fee': 'EÜR › Beiträge, Gebühren, Abgaben und Versicherungen',
@@ -2008,7 +2034,7 @@ const telHref = stored => 'tel:' + String(stored || '').replace(/[^\d+]/g, '');
                                             instead of a project an activity of her own as text, e.g. "Business Development")
    A customer is a contact with a customer number (customerNo, given by her, each number once) and customerSince.
 */
-const SCHEMA_VERSION = 25;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days) · 25: Ausgaben (trips also other costs, "Wofür", "Bezahlt mit", receipt files; subs: subscriptions)
+const SCHEMA_VERSION = 26;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days) · 25: Ausgaben (trips also other costs, "Wofür", "Bezahlt mit", receipt files; subs: subscriptions) · 26: a donation (cost kind "donation", a Sonderausgabe, not in the EÜR); an entry can be set to "nicht absetzbar" (deduct: false) – it stays recorded but counts nowhere
 const APP_ID = 'maison-verum-cockpit';
 const OLD_APP_IDS = ['maison-verum-kontakte'];   // files and exports from before version 1.5 (the tool was called "Kontakte")
 
@@ -2031,7 +2057,7 @@ const ENUM = {
   invoiceStatus: ['open', 'paid', 'cancelled'],
   invoiceService: ['renovation', 'letting', 'management', 'consulting', 'international', 'other'],
   tripKind: ['trip', 'hotel', 'event', 'meal', 'cost'],   // Ausgaben: a trip, a hotel stay, the cost of an event, a business meal, any other business cost
-  costCat: ['abo', 'ads', 'gift', 'fee', 'phone', 'office', 'learn', 'tools', 'material', 'other'],   // the kind of an other cost (one row of the Anlage EÜR each)
+  costCat: ['abo', 'ads', 'gift', 'fee', 'phone', 'office', 'learn', 'tools', 'material', 'donation', 'other'],   // 26: donation   // the kind of an other cost (one row of the Anlage EÜR each)
   tripScope: ['project', 'bd', 'general'],   // "Wofür": a project · business development (acquisition, events, gifts) · general (office, fees)
   paidWith: ['biz', 'card', 'private'],   // business account (directly) · business credit or debit card · paid privately (counts all the same)
   costLife: ['one', 'more'],   // equipment over 800 € net: computer and software (one year) · anything else (depreciated over years in WISO)
@@ -2444,6 +2470,8 @@ function normTrips(d, cIds, pIds, prj) {
     r.paidWith = ENUM.paidWith.includes(x.paidWith) ? x.paidWith : 'biz';
     r.receiptFile = receiptPath(x.receiptFile);
     if (x.kind === 'cost') Object.assign(r, { cat: ENUM.costCat.includes(x.cat) ? x.cat : 'other', what: str(x.what), life: ENUM.costLife.includes(x.life) ? x.life : 'one' });
+    if (r.cat === 'donation') r.vat = 0;   // 26: a donation has no VAT
+    if (x.deduct === false) r.deduct = false; else delete r.deduct;   // 26: "nicht absetzbar" (a donation without a receipt …): recorded, counted nowhere
     return r;
   });
 }
@@ -2728,7 +2756,11 @@ const Q = {
   tripCost: x => Q.tripCar(x) ? Q.tripKm(x) * Q.TRIP.km + (x.extra || 0) : (x.cost || 0) + (x.kind === 'meal' ? x.tip || 0 : 0),
   /* what counts for the tax: a business meal 70 %; a gift nothing once the gifts to that person pass 50 € in the year (or without a
      recipient); equipment over 800 € net that is not a computer is depreciated over years in WISO – it is listed, but not counted here */
-  tripDed: (x, gt) => x.kind === 'meal' ? Q.tripCost(x) * Q.TRIP.meal : x.kind === 'cost' && x.cat === 'gift' && !Q.giftOk(x, gt) ? 0 : Q.costAfa(x) && x.life === 'more' ? 0 : Q.tripCost(x),
+  /* a donation is no business expense (a Sonderausgabe in the income tax return, not in the EÜR): it counts nowhere here */
+  isDonation: x => x.kind === 'cost' && x.cat === 'donation',
+  /* an entry set to "nicht absetzbar" (e.g. a donation without a receipt) stays recorded, but counts nowhere: not in the sums, not for the tax */
+  counts: x => x.deduct !== false,
+  tripDed: (x, gt) => !Q.counts(x) || Q.isDonation(x) ? 0 : x.kind === 'meal' ? Q.tripCost(x) * Q.TRIP.meal : x.kind === 'cost' && x.cat === 'gift' && !Q.giftOk(x, gt) ? 0 : Q.costAfa(x) && x.life === 'more' ? 0 : Q.tripCost(x),
   tripNet: (gross, vat) => [7, 19].includes(vat) ? gross / (1 + vat / 100) : gross,
   tripHasVat: x => !Q.tripCar(x) && [7, 19].includes(x.vat),
   /* hours away on a day trip (from "unterwegs ab" to "zurück um") */
@@ -2767,10 +2799,10 @@ const Q = {
   },
   /* a year in figures: gross and net per group, the km, the meal allowance and what is deductible altogether */
   tripSums(y) {
-    const xs = Q.expenses(y), of = f => xs.filter(f);
+    const all = Q.expenses(y), xs = all.filter(Q.counts), of = f => xs.filter(f);   // the groups count only what is deductible; xs: every entry of the year
     const g = l => l.reduce((n, x) => n + Q.tripCost(x), 0), n = l => l.reduce((s, x) => s + Q.tripNet(Q.tripCost(x), x.vat), 0);
     const mode = (...m) => of(x => x.kind === 'trip' && m.includes(x.mode));
-    const s = { xs, trips: of(x => x.kind === 'trip'), hotels: of(x => x.kind === 'hotel'), events: of(x => x.kind === 'event'), meals: of(x => x.kind === 'meal'),
+    const s = { xs: all, off: all.filter(x => !Q.counts(x)), trips: of(x => x.kind === 'trip'), hotels: of(x => x.kind === 'hotel'), events: of(x => x.kind === 'event'), meals: of(x => x.kind === 'meal'),
       km: xs.reduce((a, x) => a + Q.tripKm(x), 0), extra: mode('car').reduce((a, x) => a + x.extra, 0), allowance: Q.tripMeals(y) };
     s.kmEur = s.km * Q.TRIP.km; s.nights = s.hotels.reduce((a, x) => a + x.nights, 0);
     for (const [k, l] of [['rail', mode('rail', 'local')], ['flight', mode('flight')], ['rental', mode('rental', 'taxi')], ['hotel', s.hotels], ['event', s.events], ['meal', s.meals]]) {
@@ -2803,7 +2835,7 @@ const Q = {
   /* what is missing before the tax return, for a year: [{ x | j, code }] – code names the text (tr.ck.*) */
   tripChecks(y) {
     const out = [], xs = store.data.trips.filter(x => x.date.startsWith(y)).sort((a, b) => a.date.localeCompare(b.date)), gt = Q.giftTotals(y);
-    xs.forEach(x => {
+    xs.filter(Q.counts).forEach(x => {   // an entry set to "nicht absetzbar" needs nothing more
       if (x.kind === 'cost' && x.cat === 'gift' && !x.contactIds[0]) out.push({ x, code: 'giftWho' });
       if (Q.costAfa(x)) out.push({ x, code: x.life === 'more' ? 'afaMore' : 'afa', args: [fmtMoney(Q.costNet(x))] });
       if (!x.purpose) out.push({ x, code: 'purpose' });
@@ -2840,15 +2872,26 @@ const Q = {
   /* the entries about a contact, a property or an event, newest first */
   /* the costs of an event by part: the event itself, getting there and back, the hotel, on site (a trip without a start), business meals,
      other entries; the meal allowance of the journeys its entries belong to; km by her own car; together what is deductible */
-  EVENT_PARTS: ['event', 'go', 'hotel', 'local', 'meal', 'other'],
-  eventPart: x => x.kind === 'event' ? 'event' : x.kind === 'hotel' ? 'hotel' : x.kind === 'meal' ? 'meal' : x.kind === 'trip' ? (x.from ? 'go' : 'local') : 'other',
+  EVENT_PARTS: ['event', 'go', 'hotel', 'local', 'meal', 'donation', 'other'],
+  eventPart: x => x.kind === 'event' ? 'event' : Q.isDonation(x) ? 'donation' : x.kind === 'hotel' ? 'hotel' : x.kind === 'meal' ? 'meal' : x.kind === 'trip' ? (x.from ? 'go' : 'local') : 'other',
   eventPartText: x => x.kind === 'event' ? x.what || t('tr.kind.event') : x.kind === 'trip' ? [t('tr.mode.' + x.mode), x.from ? `${x.from.split(',')[0]} → ${x.to.split(',')[0]}` : ''].filter(Boolean).join(' · ')
     : x.kind === 'hotel' ? [x.place, t('tr.eb.nights', x.nights)].join(' · ') : x.kind === 'cost' ? x.what : x.place || x.purpose || '',
   eventCosts(id) {
     const xs = Q.tripsAbout('eventId', id).slice().sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || '').localeCompare(b.createdAt || '')), parts = {};
     xs.forEach(x => (parts[Q.eventPart(x)] ||= []).push(x));
     const js = [...new Set(xs.map(x => x.journeyId).filter(Boolean))].map(Q.journey).filter(Boolean), meals = js.reduce((n, j) => n + Q.journeyMeals(j).eur, 0);
-    return { xs, parts, js, meals, km: xs.reduce((n, x) => n + Q.tripKm(x), 0), total: xs.reduce((n, x) => n + Q.tripDed(x), 0) + meals };
+    const sum = l => l.reduce((n, x) => n + Q.tripCost(x), 0), donated = sum(xs.filter(x => Q.isDonation(x) && Q.counts(x))), off = sum(xs.filter(x => !Q.counts(x)));
+    /* per part: what it cost, what counts, and whether all of it is set to "nicht absetzbar" */
+    const sums = Object.fromEntries(Object.entries(parts).map(([k, l]) => [k, { cost: sum(l), ded: l.reduce((n, x) => n + Q.tripDed(x), 0), off: l.every(x => !Q.counts(x)) }]));
+    return { xs, parts, sums, js, meals, donated, off, km: xs.reduce((n, x) => n + Q.tripKm(x), 0), total: xs.reduce((n, x) => n + Q.tripDed(x), 0) + meals };
+  },
+  /* the sum row of an event in the list "Ausgaben" (the entries shown there): what counts, its donations (a Sonderausgabe), what is recorded
+     but not deductible, from which day to which, how it was paid (more than one way: mixed), receipts missing */
+  eventSum(xs, gt) {
+    const sum = l => l.reduce((n, x) => n + Q.tripCost(x), 0), dates = xs.map(x => x.date).sort();
+    return { ded: xs.reduce((n, x) => n + Q.tripDed(x, gt), 0), donated: sum(xs.filter(x => Q.isDonation(x) && Q.counts(x))), off: sum(xs.filter(x => !Q.counts(x))),
+      from: dates[0], to: dates.at(-1), paid: uniq(xs.filter(x => !Q.tripCar(x)).map(x => x.paidWith || 'biz')),
+      missing: xs.filter(x => Q.counts(x) && !Q.tripCar(x) && x.receipt === 'no').length };
   },
   tripsAbout: (field, id) => Q.expenses().filter(x => field === 'eventId' || field === 'projectId' ? x[field] === id : x[field].includes(id))
     .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || '')),
@@ -4069,6 +4112,7 @@ const ICONS = {
   invoice: '<path d="M16.5 7.8a5.6 5.6 0 1 0 0 8.4"/><path d="M5.5 10.6h7.5M5.5 13.4h7.5"/>',   /* a small euro sign */
   bank: '<path d="M3 10h18l-9-6z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/>',   /* paid from the business account */
   card: '<rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9.6h19M6 15h4.5"/>',   /* Ausgaben: a credit card */
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
   gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
   book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',
@@ -4110,7 +4154,7 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.3.3';
+const MOBILE_VERSION = '1.3.4';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
