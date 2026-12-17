@@ -662,6 +662,7 @@ const TEXT = {
     'f.atype': 'Art der Aktion', 'f.title.followup': 'Was ist zu tun?', 'f.title.flyer': 'Bezeichnung (optional)', 'f.title.mailing': 'Betreff', 'f.title.direct': 'Worum ging es?',
     'f.titlePh.followup': 'z. B. Angebot nachfassen', 'f.titlePh.flyer': 'z. B. Herbst-Flyer Westend', 'f.titlePh.mailing': 'z. B. Herbst-Newsletter', 'f.titlePh.direct': 'z. B. Hausverwaltung vorgestellt',
     'f.due': 'Fällig am', 'f.area': 'Gebiet / Straßen', 'f.count': 'Anzahl Flyer', 'f.channel': 'Kanal', 'f.responses': 'Rückmeldungen', 'f.responsesHelp': 'Anrufe, Mails oder Anfragen, die darauf folgten',
+    'f.meetPlace': 'Ort des Treffens (optional)', 'f.meetPlacePh': 'z. B. Café Fassbender, Neusser Straße 12, Köln', 'f.meetPlaceHelp': 'Ohne Ort gilt die Adresse des Kontakts – Ziel der Anreise, wenn du Kosten zum Treffen erfasst.',
     'f.place': 'Ort / Treffpunkt (optional)', 'f.placePh': 'z. B. Restaurant Margarete, Braubachstraße 18, 60311 Frankfurt', 'f.placeHelp': 'Wo die Aktion stattfindet – Name und Adresse frei eingeben',
     'maps.open': 'In Google Maps', 'maps.tip': 'In Google Maps öffnen (eigenes Fenster)', 'tr.mapsRoute': 'Strecke in Google Maps', 'tr.mapsShort': 'Route', 'tr.mapsNoTo': 'Erst ein Ziel eintragen', 'tr.mapsFlight': 'Für Flüge gibt es keine Route',
     'tr.newContact': 'Kontakt', 'tr.newContactTip': 'Neuen Kontakt anlegen – Name und Adresse kommen nach „Nach“, die Fahrt wird mit ihm verknüpft',
@@ -880,6 +881,7 @@ const TEXT = {
     'tr.mode.car': 'Eigener PKW', 'tr.mode.rail': 'Bahn', 'tr.mode.local': 'Nahverkehr', 'tr.mode.flight': 'Flug', 'tr.mode.rental': 'Mietwagen', 'tr.mode.taxi': 'Taxi, Uber',
     'tr.receipt.yes': 'Vorhanden', 'tr.receipt.no': 'Fehlt', 'tr.receipt.none': 'Nicht nötig', 'tr.rc.yes': '✓ Beleg', 'tr.rc.no': 'fehlt', 'tr.rc.none': 'nicht nötig',
     'tr.sub': (y, a, b, c) => `${y}: ${a} Reisekosten · ${pl(b, 'weitere Ausgabe', 'weitere Ausgaben')} · ${pl(c, 'laufendes Abo', 'laufende Abos')}`,
+    'tr.kpi.all': 'Ausgaben gesamt', 'tr.kpi.allSub': (n, eur) => `${pl(n, 'Eintrag', 'Einträge')} · ${eur} nicht absetzbar`,
     'tr.kpi.total': 'Absetzbar gesamt',
     'tr.view.list': 'Liste', 'tr.view.month': 'Monate', 'tr.view.tax': y => `Steuer ${y}`, 'tr.year': y => `Steuerjahr ${y}`, 'tr.yearAria': 'Steuerjahr',
     'tr.search': 'Was, Ziel, Anlass, Kontakt, Projekt …', 'tr.col.date': 'Datum', 'tr.col.kind': 'Art', 'tr.col.what': 'Was · Anlass',
@@ -1348,6 +1350,7 @@ const TEXT = {
     'f.atype': 'Type of action', 'f.title.followup': 'What needs doing?', 'f.title.flyer': 'Name (optional)', 'f.title.mailing': 'Subject', 'f.title.direct': 'What was it about?',
     'f.titlePh.followup': 'e.g. chase quote', 'f.titlePh.flyer': 'e.g. autumn flyer Westend', 'f.titlePh.mailing': 'e.g. autumn newsletter', 'f.titlePh.direct': 'e.g. introduced to property manager',
     'f.due': 'Due on', 'f.area': 'Area / streets', 'f.count': 'Number of flyers', 'f.channel': 'Channel', 'f.responses': 'Responses', 'f.responsesHelp': 'Calls, emails or enquiries that followed',
+    'f.meetPlace': 'Place of the meeting (optional)', 'f.meetPlacePh': 'e.g. Café Fassbender, Neusser Straße 12, Cologne', 'f.meetPlaceHelp': 'Without a place the contact’s address counts – the destination of the journey when you record costs for the meeting.',
     'f.place': 'Place / meeting point (optional)', 'f.placePh': 'e.g. Restaurant Margarete, Braubachstraße 18, 60311 Frankfurt', 'f.placeHelp': 'Where the action takes place – type name and address',
     'maps.open': 'In Google Maps', 'maps.tip': 'Open in Google Maps (own window)', 'tr.mapsRoute': 'Route in Google Maps', 'tr.mapsShort': 'Route', 'tr.mapsNoTo': 'Enter a destination first', 'tr.mapsFlight': 'No route for flights',
     'tr.newContact': 'Contact', 'tr.newContactTip': 'Create a new contact – its name and address go into “To” and the trip is linked to it',
@@ -1566,6 +1569,7 @@ const TEXT = {
     'tr.mode.car': 'Own car', 'tr.mode.rail': 'Train', 'tr.mode.local': 'Local transport', 'tr.mode.flight': 'Flight', 'tr.mode.rental': 'Rental car', 'tr.mode.taxi': 'Taxi, Uber',
     'tr.receipt.yes': 'Available', 'tr.receipt.no': 'Missing', 'tr.receipt.none': 'Not needed', 'tr.rc.yes': '✓ Receipt', 'tr.rc.no': 'missing', 'tr.rc.none': 'not needed',
     'tr.sub': (y, a, b, c) => `${y}: ${pl(a, 'travel entry', 'travel entries')} · ${pl(b, 'other expense', 'other expenses')} · ${pl(c, 'running subscription', 'running subscriptions')}`,
+    'tr.kpi.all': 'Expenses in total', 'tr.kpi.allSub': (n, eur) => `${pl(n, 'entry', 'entries')} · ${eur} not deductible`,
     'tr.kpi.total': 'Deductible in total',
     'tr.view.list': 'List', 'tr.view.month': 'Months', 'tr.view.tax': y => `Tax ${y}`, 'tr.year': y => `Tax year ${y}`, 'tr.yearAria': 'Tax year',
     'tr.search': 'What, destination, purpose, contact, project …', 'tr.col.date': 'Date', 'tr.col.kind': 'Kind', 'tr.col.what': 'What · purpose',
@@ -2034,7 +2038,7 @@ const telHref = stored => 'tel:' + String(stored || '').replace(/[^\d+]/g, '');
                                             instead of a project an activity of her own as text, e.g. "Business Development")
    A customer is a contact with a customer number (customerNo, given by her, each number once) and customerSince.
 */
-const SCHEMA_VERSION = 26;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days) · 25: Ausgaben (trips also other costs, "Wofür", "Bezahlt mit", receipt files; subs: subscriptions) · 26: a donation (cost kind "donation", a Sonderausgabe, not in the EÜR); an entry can be set to "nicht absetzbar" (deduct: false) – it stays recorded but counts nowhere
+const SCHEMA_VERSION = 27;   // 2: addresses with street2, region and country · 3: notes with light formatting (see notes.js) · 4: events she attends (the people met there) · 5: referredBy ("Vermittelt durch") · 6: knows ("Kennt") · 7: website · 8: events over several days (dateTo) and their organiser (organizer text, organizerId) · 9: private mobile and e-mail · 10: position; a person linked to a company also knows it ("Mitarbeiter") · 11: phone numbers without spaces ("+4969…") · 12: every country of the world; a country not in the list as text · 13: LinkedIn link (linkedin) · 14: birthday ("1975-03-12", or "--03-12" without the year) · 15: place of an action (location); own suggestion lists for "Fachgebiet" (settings.trades) · 16: property type "Mehrfamilienhaus" (multifamily) – an older version would read it as "Wohnung" · 17: change log (changes) – what was entered, changed or deleted, and when · 18: customers (customerNo, customerSince on the contact) and their invoices (invoices) · 19: an invoice can be for several services (services instead of service) · 20: projects (a customer, a property, start/end, nested services with contacts); invoices.projectId; actions.projectId and serviceId · 21: time entries (times: date, minutes, a project or an activity as text, tag, note, billable) · 22: a completion date on every service (done, '' without) · 23: entries from the iPhone that were taken over or discarded (fromPhone) · 24: Reisekosten (trips: trips, hotels, event costs, business meals; journeys over several days) · 25: Ausgaben (trips also other costs, "Wofür", "Bezahlt mit", receipt files; subs: subscriptions) · 26: a donation (cost kind "donation", a Sonderausgabe, not in the EÜR); an entry can be set to "nicht absetzbar" (deduct: false) – it stays recorded but counts nowhere · 27: an expense can belong to a meeting (meetingId: a "Treffen" in the history, which may name its place) instead of an event; rows entered together share a groupId; a Bewirtung can be her own meal (own: true – counts nowhere)
 const APP_ID = 'maison-verum-cockpit';
 const OLD_APP_IDS = ['maison-verum-kontakte'];   // files and exports from before version 1.5 (the tool was called "Kontakte")
 
@@ -2129,7 +2133,8 @@ function normalizeData(raw) {
   const cIds = new Set(d.contacts.map(c => c.id)), pIds = new Set(d.properties.map(p => p.id));
   d.links = d.links.filter(l => l && l.id && cIds.has(l.contactId) && pIds.has(l.propertyId)).map(l => ({ from: '', to: '', note: '', ...l, role: pick(l.role, ENUM.role, 'other') }));
   d.history = d.history.filter(h => h && h.id).map(h => ({ text: '', ...h, type: pick(h.type, ENUM.historyType, 'note'),
-    contactId: cIds.has(h.contactId) ? h.contactId : '', propertyId: pIds.has(h.propertyId) ? h.propertyId : '' }))
+    contactId: cIds.has(h.contactId) ? h.contactId : '', propertyId: pIds.has(h.propertyId) ? h.propertyId : '',
+    ...(h.place != null ? { place: String(h.place).trim() } : {}) }))   // 27: where a meeting took place (optional)
     .filter(h => h.contactId || h.propertyId);   // an entry about nobody and nothing is of no use
   d.actions = d.actions.filter(a => a && a.id).map(a => ({ title: '', notes: '', area: '', location: '', count: 0, responses: 0, channel: '', projectId: '', serviceId: '', ...a,
     type: pick(a.type, ENUM.actionType, 'followup'), status: pick(a.status, ENUM.actionStatus, 'open'),
@@ -2450,7 +2455,7 @@ function normTrips(d, cIds, pIds, prj) {
   d.journeys = d.journeys.filter(j => j && j.id && ISO_DAY.test(j.from || '')).map(j => ({ title: '', ...j, title: String(j.title ?? '').trim(),
     to: ISO_DAY.test(j.to || '') && j.to >= j.from ? j.to : j.from, country: isCountryCode(j.country) ? j.country : HOME_COUNTRY,
     rate8: money2(j.rate8), rate24: money2(j.rate24) }));
-  const jIds = new Set(d.journeys.map(j => j.id)), eIds = new Set(d.events.map(e => e.id)), str = v => String(v ?? '').trim();
+  const jIds = new Set(d.journeys.map(j => j.id)), eIds = new Set(d.events.map(e => e.id)), mIds = meetingIds(d), str = v => String(v ?? '').trim();
   d.trips = d.trips.filter(x => x && x.id && ENUM.tripKind.includes(x.kind) && ISO_DAY.test(x.date || '')).map(x => {
     const r = { ...x, purpose: str(x.purpose), notes: String(x.notes ?? ''), cost: money2(x.cost), vat: Math.min(30, Math.max(0, Math.round(Number(x.vat) || 0))),
       receipt: ENUM.receipt.includes(x.receipt) ? x.receipt : 'yes', eventId: eIds.has(x.eventId) ? x.eventId : '', projectId: prj.has(x.projectId) ? x.projectId : '',
@@ -2472,9 +2477,17 @@ function normTrips(d, cIds, pIds, prj) {
     if (x.kind === 'cost') Object.assign(r, { cat: ENUM.costCat.includes(x.cat) ? x.cat : 'other', what: str(x.what), life: ENUM.costLife.includes(x.life) ? x.life : 'one' });
     if (r.cat === 'donation') r.vat = 0;   // 26: a donation has no VAT
     if (x.deduct === false) r.deduct = false; else delete r.deduct;   // 26: "nicht absetzbar" (a donation without a receipt …): recorded, counted nowhere
+    /* 27: an entry belongs to an event or to a meeting (a "Treffen" in the history), not both – the event wins; rows entered together
+       (Hinfahrt and Rückfahrt, two flights …) share a group id "G-…"; a Bewirtung can be her own meal: it counts nowhere, so not deductible */
+    if (!r.eventId && mIds.has(x.meetingId)) r.meetingId = x.meetingId; else delete r.meetingId;
+    if (GROUP_RE.test(x.groupId || '')) r.groupId = x.groupId; else delete r.groupId;
+    if (x.kind === 'meal' && x.own === true) { r.own = true; r.deduct = false; } else delete r.own;
     return r;
   });
 }
+/* 27: the meetings an expense can belong to: the history entries of type "Treffen"; a group id: "G-" and up to 40 letters, digits, - or _ */
+const meetingIds = d => new Set(d.history.filter(h => h.type === 'meeting').map(h => h.id));
+const GROUP_RE = /^G-[\w-]{1,40}$/;
 /* a receipt file: a relative path in the data folder without "..", otherwise none */
 const receiptPath = v => { const s = String(v ?? '').trim().replace(/\\/g, '/'); return s && !s.startsWith('/') && !s.split('/').includes('..') ? s : ''; };
 /* 25: subscriptions. Each needs a name and a real start; amounts are numbers, the business share 1–100 %, rhythm, term and notice from
@@ -2819,6 +2832,13 @@ const Q = {
     s.other = costs.reduce((a, x) => a + Q.tripDed(x, gt), 0);
     s.total = s.travel + s.hotel + s.allowance.eur + s.event + s.meal * Q.TRIP.meal + s.other;
     return s;
+  },
+  /* everything spent in a year, deductible or not: the amount of every entry (her own car km × rate, a meal with its tip, a subscription's
+     business share), donations and entries set to "nicht absetzbar" included, the meal allowance not (nothing was paid for it);
+     off: the part of it that does not count for the tax (30 % of meals, gifts over 50 €, donations, "nicht absetzbar", depreciation over years) */
+  expenseTotal(y) {
+    const xs = Q.expenses(y), gt = Q.giftTotals(y), total = xs.reduce((n, x) => n + Q.tripCost(x), 0), ded = xs.reduce((n, x) => n + Q.tripDed(x, gt), 0);
+    return { total, n: xs.length, off: Math.max(0, total - ded) };
   },
   /* the twelve months of a year: entries, km and what is deductible per kind (without the meal allowance) */
   tripMonths(y) {
@@ -4154,7 +4174,7 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
    Data and logic come from the desktop modules (schema: normalizeData, model: Q, i18n: t, notes: Notes); the screens are its own.
    Built by build.py into dist/mobile/ (index.html, service worker for offline start, manifest, icons); served from GitHub Pages.
    mockup/build_mobile_mockup.py shows the same screens in an iPhone frame. */
-const MOBILE_VERSION = '1.3.4';
+const MOBILE_VERSION = '1.3.5';
 const store = { data: emptyData(), get(kind, id) { return this.data[kind].find(r => r.id === id); } };
 const M = { loaded: false, demo: false, fileName: '', readAt: '', err: '', stale: false, theme: 'auto', stack: [], scroll: {},
   q: { contacts: '', properties: '', events: '', actions: '', projects: '', customers: '', invoices: '' }, cat: '', pst: '', evSeg: 'upcoming', acSeg: 'followups', showDone: false,
